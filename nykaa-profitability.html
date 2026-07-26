@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nykaa — The Profitability Puzzle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* ===========================================
+   THEME — Terminal Amber
+   Change these variables to restyle the deck
+   =========================================== */
+:root{
+  --bg-primary:#0B0E11; --bg-panel:#14181D; --bg-panel-2:#191E25;
+  --text-primary:#E8E6E3; --text-secondary:#8A8F98; --text-dim:#5C626B;
+  --accent:#FFA724; --accent-2:#00C26E; --negative:#FF4D4D;
+  --border:#232A33; --stage-bg:#000;
+  --font-display:'IBM Plex Sans',sans-serif; --font-mono:'IBM Plex Mono',monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* === FIXED 16:9 STAGE — MANDATORY, DO NOT MODIFY === */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;
+  transform-origin:0 0;background:var(--bg-primary)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;
+  visibility:hidden;opacity:0;pointer-events:none;background:var(--bg-primary)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-chrome{position:fixed;z-index:1000}
+
+.reveal{opacity:0;transform:translateY(28px);
+  transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.slide.visible .reveal{opacity:1;transform:none}
+.slide.visible .reveal:nth-child(1){transition-delay:.08s}
+.slide.visible .reveal:nth-child(2){transition-delay:.16s}
+.slide.visible .reveal:nth-child(3){transition-delay:.24s}
+.slide.visible .reveal:nth-child(4){transition-delay:.32s}
+.slide.visible .reveal:nth-child(5){transition-delay:.40s}
+.slide.visible .reveal:nth-child(6){transition-delay:.48s}
+
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important}
+  .slide{position:relative;visibility:visible!important;opacity:1!important;
+    width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto}
+  .deck-chrome{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}
+}
+
+/* ===========================================
+   SLIDE CHROME — grid texture, headings, footers
+   =========================================== */
+.slide{font-family:var(--font-display);color:var(--text-primary);padding:96px;
+  display:flex;flex-direction:column;justify-content:center;   /* fill the canvas */
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:80px 80px}
+.eyebrow{font-family:var(--font-mono);font-size:22px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--accent)}
+h1{font-size:104px;font-weight:700;line-height:1.03;letter-spacing:-.025em;margin:26px 0}
+h2{font-size:56px;font-weight:600;letter-spacing:-.015em;margin-top:8px}
+.rule{height:2px;background:var(--accent);width:200px;margin:22px 0 0}
+.sub{font-size:30px;color:var(--text-secondary);line-height:1.55;max-width:1180px}
+.meta{position:absolute;bottom:96px;left:96px;font-family:var(--font-mono);
+  font-size:21px;color:var(--text-secondary);line-height:1.95}
+.src{position:absolute;bottom:52px;left:96px;font-family:var(--font-mono);
+  font-size:17px;color:var(--text-dim)}
+#counter{right:44px;bottom:34px;font-family:var(--font-mono);font-size:19px;color:var(--text-dim)}
+.head{margin-bottom:56px}
+
+/* --- KPI strip --- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.kpi{background:var(--bg-panel);border:1px solid var(--border);border-left:4px solid var(--accent);
+  padding:40px 34px;min-height:280px;display:flex;flex-direction:column;justify-content:center}
+.kpi .n{font-family:var(--font-mono);font-size:62px;font-weight:600;line-height:1;
+  white-space:nowrap;font-variant-numeric:tabular-nums}       /* never wrap */
+.kpi .l{font-size:23px;color:var(--text-secondary);margin-top:18px;line-height:1.4}
+.chip{display:inline-block;align-self:flex-start;margin-top:20px;font-family:var(--font-mono);
+  font-size:20px;padding:6px 13px;border-radius:3px}
+.up{color:var(--accent-2);background:rgba(0,194,110,.12)}
+.down{color:var(--negative);background:rgba(255,77,77,.12)}
+
+/* --- Bar chart --- */
+.bars{display:flex;align-items:stretch;gap:72px;height:470px;padding-left:12px;
+  border-bottom:2px solid #2A313B}                              /* sized parent */
+.bar{width:180px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bar i{display:block;width:100%;background:linear-gradient(180deg,var(--accent),#A9660C);
+  transform:scaleY(0);transform-origin:bottom;transition:transform 1s var(--ease)}
+.slide.visible .bar i{transform:scaleY(1)}
+.slide.visible .bar:nth-child(2) i{transition-delay:.12s}
+.slide.visible .bar:nth-child(3) i{transition-delay:.24s}
+.slide.visible .bar:nth-child(4) i{transition-delay:.36s}
+.bar b{font-family:var(--font-mono);font-size:30px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.bar em{font-family:var(--font-mono);font-size:19px;color:var(--accent-2);font-style:normal;margin-bottom:8px}
+.xlab{display:flex;gap:72px;padding-left:12px;margin-top:20px}
+.xlab span{width:180px;text-align:center;font-family:var(--font-mono);font-size:24px;color:var(--text-secondary)}
+
+/* --- Horizontal bridge (GMV to PAT) --- */
+.bridge{display:flex;flex-direction:column;gap:22px}
+.step{display:grid;grid-template-columns:330px 1fr 300px;align-items:center;gap:28px}
+.step .k{font-size:27px;color:var(--text-secondary)}
+.step .track{height:62px;background:var(--bg-panel);border:1px solid var(--border);position:relative}
+.step .fill{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;
+  transition:transform .95s var(--ease);background:var(--accent)}
+.slide.visible .step .fill{transform:scaleX(var(--w))}
+.slide.visible .step:nth-child(2) .fill{transition-delay:.12s}
+.slide.visible .step:nth-child(3) .fill{transition-delay:.24s}
+.slide.visible .step:nth-child(4) .fill{transition-delay:.36s}
+.slide.visible .step:nth-child(5) .fill{transition-delay:.48s}
+.step .v{font-family:var(--font-mono);font-size:29px;text-align:right;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.step .v small{display:block;font-size:19px;color:var(--text-dim);margin-top:4px}
+.step.final .fill{background:var(--accent-2)}
+.step.final .k,.step.final .v{color:var(--accent-2)}
+
+/* --- Two-panel segment comparison --- */
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pane{background:var(--bg-panel);border:1px solid var(--border);padding:48px 44px;
+  opacity:0;transform:scale(.95);transition:all .6s var(--ease)}
+.slide.visible .pane{opacity:1;transform:none}
+.slide.visible .pane:nth-child(2){transition-delay:.14s}
+.pane h3{font-family:var(--font-mono);font-size:25px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.pane .big{font-family:var(--font-mono);font-size:76px;font-weight:600;white-space:nowrap;
+  font-variant-numeric:tabular-nums;line-height:1}
+.pane .cap{font-size:24px;color:var(--text-secondary);margin-top:14px}
+.pane .row{display:flex;justify-content:space-between;align-items:baseline;
+  border-top:1px solid var(--border);padding-top:20px;margin-top:26px;font-size:24px}
+.pane .row span{color:var(--text-secondary)}
+.pane .row b{font-family:var(--font-mono);font-weight:600}
+.pane.loss h3{color:var(--negative)}
+.pane .neg{color:var(--negative)}
+
+/* --- Big stat --- */
+.bigstat{font-family:var(--font-mono);font-size:250px;font-weight:600;color:var(--accent);
+  line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* --- Verdict list --- */
+.verdict{display:flex;flex-direction:column;gap:30px;margin-top:16px}
+.vi{display:grid;grid-template-columns:74px 1fr;gap:28px;align-items:start}
+.vi .num{font-family:var(--font-mono);font-size:30px;color:var(--accent);padding-top:5px}
+.vi p{font-size:29px;line-height:1.5}
+.vi p b{color:var(--accent)}
+.refs{margin-top:44px;border-top:1px solid var(--border);padding-top:22px;
+  font-family:var(--font-mono);font-size:17px;color:var(--text-dim);line-height:1.75}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="stage">
+
+<!-- ============ 1 · TITLE ============ -->
+<section class="slide active" style="justify-content:flex-start;padding-top:280px">
+  <div class="eyebrow reveal">Financial Analysis · FY2026</div>
+  <h1 class="reveal">Nykaa's<br>Profitability Puzzle</h1>
+  <div class="rule reveal"></div>
+  <p class="sub reveal" style="margin-top:36px">
+    ₹19,963 crore flowed through the platform last year. ₹204 crore stayed.<br>Where did the rest go?
+  </p>
+  <div class="meta">
+    Harishakr Prajesh · 2424321<br>
+    5 BBA FMA A · Christ University, Bannerghatta Road Campus
+  </div>
+</section>
+
+<!-- ============ 2 · THE HOOK ============ -->
+<section class="slide">
+  <div class="eyebrow reveal">01 — The question</div>
+  <div class="bigstat reveal" data-count="1.02" data-dec="2" data-suf="%" style="margin-top:26px">0.00%</div>
+  <p class="sub reveal" style="margin-top:34px;font-size:34px;color:var(--text-primary)">
+    Of every ₹100 transacted on Nykaa in FY26, just <b style="color:var(--accent)">₹1.02</b> ended up as profit.
+  </p>
+  <p class="sub reveal" style="margin-top:20px">
+    The company is growing 26% a year and is finally profitable. Yet the margin looks
+    almost nothing like the beauty-retail economics the brand suggests. This deck traces
+    the gap between what customers spend and what shareholders keep.
+  </p>
+  <div class="src">PAT ₹204 Cr ÷ GMV ₹19,963 Cr · FSN E-Commerce Ventures, Q4 &amp; FY26 investor presentation</div>
+</section>
+
+<!-- ============ 3 · SCALE ============ -->
+<section class="slide">
+  <div class="head reveal">
+    <div class="eyebrow">02 — Scale</div>
+    <h2>FY26 was the best year in the company's history</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="kpis reveal">
+    <div class="kpi">
+      <div class="n" data-count="19963" data-pre="₹" data-suf=" Cr" data-sep="1">₹0 Cr</div>
+      <div class="l">Gross merchandise value</div>
+      <div class="chip up">▲ 28% YoY</div>
+    </div>
+    <div class="kpi">
+      <div class="n" data-count="10022" data-pre="₹" data-suf=" Cr" data-sep="1">₹0 Cr</div>
+      <div class="l">Revenue from operations</div>
+      <div class="chip up">▲ 26% YoY</div>
+    </div>
+    <div class="kpi">
+      <div class="n" data-count="7.5" data-dec="1" data-suf="%">0.0%</div>
+      <div class="l">EBITDA margin — a company record</div>
+      <div class="chip up">▲ 150 bps</div>
+    </div>
+    <div class="kpi">
+      <div class="n" data-count="204" data-pre="₹" data-suf=" Cr" data-sep="1">₹0 Cr</div>
+      <div class="l">Profit after tax</div>
+      <div class="chip up">▲ 183% YoY</div>
+    </div>
+  </div>
+  <div class="src">Source: FSN E-Commerce Ventures Ltd, audited results for the year ended 31 March 2026</div>
+</section>
+
+<!-- ============ 4 · TREND ============ -->
+<section class="slide">
+  <div class="head reveal">
+    <div class="eyebrow">03 — Trajectory</div>
+    <h2>Revenue has doubled in three years</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="bars reveal">
+    <div class="bar"><b>5,144</b><i style="height:51%"></i></div>
+    <div class="bar"><b>6,386</b><i style="height:64%"></i></div>
+    <div class="bar"><b>7,950</b><i style="height:79%"></i></div>
+    <div class="bar"><em>₹1 bn+</em><b>10,022</b><i style="height:100%"></i></div>
+  </div>
+  <div class="xlab"><span>FY23</span><span>FY24</span><span>FY25</span><span>FY26</span></div>
+  <p class="sub reveal" style="margin-top:34px;font-size:27px">
+    Growth was never the problem. The compounding is real and consistent —
+    the question is how little of it reaches the bottom line.
+  </p>
+  <div class="src">Revenue from operations, ₹ Crore · Source: Company annual results FY23–FY26</div>
+</section>
+
+<!-- ============ 5 · THE BRIDGE ============ -->
+<section class="slide">
+  <div class="head reveal">
+    <div class="eyebrow">04 — Where the money goes</div>
+    <h2>From ₹19,963 Cr transacted to ₹204 Cr kept</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="bridge reveal">
+    <div class="step">
+      <div class="k">Gross merchandise value</div>
+      <div class="track"><div class="fill" style="--w:1"></div></div>
+      <div class="v">₹19,963 Cr<small>100% of transactions</small></div>
+    </div>
+    <div class="step">
+      <div class="k">Revenue recognised</div>
+      <div class="track"><div class="fill" style="--w:.502"></div></div>
+      <div class="v">₹10,022 Cr<small>50.2% — marketplace share</small></div>
+    </div>
+    <div class="step">
+      <div class="k">Gross profit</div>
+      <div class="track"><div class="fill" style="--w:.226"></div></div>
+      <div class="v">₹4,516 Cr<small>22.6% — after cost of goods</small></div>
+    </div>
+    <div class="step">
+      <div class="k">EBITDA</div>
+      <div class="track"><div class="fill" style="--w:.038"></div></div>
+      <div class="v">₹752 Cr<small>3.8% — after ₹3,764 Cr opex</small></div>
+    </div>
+    <div class="step final">
+      <div class="k">Profit after tax</div>
+      <div class="track"><div class="fill" style="--w:.010"></div></div>
+      <div class="v">₹204 Cr<small>1.0% — what shareholders keep</small></div>
+    </div>
+  </div>
+  <div class="src">Bars scaled to GMV · Source: FSN E-Commerce Ventures FY26 results; opex derived as gross profit less EBITDA</div>
+</section>
+
+<!-- ============ 6 · SEGMENTS ============ -->
+<section class="slide">
+  <div class="head reveal">
+    <div class="eyebrow">05 — The diagnosis</div>
+    <h2>Beauty pays for fashion's education</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="panes">
+    <div class="pane">
+      <h3>Beauty &amp; personal care</h3>
+      <div class="big">₹11,800 Cr</div>
+      <div class="cap">GMV, FY25 — the profit engine</div>
+      <div class="row"><span>5-year GMV CAGR</span><b>36%</b></div>
+      <div class="row"><span>Segment economics</span><b style="color:var(--accent-2)">Profitable, mature</b></div>
+    </div>
+    <div class="pane loss">
+      <h3>Fashion</h3>
+      <div class="big">₹3,804 Cr</div>
+      <div class="cap">GMV, FY25 — still buying its market</div>
+      <div class="row"><span>EBITDA margin FY25</span><b class="neg">−8.3%</b></div>
+      <div class="row"><span>Improved from FY20</span><b>−28.3% → −8.3%</b></div>
+    </div>
+  </div>
+  <p class="sub reveal" style="margin-top:40px;font-size:27px">
+    A profitable beauty business is funding a loss-making fashion business. The consolidated
+    1% margin is not one weak company — it is two very different businesses averaged together.
+  </p>
+  <div class="src">Segment figures FY25, latest disclosed split · Source: Company investor presentations and segment disclosures</div>
+</section>
+
+<!-- ============ 7 · VERDICT ============ -->
+<section class="slide">
+  <div class="head reveal">
+    <div class="eyebrow">06 — Verdict</div>
+    <h2>The puzzle resolves into three findings</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="verdict reveal">
+    <div class="vi"><div class="num">01</div>
+      <p>The thin margin is <b>structural, not operational</b>. Half of GMV never becomes revenue —
+      that is marketplace accounting, not mismanagement.</p></div>
+    <div class="vi"><div class="num">02</div>
+      <p>The real drag is <b>operating cost, not gross margin</b>. ₹3,764 Cr of opex consumes
+      83% of gross profit — marketing, warehousing and 250+ physical stores.</p></div>
+    <div class="vi"><div class="num">03</div>
+      <p>Direction beats level. EBITDA margin moved <b>6.0% → 7.5%</b> and PAT rose 183% in one year.
+      Operating leverage has begun; the FY28 target of high single-digit EBITDA looks credible.</p></div>
+  </div>
+  <div class="refs">
+    References — FSN E-Commerce Ventures Ltd, Q4 &amp; FY26 Investor Presentation and audited results (31 Mar 2026) ·
+    Q4 &amp; FY25 Investor Presentation · Screener.in company financials, FSN E-Commerce Ventures ·
+    Business Standard, segment margin reporting (Jul 2025)
+  </div>
+</section>
+
+</main>
+</div>
+<div class="deck-chrome" id="counter"></div>
+
+<script>
+/* ===========================================
+   SLIDE CONTROLLER — keyboard, wheel, touch
+   =========================================== */
+class Deck{
+  constructor(){
+    this.stage=document.getElementById('stage');
+    this.slides=[...document.querySelectorAll('.slide')];
+    this.i=0;
+    this.fit(); addEventListener('resize',()=>this.fit());
+    this.bind(); this.go(0);
+  }
+  fit(){
+    const f=Math.min(innerWidth/1920,innerHeight/1080);
+    const x=(innerWidth-1920*f)/2, y=(innerHeight-1080*f)/2;
+    this.stage.style.transform=`translate(${x}px,${y}px) scale(${f})`;
+  }
+  bind(){
+    addEventListener('keydown',e=>{
+      if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();this.go(this.i+1);}
+      if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();this.go(this.i-1);}
+      if(e.key==='Home')this.go(0);
+      if(e.key==='End')this.go(this.slides.length-1);
+    });
+    let wl=0;
+    addEventListener('wheel',e=>{
+      const n=Date.now(); if(n-wl<700)return; wl=n;
+      this.go(this.i+(e.deltaY>0?1:-1));
+    },{passive:true});
+    let sx=0;
+    addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+    addEventListener('touchend',e=>{
+      const d=e.changedTouches[0].clientX-sx;
+      if(Math.abs(d)>50)this.go(this.i+(d<0?1:-1));
+    },{passive:true});
+  }
+  go(n){
+    this.i=Math.max(0,Math.min(n,this.slides.length-1));
+    this.slides.forEach((s,k)=>{
+      s.classList.toggle('active',k===this.i);
+      s.classList.toggle('visible',k===this.i);
+    });
+    const c=document.getElementById('counter');
+    if(c)c.textContent=`${this.i+1} / ${this.slides.length}`;
+    this.slides[this.i].querySelectorAll('[data-count]').forEach(countUp);
+  }
+}
+/* Count-up with Indian digit grouping (35,495 / 1,20,000) */
+function fmt(v,sep){ return sep ? (+v).toLocaleString('en-IN') : v; }
+function countUp(el){
+  const target=parseFloat(el.dataset.count);
+  const dec=(el.dataset.dec|0), pre=el.dataset.pre||'', suf=el.dataset.suf||'';
+  const t0=performance.now(), dur=1100;
+  (function step(t){
+    const p=Math.min((t-t0)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    el.textContent=pre+fmt((target*e).toFixed(dec),el.dataset.sep)+suf;
+    if(p<1)requestAnimationFrame(step);
+  })(t0);
+}
+window.deck = new Deck();
+</script>
+</body>
+</html>
