@@ -87,6 +87,7 @@ const tabs = [
   {id:'cases', label:'🧩 Case Studies'},
   {id:'sheet', label:'📝 Full Problem Sheet'},
   {id:'pyq', label:'🎓 Past Papers'},
+  {id:'mock', label:'🧪 5 Mock Papers'},
   {id:'definitions', label:'📖 Definitions'},
 ];
 
@@ -1494,6 +1495,419 @@ document.querySelectorAll('nav button').forEach(btn=>{
     <p><b>2. Section A favours "distinguish" and "describe types" questions.</b> Financial vs real asset, types of unsystematic risk, CAPM assumptions — all pure recall structured as lists and tables. These are your easiest 5-markers, and the comparison tables in <b>Module 1</b> and <b>Module 2</b> cover them.</p>
     <p><b>3. Beta appears in every single paper.</b> Across all three, beta is calculated, interpreted, or applied through CAPM/SML. If you master one numerical tonight, make it beta.</p>
     <p><b>4. The 15-mark Section C in all three papers is a data-table case</b> — a set of securities with beta/alpha/variance and a "select and justify" instruction. That is exactly the shape flagged in your <b>Case Studies</b> tab. The Unit 5 versions use Sharpe's model, but the Unit 1&amp;2 version of that same shape is the portfolio-manager question (Q11) and the recession question (PE-10).</p>
+  </div>
+</section>
+
+<!-- ================= MOCK PAPERS ================= -->
+<section class="tab" id="mock">
+  <div class="card" style="background:#eef2ff;border:1px solid #c7d2fe;">
+    <h2>&#129514; Five full mock papers &mdash; Christ MSE format</h2>
+    <p>Each paper uses the real Christ structure with <b>internal choice</b>: every question offers <b>(a) OR (b)</b>, exactly as in your past papers.</p>
+    <table>
+      <tr><th>Section</th><th>Pattern</th><th>Marks</th></tr>
+      <tr><td><b>Section A</b></td><td>3 questions, each <b>(a) OR (b)</b> &mdash; 5 marks each</td><td>15</td></tr>
+      <tr><td><b>Section B</b></td><td>2 questions, each <b>(a) OR (b)</b> &mdash; 10 marks each</td><td>20</td></tr>
+      <tr><td><b>Section C</b></td><td><b>Compulsory</b> &mdash; practical case, mostly beta or a full numerical</td><td>15</td></tr>
+    </table>
+    <p><b>Total 50 marks &middot; 2 hours &middot; 60% practical / 40% theory.</b> Every Section C is a calculation-based case, as you asked &mdash; four of the five are beta problems.</p>
+    <p><span class="pill red">Use these properly</span> Sit one paper in <b>2 hours, closed book, on paper, calculator only</b>. Do not open the answer key until you have finished. Do Mock 1 first, mark honestly, then target whatever you got wrong.</p>
+    <table>
+      <tr><th>Paper</th><th>Section C focus</th><th>Beta answer</th><th>Difficulty</th></tr>
+      <tr><td>Mock 1</td><td>12-month beta + alpha + forecast</td><td>&beta; = 1.40 aggressive</td><td>Standard</td></tr>
+      <tr><td>Mock 2</td><td>10-month beta + characteristic line</td><td>&beta; = 0.68 defensive</td><td>Standard</td></tr>
+      <tr><td>Mock 3</td><td>Beta from index/scrip returns</td><td>&beta; = 0.60 defensive</td><td>Moderate</td></tr>
+      <tr><td>Mock 4</td><td>Portfolio-manager selection + two-outcome risk</td><td>&mdash;</td><td>Harder</td></tr>
+      <tr><td>Mock 5</td><td>12-month beta + R&sup2; comparative analysis</td><td>&beta; = 1.43 aggressive</td><td>Hardest</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>MOCK PAPER 1</h2>
+    <p style="font-size:13px;color:var(--muted);">CHRIST (Deemed to be University) &middot; School of Business and Management &middot; BBA (FMA) Semester V<br>
+    Course: <b>Security Analysis and Portfolio Management</b> &middot; Code: BFMA301FC-5 &middot; <b>Max Marks: 50</b> &middot; <b>Duration: 2 Hrs</b> &middot; Units I &amp; II</p>
+
+    <h3>SECTION A &mdash; Answer ALL questions (3 &times; 5 = 15 marks)</h3>
+    <div class="worked">
+      <p><b>1. a)</b> An investor purchases an equity share of Tata Motors Ltd. at &#8377;80. During the year the company declares a dividend of &#8377;4 per share and the share is sold at &#8377;92 at the end of the year. Calculate the expected return and decompose it into its dividend and capital-gain components. <i>(5, CO2, L2)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Distinguish between <b>investment and speculation</b> on the basis of any five criteria. <i>(5, CO1, L1)</i></p>
+      <hr>
+      <p><b>2. a)</b> Calculate the expected return and standard deviation of returns for a stock with the following probability distribution: <i>(5, CO2, L3)</i></p>
+      <table><tr><th>Possible return (%)</th><td>&minus;15</td><td>0</td><td>10</td><td>20</td><td>35</td></tr>
+      <tr><th>Probability</th><td>0.10</td><td>0.20</td><td>0.30</td><td>0.25</td><td>0.15</td></tr></table>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> What are <b>gilt-edged securities</b>? Explain their features and state why conservative investors prefer them. <i>(5, CO1, L1)</i></p>
+      <hr>
+      <p><b>3. a)</b> The risk-free rate is 6.5% and the expected market return is 13.5%. Compute the required rate of return of a security with beta 1.4 using the CAPM. If the security&rsquo;s actual expected return is 15%, advise the investor. <i>(5, CO2, L3)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Define <b>covariance</b> and <b>correlation coefficient</b>. Explain why correlation is preferred over covariance when comparing securities. <i>(5, CO2, L2)</i></p>
+    </div>
+
+    <h3>SECTION B &mdash; Answer ALL questions (2 &times; 10 = 20 marks)</h3>
+    <div class="worked">
+      <p><b>4. a)</b> A share currently sells at &#8377;80 and pays no dividend. There is a fifty-fifty chance it will sell at either &#8377;95 or &#8377;105 at year end. Compute the expected return and risk if <b>200 shares</b> are acquired with <b>75 per cent borrowed funds at 11 per cent</b>. Comment on the effect of leverage. <i>(10, CO2, L3)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain the six <b>investment attributes</b> an investor should evaluate before selecting an avenue, and compare equity shares with fixed deposits on that basis. <i>(10, CO1, L2)</i></p>
+      <hr>
+      <p><b>5. a)</b> Discuss the various <b>investment avenues available in India</b>, classifying them appropriately, and explain the factors influencing an investor&rsquo;s choice. <i>(10, CO1, L2)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain the <b>risk&ndash;return trade-off</b>. Draw the risk-return ladder of investment avenues and explain why diversification cannot eliminate all risk. <i>(10, CO2, L2)</i></p>
+    </div>
+
+    <h3>SECTION C &mdash; Compulsory (15 marks)</h3>
+    <div class="worked">
+      <p><b>6.</b> Monthly return data in per cent for Hindalco Ltd. and the BSE Sensex over a twelve-month period are presented below.</p>
+      <table><tr><th>Month</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+      <tr><th>Hindalco</th><td>7.8</td><td>&minus;5.2</td><td>11.4</td><td>&minus;2.6</td><td>14.9</td><td>3.1</td><td>&minus;8.4</td><td>17.6</td><td>6.2</td><td>&minus;1.9</td><td>12.3</td><td>4.8</td></tr>
+      <tr><th>Sensex</th><td>5.4</td><td>&minus;3.9</td><td>8.1</td><td>&minus;1.8</td><td>10.6</td><td>2.4</td><td>&minus;6.2</td><td>12.5</td><td>4.3</td><td>&minus;1.2</td><td>8.8</td><td>3.5</td></tr></table>
+      <p><b>a)</b> Calculate the <b>beta</b> of Hindalco stock. <b>(7 marks)</b><br>
+      <b>b)</b> Calculate <b>alpha</b> and write the characteristic line equation. <b>(4 marks)</b><br>
+      <b>c)</b> If the Sensex is expected to rise by 14% next month, forecast Hindalco&rsquo;s return and interpret the beta value. <b>(4 marks)</b> <i>(CO2, L4)</i></p>
+    </div>
+
+    <details><summary>&#128203; Reveal Answer Key &mdash; Mock 1</summary>
+      <p><b>1a.</b> R = [4 + (92 &minus; 80)] &divide; 80 &times; 100 = 16 &divide; 80 &times; 100 = <b>20%</b>. Dividend yield = 4&divide;80 = <b>5%</b>; capital gain yield = 12&divide;80 = <b>15%</b>.</p>
+      <p><b>1b.</b> Objective (long-term wealth vs short-term profit) &middot; basis of decision (fundamental analysis vs trends/rumours) &middot; risk (moderate vs high) &middot; time horizon (long vs short) &middot; return source (dividend/interest/appreciation vs price movement). Full 10-point table in Module 1 tab.</p>
+      <p><b>2a.</b> pR = &minus;1.5, 0, 3.0, 5.0, 5.25 &rarr; <b>E(R) = 11.75%</b>. p(R&minus;R&#772;)&sup2; = 71.556 + 27.613 + 0.919 + 17.016 + 81.084 = <b>Variance 198.19</b> &rarr; <b>SD = 14.08%</b>. CV = 1.198.</p>
+      <p><b>2b.</b> Government securities carrying a sovereign guarantee &mdash; among the safest instruments available. Fixed periodic coupon, principal repaid at maturity, negligible default risk, maturities from short to 30&ndash;40 years, highly marketable. Preferred by banks, insurance companies, pension funds and conservative investors for capital safety and predictable income; trade-off is lower return than equity.</p>
+      <p><b>3a.</b> E(R) = 6.5 + 1.4(13.5 &minus; 6.5) = 6.5 + 9.8 = <b>16.3%</b>. Actual expected return of 15% is <b>below</b> the required 16.3% &rarr; alpha = &minus;1.3% &rarr; the security is <b>overpriced</b>. <b>Advise: do not buy.</b></p>
+      <p><b>3b.</b> Cov = &Sigma;p(X&minus;X&#772;)(Y&minus;Y&#772;) measures the direction of co-movement. r = Cov &divide; (&sigma;x&middot;&sigma;y) standardises it to &minus;1 to +1. Correlation is preferred because covariance&rsquo;s magnitude depends on the units of measurement and cannot be compared across different pairs, whereas r always lies in a fixed range.</p>
+      <p><b>4a.</b> Cost = 200 &times; 80 = &#8377;16,000. Borrowed = 75% = &#8377;12,000; own funds = <b>&#8377;4,000</b>. Interest = 12,000 &times; 11% = <b>&#8377;1,320</b>.<br>
+      At &#8377;95: 19,000 &minus; 16,000 = 3,000 &minus; 1,320 = 1,680 &rarr; 1,680 &divide; 4,000 = <b>42%</b><br>
+      At &#8377;105: 21,000 &minus; 16,000 = 5,000 &minus; 1,320 = 3,680 &rarr; 3,680 &divide; 4,000 = <b>92%</b><br>
+      <b>E(R) = 67%</b> &middot; <b>SD = (92 &minus; 42) &divide; 2 = 25%</b><br>
+      Leverage was beneficial because the asset&rsquo;s return comfortably exceeded the 11% borrowing cost; unleveraged returns would have been only 18.75% and 31.25%.</p>
+      <p><b>4b.</b> Risk &middot; Return &middot; Security &middot; Marketability &middot; Liquidity &middot; Convenience. Equity: high risk/return, low safety, high marketability and liquidity. FD: low risk/return, high safety (DICGC), poor marketability, penalty on premature withdrawal. Full table in Module 2 tab.</p>
+      <p><b>5a.</b> Financial (market-linked, fixed income, government-backed, bank, protection) vs physical (gold, real estate). Factors: personal (age, income, goals, risk tolerance), economic (inflation, interest rates, taxation, growth), market (company performance, volatility, liquidity, sentiment). Module 2 tab.</p>
+      <p><b>5b.</b> Higher expected returns require accepting higher risk. Ladder: T-Bills/G-Secs &rarr; FDs &rarr; corporate bonds &rarr; hybrid funds &rarr; equity MFs &rarr; equity shares &rarr; small caps &rarr; derivatives/crypto. Diversification removes <b>unsystematic</b> risk only; systematic risk affects all securities simultaneously and cannot be diversified away.</p>
+      <p><b>6a.</b> &Sigma;Y = 60.00, &Sigma;X = 42.50, n = 12 &rarr; Y&#772; = <b>5.00</b>, X&#772; = <b>3.5417</b>.<br>
+      &Sigma;xy = <b>538.36</b> &middot; &Sigma;x&sup2; = <b>385.13</b> &middot; Cov = 538.36&divide;12 = <b>44.86</b> &middot; Var(m) = 385.13&divide;12 = <b>32.09</b><br>
+      <b>&beta; = 44.86 &divide; 32.09 = 1.40</b> (or directly &Sigma;xy &divide; &Sigma;x&sup2; = 538.36 &divide; 385.13 = 1.3979)</p>
+      <p><b>6b.</b> &alpha; = Y&#772; &minus; &beta;X&#772; = 5.00 &minus; 1.3979(3.5417) = 5.00 &minus; 4.951 = <b>0.05</b><br>
+      Characteristic line: <b>Rs = 0.05 + 1.40 Rm</b></p>
+      <p><b>6c.</b> At Rm = 14: Rs = 0.05 + 1.3979(14) = 0.05 + 19.57 = <b>19.62%</b><br>
+      Interpretation: &beta; = 1.40 &gt; 1 makes Hindalco an <b>aggressive</b> scrip, 40% more volatile than the Sensex. A 10% market rise implies ~14% in the stock and an equal fall on the downside. Alpha of 0.05 is negligible, so virtually all of its return is explained by market movement. Suitable for an aggressive investor in a bullish market; unsuitable for a defensive portfolio.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>MOCK PAPER 2</h2>
+    <p style="font-size:13px;color:var(--muted);">Max Marks: 50 &middot; Duration: 2 Hrs &middot; Units I &amp; II</p>
+
+    <h3>SECTION A &mdash; Answer ALL questions (3 &times; 5 = 15 marks)</h3>
+    <div class="worked">
+      <p><b>1. a)</b> A stock costing &#8377;200 pays no dividends. The possible end-of-year prices and probabilities are given below. Calculate the expected return and standard deviation of returns. <i>(5, CO2, L3)</i></p>
+      <table><tr><th>Price (&#8377;)</th><td>180</td><td>190</td><td>200</td><td>215</td><td>230</td></tr>
+      <tr><th>Probability</th><td>0.15</td><td>0.20</td><td>0.30</td><td>0.20</td><td>0.15</td></tr></table>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain the meaning of <b>systematic risk</b> and describe its three principal types with suitable examples. <i>(5, CO2, L1)</i></p>
+      <hr>
+      <p><b>2. a)</b> Fund A has an expected return of 18% with a standard deviation of 9%; Fund B has an expected return of 14% with a standard deviation of 6%. Using the coefficient of variation, advise which is more efficient and state the limitation of relying on this measure alone. <i>(5, CO2, L3)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain the classification of financial instruments into <b>equity, debt, hybrid and derivative</b> instruments, giving two examples of each. <i>(5, CO1, L1)</i></p>
+      <hr>
+      <p><b>3. a)</b> Explain <b>Net Asset Value (NAV)</b>. A mutual fund has total assets of &#8377;340 crore, total liabilities of &#8377;22 crore and 12 crore units outstanding. Compute the NAV per unit. <i>(5, CO1, L3)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Distinguish between <b>marketability and liquidity</b> as investment attributes, with examples. Why does this distinction matter to an investor? <i>(5, CO1, L2)</i></p>
+    </div>
+
+    <h3>SECTION B &mdash; Answer ALL questions (2 &times; 10 = 20 marks)</h3>
+    <div class="worked">
+      <p><b>4. a)</b> A share sells at &#8377;60 and pays no dividend. There is an equal chance it will sell at &#8377;70 or &#8377;85 at year end. Compute the expected return and risk if <b>150 shares</b> are purchased with <b>60 per cent of the cost borrowed at 10 per cent</b>. Explain when leverage benefits an investor and when it does not. <i>(10, CO2, L4)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain the structure of the <b>mutual fund industry in India</b>, describing the role of each participant, and classify mutual funds by investment objective. <i>(10, CO1, L2)</i></p>
+      <hr>
+      <p><b>5. a)</b> &ldquo;Savings are the foundation; investment is the engine.&rdquo; Discuss the significance of savings and investment for an individual and for the economy, explaining the savings&ndash;investment cycle. <i>(10, CO1, L2)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain the meaning, features, advantages and limitations of <b>convertible and hybrid securities</b>, with a suitable illustration. <i>(10, CO1, L2)</i></p>
+    </div>
+
+    <h3>SECTION C &mdash; Compulsory (15 marks)</h3>
+    <div class="worked">
+      <p><b>6.</b> The monthly returns (%) of Nestle India Ltd. and the Nifty 50 index over ten months are given below.</p>
+      <table><tr><th>Month</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      <tr><th>Nestle</th><td>3.2</td><td>&minus;1.8</td><td>5.4</td><td>1.6</td><td>&minus;3.1</td><td>7.2</td><td>2.4</td><td>&minus;0.9</td><td>4.8</td><td>2.1</td></tr>
+      <tr><th>Nifty 50</th><td>4.6</td><td>&minus;2.9</td><td>7.8</td><td>2.1</td><td>&minus;4.7</td><td>10.4</td><td>3.5</td><td>&minus;1.4</td><td>6.9</td><td>3.0</td></tr></table>
+      <p><b>a)</b> Calculate the <b>beta</b> of Nestle India. <b>(7 marks)</b><br>
+      <b>b)</b> Calculate <b>alpha</b> and write the characteristic line. <b>(4 marks)</b><br>
+      <b>c)</b> The market is expected to fall by 8% next month. Forecast Nestle&rsquo;s return and advise whether an investor should hold this scrip in a bear market. <b>(4 marks)</b> <i>(CO2, L4)</i></p>
+    </div>
+
+    <details><summary>&#128203; Reveal Answer Key &mdash; Mock 2</summary>
+      <p><b>1a.</b> Returns = (P &minus; 200) &divide; 200 &times; 100 &rarr; &minus;10%, &minus;5%, 0%, +7.5%, +15%. pR = &minus;1.5, &minus;1.0, 0, 1.5, 2.25 &rarr; <b>E(R) = 1.25%</b>. p(R&minus;R&#772;)&sup2; = 18.984 + 7.812 + 0.469 + 7.812 + 28.359 = <b>Variance 63.44</b> &rarr; <b>SD = 7.96%</b>. Cross-check E(price) = &#8377;202.50 &rarr; 1.25% &#10004;. CV = 6.37 &mdash; an inefficient investment.</p>
+      <p><b>1b.</b> Risk from macroeconomic factors affecting the whole market; non-diversifiable; measured by beta. <b>Market risk</b> (broad decline &mdash; COVID-19 hit even TCS and HDFC Bank), <b>interest rate risk</b> (bond prices move inversely to rates), <b>inflation/purchasing power risk</b> (8% nominal with 6% inflation gives 2% real; at 10% inflation the real return is &minus;2%).</p>
+      <p><b>2a.</b> CV(A) = 9&divide;18 = <b>0.50</b>; CV(B) = 6&divide;14 = <b>0.4286</b>. <b>Fund B is more efficient.</b> Limitation: CV ignores the risk-free rate; the Sharpe ratio, which uses <i>excess</i> return, may rank them differently. CV also says nothing about correlation with other holdings or the systematic/unsystematic split.</p>
+      <p><b>2b.</b> Equity (equity shares, preference shares) &middot; Debt (debentures, bonds, T-bills, CDs) &middot; Hybrid (convertible debentures, convertible preference shares) &middot; Derivative (futures, options, swaps, forwards). Module 2 classification card.</p>
+      <p><b>3a.</b> NAV = market value of one unit, computed at the close of each trading day. NAV = (Total Assets &minus; Total Liabilities) &divide; Units Outstanding = (340 &minus; 22) &divide; 12 = 318 &divide; 12 = <b>&#8377;26.50 per unit</b>.</p>
+      <p><b>3b.</b> <b>Marketability</b> = the existence of an organised market to buy/sell at a fair price. <b>Liquidity</b> = the speed of conversion into cash without loss of value. Listed shares are highly marketable and liquid; property has some marketability but poor liquidity. It matters because an emergency requires <i>liquidity</i>, while exiting at a fair price requires <i>marketability</i>.</p>
+      <p><b>4a.</b> Cost = &#8377;9,000. Borrowed = &#8377;5,400; own = <b>&#8377;3,600</b>. Interest = <b>&#8377;540</b>.<br>
+      At &#8377;70: 10,500 &minus; 9,000 = 1,500 &minus; 540 = 960 &rarr; <b>26.67%</b><br>
+      At &#8377;85: 12,750 &minus; 9,000 = 3,750 &minus; 540 = 3,210 &rarr; <b>89.17%</b><br>
+      <b>E(R) = 57.92%</b> &middot; <b>SD = 31.25%</b><br>
+      Leverage benefits an investor <b>only when asset return exceeds borrowing cost</b>. Here unleveraged return is 29.17% against a 10% cost, so leverage magnified the gain. Below 10% it would have <i>reduced</i> expected return while still increasing risk.</p>
+      <p><b>4b.</b> SEBI-regulated trust: <b>Sponsor</b> (establishes fund, appoints trustees) &middot; <b>Trustees</b> (safeguard investors) &middot; <b>AMC</b> (manages portfolio) &middot; <b>Custodian</b> (holds securities). Types: Equity, Debt, Hybrid, Index, Liquid, Sectoral/Thematic, ELSS. Include NAV and SIP. Module 2 tab.</p>
+      <p><b>5a.</b> Cycle: household savings &rarr; mobilised by banks/FIs &rarr; channelled to business and government &rarr; productive investment &rarr; higher production and employment &rarr; higher income &rarr; higher savings. Individual: wealth creation, inflation protection, goal achievement. Economy: capital formation, industrial expansion, infrastructure, employment.</p>
+      <p><b>5b.</b> Convertible = debt/preference converting to equity at a set ratio; hybrid = combines both features. Advantages, limitations and the ABC Ltd illustration (&#8377;1,000 face value, 7%, converts to 20 shares after 5 years) in Module 2 tab.</p>
+      <p><b>6a.</b> &Sigma;Y = 20.90, &Sigma;X = 29.30, n = 10 &rarr; Y&#772; = <b>2.09</b>, X&#772; = <b>2.93</b>.<br>
+      &Sigma;xy = <b>142.71</b> &middot; &Sigma;x&sup2; = <b>210.04</b> &middot; Cov = <b>14.27</b> &middot; Var(m) = <b>21.00</b><br>
+      <b>&beta; = 14.27 &divide; 21.00 = 0.68</b></p>
+      <p><b>6b.</b> &alpha; = 2.09 &minus; 0.6795(2.93) = 2.09 &minus; 1.991 = <b>0.10</b> &rarr; <b>Rs = 0.10 + 0.68 Rm</b></p>
+      <p><b>6c.</b> At Rm = &minus;8: Rs = 0.10 + 0.6795(&minus;8) = 0.10 &minus; 5.44 = <b>&minus;5.34%</b><br>
+      Advice: &beta; = 0.68 &lt; 1 makes Nestle a <b>defensive</b> scrip &mdash; it falls only about 68% as much as the market. In the expected 8% market decline it loses just 5.34%, outperforming the index by roughly 2.7 percentage points. <b>Yes, an investor should hold it in a bear market</b>; defensive low-beta scrips are precisely what cushion a portfolio during downturns. The positive alpha of 0.10 adds a small return independent of the market.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>MOCK PAPER 3</h2>
+    <p style="font-size:13px;color:var(--muted);">Max Marks: 50 &middot; Duration: 2 Hrs &middot; Units I &amp; II</p>
+
+    <h3>SECTION A &mdash; Answer ALL questions (3 &times; 5 = 15 marks)</h3>
+    <div class="worked">
+      <p><b>1. a)</b> Calculate the expected return, variance and standard deviation for a stock with the following distribution: <i>(5, CO2, L3)</i></p>
+      <table><tr><th>Return (%)</th><td>&minus;20</td><td>&minus;5</td><td>5</td><td>18</td><td>28</td><td>40</td></tr>
+      <tr><th>Probability</th><td>0.05</td><td>0.15</td><td>0.20</td><td>0.25</td><td>0.20</td><td>0.15</td></tr></table>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Distinguish between <b>systematic and unsystematic risk</b> on the basis of any five criteria. <i>(5, CO2, L1)</i></p>
+      <hr>
+      <p><b>2. a)</b> Explain <b>arbitrage</b> with a suitable numerical example and distinguish it from speculation. <i>(5, CO1, L2)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Write short notes on any two: (i) Sovereign Gold Bonds (ii) Public Provident Fund (iii) REITs (iv) Post Office Savings Schemes. <i>(5, CO1, L1)</i></p>
+      <hr>
+      <p><b>3. a)</b> Explain the concept of <b>beta</b> and interpret the following values: &beta; = 1.6, &beta; = 1, &beta; = 0.5, &beta; = 0, &beta; = &minus;0.7. <i>(5, CO2, L2)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain any five <b>money market instruments</b>, stating their maturity and typical issuer. <i>(5, CO1, L1)</i></p>
+    </div>
+
+    <h3>SECTION B &mdash; Answer ALL questions (2 &times; 10 = 20 marks)</h3>
+    <div class="worked">
+      <p><b>4. a)</b> The returns on Securities A and B under three scenarios are given below. Compute the expected return and standard deviation of each, the covariance, and the correlation coefficient. Comment on the diversification benefit. <i>(10, CO2, L4)</i></p>
+      <table><tr><th>Probability</th><td>0.4</td><td>0.4</td><td>0.2</td></tr>
+      <tr><th>Security A (%)</th><td>10</td><td>6</td><td>2</td></tr>
+      <tr><th>Security B (%)</th><td>2</td><td>5</td><td>9</td></tr></table>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain <b>gold</b> as an investment avenue &mdash; its modern forms, advantages, limitations and the factors influencing gold prices. <i>(10, CO1, L2)</i></p>
+      <hr>
+      <p><b>5. a)</b> An investor is evaluating two stocks, W and X. Compute the expected return and standard deviation of each, determine which is more efficient using the coefficient of variation, and advise a risk-averse and an aggressive investor separately. <i>(10, CO2, L5)</i></p>
+      <table><tr><th></th><th colspan="2">Stock W</th><th colspan="2">Stock X</th></tr>
+      <tr><th></th><th>Return (%)</th><th>Prob.</th><th>Return (%)</th><th>Prob.</th></tr>
+      <tr><td></td><td>&minus;25</td><td>0.15</td><td>&minus;15</td><td>0.10</td></tr>
+      <tr><td></td><td>0</td><td>0.35</td><td>5</td><td>0.30</td></tr>
+      <tr><td></td><td>25</td><td>0.35</td><td>20</td><td>0.40</td></tr>
+      <tr><td></td><td>60</td><td>0.15</td><td>35</td><td>0.20</td></tr></table>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain <b>real estate</b> as an investment avenue &mdash; its types, advantages, limitations and price drivers. How do REITs address some of its limitations? <i>(10, CO1, L2)</i></p>
+    </div>
+
+    <h3>SECTION C &mdash; Compulsory (15 marks)</h3>
+    <div class="worked">
+      <p><b>6.</b> The following data give the market return and the return on Britannia Ltd. scrip for a particular period.</p>
+      <table><tr><th>Index Return (Rm)</th><td>0.50</td><td>0.72</td><td>0.40</td><td>0.60</td><td>0.80</td><td>0.45</td><td>0.68</td><td>0.55</td><td>0.48</td></tr>
+      <tr><th>Scrip Return (Ri)</th><td>0.42</td><td>0.55</td><td>0.36</td><td>0.48</td><td>0.60</td><td>0.39</td><td>0.52</td><td>0.45</td><td>0.40</td></tr></table>
+      <p><b>a)</b> What is the <b>beta value</b> of the Britannia scrip? <b>(7 marks)</b><br>
+      <b>b)</b> Compute <b>alpha</b> and state the characteristic line. <b>(4 marks)</b><br>
+      <b>c)</b> If the market return is 2, what would the scrip return be? Interpret the beta and state what type of investor this scrip suits. <b>(4 marks)</b> <i>(CO2, L4)</i></p>
+    </div>
+
+    <details><summary>&#128203; Reveal Answer Key &mdash; Mock 3</summary>
+      <p><b>1a.</b> pR = &minus;1.0, &minus;0.75, 1.0, 4.5, 5.6, 6.0 &rarr; <b>E(R) = 15.35%</b>. p(R&minus;R&#772;)&sup2; = 62.481 + 62.118 + 21.425 + 1.756 + 32.004 + 91.143 = <b>Variance 270.93</b> &rarr; <b>SD = 16.46%</b>. CV = 1.072.</p>
+      <p><b>1b.</b> Meaning &middot; scope &middot; diversifiability &middot; measurement &middot; source &middot; examples. Full 10-point table in Module 1 tab.</p>
+      <p><b>2a.</b> Simultaneous purchase and sale of the same security in different markets to earn risk-free profit from a price gap. Example: ABC Ltd quotes &#8377;980 on NSE and &#8377;990 on BSE &mdash; buy NSE, sell BSE simultaneously, gross profit &#8377;10/share. Differs from speculation in that arbitrage is <b>near risk-free and simultaneous</b>, while speculation holds an open position and bears price risk over time.</p>
+      <p><b>2b.</b> See Module 2 instrument notes.</p>
+      <p><b>3a.</b> Beta measures a security&rsquo;s sensitivity to market movements (systematic risk). &beta; = 1.6 aggressive, 60% more volatile &middot; &beta; = 1 moves with market &middot; &beta; = 0.5 defensive, half as volatile &middot; &beta; = 0 no relationship (T-Bills) &middot; &beta; = &minus;0.7 moves opposite to market, a hedge.</p>
+      <p><b>3b.</b> T-Bills (91/182/364 days, GoI, issued at discount) &middot; Commercial Paper (up to 1 year, high-rated corporates, unsecured) &middot; Certificate of Deposit (negotiable, banks) &middot; Call money (1 day, interbank) &middot; Notice money (2&ndash;14 days) &middot; Repo/Reverse Repo (RBI liquidity tools).</p>
+      <p><b>4a.</b> E(A) = 4.0 + 2.4 + 0.4 = <b>6.8%</b>; E(B) = 0.8 + 2.0 + 1.8 = <b>4.6%</b>.<br>
+      p(A&minus;A&#772;)&sup2; = 4.096 + 0.256 + 4.608 = 8.96 &rarr; <b>&sigma;A = 2.99%</b><br>
+      p(B&minus;B&#772;)&sup2; = 2.704 + 0.064 + 3.872 = 6.64 &rarr; <b>&sigma;B = 2.58%</b><br>
+      p(A&minus;A&#772;)(B&minus;B&#772;) = &minus;3.328 &minus; 0.128 &minus; 4.224 = <b>Cov = &minus;7.68</b><br>
+      r = &minus;7.68 &divide; (2.9933 &times; 2.5768) = <b>&minus;0.996</b><br>
+      Comment: an almost perfectly negative correlation &mdash; combining A and B produces an <b>exceptional diversification benefit</b>, as losses in one are almost entirely offset by gains in the other.</p>
+      <p><b>4b.</b> Gold ETFs, SGBs, Digital Gold &middot; advantages (inflation hedge, independent of equity, reduces portfolio risk) &middot; limitations (no regular income, making charges, storage/insurance, lower long-run returns than equity) &middot; price factors (inflation, global uncertainty, geopolitics, interest rates, exchange rates, central bank policy, demand/supply). Module 2 tab.</p>
+      <p><b>5a.</b> <b>Stock W:</b> pR = &minus;3.75, 0, 8.75, 9.0 &rarr; <b>E(R) = 14%</b>; p(R&minus;R&#772;)&sup2; = 228.15 + 68.60 + 42.35 + 317.40 = <b>656.50</b> &rarr; <b>SD = 25.62%</b>.<br>
+      <b>Stock X:</b> pR = &minus;1.5, 1.5, 8.0, 7.0 &rarr; <b>E(R) = 15%</b>; p(R&minus;R&#772;)&sup2; = 90 + 30 + 10 + 80 = <b>210</b> &rarr; <b>SD = 14.49%</b>.<br>
+      CV(W) = <b>1.830</b>; CV(X) = <b>0.966</b> &rarr; <b>X is far more efficient</b>.<br>
+      <b>Advice:</b> this is a <b>dominance</b> case &mdash; X gives a <i>higher</i> return (15% vs 14%) at <i>substantially lower</i> risk (14.49% vs 25.62%). X therefore dominates W outright and W is an <b>unattractive</b> investment. <b>Both</b> the risk-averse and the aggressive investor should select <b>X</b>. State explicitly that risk appetite does not change the answer here, because no rational investor holds W when X exists.</p>
+      <p><b>5b.</b> Types (residential, commercial, industrial, agricultural, REITs) &middot; advantages (capital appreciation, rental income, inflation protection, diversification, tax benefits) &middot; limitations (high capital, stamp duty and maintenance, illiquidity, legal/title risk, delays) &middot; price factors (location above all, interest rates, policy, infrastructure, population and employment growth, supply/demand). REITs solve the capital and illiquidity problems via exchange-traded, professionally managed exposure. Module 2 tab.</p>
+      <p><b>6a.</b> &Sigma;Rm = 5.18, &Sigma;Ri = 4.17, n = 9 &rarr; R&#772;m = <b>0.5756</b>, R&#772;i = <b>0.4633</b>.<br>
+      &Sigma;xy = <b>0.0865</b> &middot; &Sigma;x&sup2; = <b>0.1448</b> &middot; Cov = <b>0.0096</b> &middot; Var(m) = <b>0.0161</b><br>
+      <b>&beta; = 0.0096 &divide; 0.0161 = 0.60</b> (or &Sigma;xy &divide; &Sigma;x&sup2; = 0.0865 &divide; 0.1448 = 0.5975)</p>
+      <p><b>6b.</b> &alpha; = 0.4633 &minus; 0.5975(0.5756) = 0.4633 &minus; 0.3439 = <b>0.12</b> &rarr; <b>Ri = 0.12 + 0.60 Rm</b></p>
+      <p><b>6c.</b> At Rm = 2: Ri = 0.12 + 0.5975(2) = 0.12 + 1.195 = <b>1.31</b><br>
+      Interpretation: &beta; = 0.60 &lt; 1 makes Britannia a <b>defensive</b> scrip, moving only 60% as much as the market &mdash; typical of an FMCG stock with stable, non-cyclical demand. It suits <b>conservative and risk-averse investors</b>, and is particularly valuable for holding through a bear phase or as the stabilising component of an otherwise aggressive portfolio. The positive alpha of 0.12 means it earns a small return independent of market movement.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>MOCK PAPER 4 <span class="pill red">Harder</span></h2>
+    <p style="font-size:13px;color:var(--muted);">Max Marks: 50 &middot; Duration: 2 Hrs &middot; Units I &amp; II</p>
+
+    <h3>SECTION A &mdash; Answer ALL questions (3 &times; 5 = 15 marks)</h3>
+    <div class="worked">
+      <p><b>1. a)</b> An investor purchased 150 shares of Infosys Ltd. at &#8377;120. The company paid a dividend of &#8377;6 per share and the year-end price was &#8377;138. Compute (i) total rupee return (ii) capital gains yield (iii) dividend yield (iv) total rate of return. <i>(5, CO2, L3)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain the <b>CAPM</b>, stating any five assumptions and three applications. <i>(5, CO2, L2)</i></p>
+      <hr>
+      <p><b>2. a)</b> The risk-free rate is 8% and the market return is 16%. Using the Security Market Line, identify which securities are underpriced and which are overpriced. <i>(5, CO2, L4)</i></p>
+      <table><tr><th>Security</th><td>P</td><td>Q</td><td>R</td></tr>
+      <tr><th>Actual return (%)</th><td>19.0</td><td>11.0</td><td>16.5</td></tr>
+      <tr><th>Beta</th><td>1.10</td><td>0.60</td><td>0.85</td></tr></table>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Distinguish between <b>financial investment and economic investment</b> on the basis of any five criteria. <i>(5, CO1, L1)</i></p>
+      <hr>
+      <p><b>3. a)</b> Explain the meaning of <b>R&sup2;</b> in security analysis. A stock has a correlation of 0.75 with the market &mdash; determine the systematic and diversifiable proportions of its total risk. <i>(5, CO2, L3)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Describe the various types of <b>unsystematic risk</b> and their impact on stock prices. <i>(5, CO2, L1)</i></p>
+    </div>
+
+    <h3>SECTION B &mdash; Answer ALL questions (2 &times; 10 = 20 marks)</h3>
+    <div class="worked">
+      <p><b>4. a)</b> The monthly returns (%) of a scrip and the market index over ten months are given below. Compute <b>beta and alpha</b>. If the market is expected to rise 12% next month, forecast the scrip&rsquo;s return. <i>(10, CO2, L4)</i></p>
+      <table><tr><th>Scrip</th><td>9.1</td><td>&minus;4.2</td><td>13.5</td><td>2.6</td><td>&minus;7.8</td><td>16.2</td><td>5.4</td><td>&minus;1.3</td><td>10.9</td><td>3.7</td></tr>
+      <tr><th>Market</th><td>6.3</td><td>&minus;3.1</td><td>9.2</td><td>1.8</td><td>&minus;5.5</td><td>11.1</td><td>3.9</td><td>&minus;0.7</td><td>7.4</td><td>2.5</td></tr></table>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain the six <b>investment attributes</b> in detail with examples, and explain why no single avenue scores well on all six simultaneously. <i>(10, CO1, L2)</i></p>
+      <hr>
+      <p><b>5. a)</b> A share sells at &#8377;55 and pays no dividend, with an equal chance of selling at &#8377;62 or &#8377;78 at year end. Compute the expected return and risk if <b>300 shares</b> are acquired with <b>70 per cent borrowed funds at 13 per cent</b>. Compare with the unleveraged position and state whether leverage was beneficial. <i>(10, CO2, L4)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain <b>fixed deposits and money market instruments</b> in detail &mdash; their features, types, advantages and limitations. <i>(10, CO1, L2)</i></p>
+    </div>
+
+    <h3>SECTION C &mdash; Compulsory (15 marks)</h3>
+    <div class="worked">
+      <p><b>6.</b> Everyone in the market is anticipating a strongly investor-friendly Union Budget, and analysts expect a sustained rally over the next two quarters. As a portfolio manager you must advise Mr. Sanjay, who wishes to select <b>two</b> securities from the following:</p>
+      <table><tr><th>Scrip</th><th>Beta</th><th>R&sup2;</th><th>Alpha</th><th>Monthly return (%)</th></tr>
+      <tr><td>ALPHA Ltd</td><td>1.42</td><td>0.51</td><td>0.09</td><td>27.40</td></tr>
+      <tr><td>BETA Ltd</td><td>0.48</td><td>0.22</td><td>0.11</td><td>30.10</td></tr>
+      <tr><td>GAMMA Ltd</td><td>1.18</td><td>0.39</td><td>0.06</td><td>31.85</td></tr>
+      <tr><td>DELTA Ltd</td><td>0.91</td><td>0.15</td><td>&minus;0.04</td><td>9.20</td></tr>
+      <tr><td>OMEGA Ltd</td><td>&minus;0.62</td><td>0.31</td><td>0.07</td><td>18.60</td></tr></table>
+      <p>Mr. Sanjay also holds 400 shares purchased at &#8377;45 each, with an equal chance of selling at &#8377;52 or &#8377;66 at year end.</p>
+      <p><b>a)</b> Select two securities and justify your choice, explaining clearly why you rejected each of the others. <b>(9 marks)</b><br>
+      <b>b)</b> Compute the expected return and risk on his existing holding of 400 shares. <b>(4 marks)</b><br>
+      <b>c)</b> State one caution you would give Mr. Sanjay. <b>(2 marks)</b> <i>(CO2, L6)</i></p>
+    </div>
+
+    <details><summary>&#128203; Reveal Answer Key &mdash; Mock 4</summary>
+      <p><b>1a.</b> Investment = 150 &times; 120 = &#8377;18,000. Dividend = &#8377;900. End value = &#8377;20,700. Capital gain = <b>&#8377;2,700</b>.<br>
+      (i) <b>Total rupee return = &#8377;3,600</b> (ii) <b>Capital gains yield = 15%</b> (iii) <b>Dividend yield = 5%</b> (iv) <b>Total return = 20%</b>. Check: 15% + 5% = 20% &#10004; Per-share: (138 &minus; 120 + 6) &divide; 120 = 20% &#10004;</p>
+      <p><b>1b.</b> E(R) = Rf + &beta;(Rm &minus; Rf). Assumptions: rational risk-averse investors &middot; single-period horizon &middot; homogeneous expectations &middot; free borrowing/lending at Rf &middot; perfect competition &middot; no taxes or transaction costs &middot; divisible marketable assets &middot; free information. Applications: required return &middot; identifying under/overpriced securities &middot; cost of equity &middot; SML &middot; Jensen&rsquo;s alpha.</p>
+      <p><b>2a.</b> Market risk premium = 8%.<br>
+      P: required = 8 + 1.10(8) = <b>16.8%</b>; actual 19.0% &rarr; alpha <b>+2.2</b> &rarr; <b>UNDERPRICED (buy)</b><br>
+      Q: required = 8 + 0.60(8) = <b>12.8%</b>; actual 11.0% &rarr; alpha <b>&minus;1.8</b> &rarr; <b>OVERPRICED (avoid)</b><br>
+      R: required = 8 + 0.85(8) = <b>14.8%</b>; actual 16.5% &rarr; alpha <b>+1.7</b> &rarr; <b>UNDERPRICED (buy)</b><br>
+      P and R plot <i>above</i> the SML; Q plots below it.</p>
+      <p><b>2b.</b> Meaning &middot; nature &middot; GDP effect &middot; wealth effect &middot; examples &middot; liquidity &middot; time horizon. Full 10-point table in Module 1 tab.</p>
+      <p><b>3a.</b> R&sup2; = r&sup2; = the proportion of total risk that is <b>systematic</b>; 1 &minus; R&sup2; is diversifiable. With r = 0.75: R&sup2; = 0.5625 &rarr; <b>56.25% systematic</b>, <b>43.75% unsystematic</b>. A high R&sup2; also means beta is a more reliable predictor.</p>
+      <p><b>3b.</b> Company/industry-specific, diversifiable. <b>Business risk</b> (sales, competition, technology, labour) and <b>financial risk</b> (leverage, interest obligations, default). Impact: moves one stock or sector while the index is unaffected.</p>
+      <p><b>4a.</b> &Sigma;Y = 48.10, &Sigma;X = 32.90, n = 10 &rarr; Y&#772; = <b>4.81</b>, X&#772; = <b>3.29</b>. &Sigma;xy = <b>375.58</b>, &Sigma;x&sup2; = <b>259.11</b>.<br>
+      <b>&beta; = 1.45</b> &middot; <b>&alpha; = 4.81 &minus; 1.4495(3.29) = 0.04</b><br>
+      Forecast at Rm = 12: Rs = 0.04 + 1.4495(12) = <b>17.43%</b>. Aggressive scrip, ~45% more volatile than the market; negligible alpha means almost all return comes from market movement.</p>
+      <p><b>4b.</b> Risk, Return, Security, Marketability, Liquidity, Convenience &mdash; full table with examples in Module 2 tab. No avenue scores well on all six because they involve <b>trade-offs</b>: high safety (G-secs) means low return; high return (equity) means low safety; high liquidity (savings account) means low growth. Include the Mrs. Priya case.</p>
+      <p><b>5a.</b> Cost = &#8377;16,500. Borrowed = &#8377;11,550; own = <b>&#8377;4,950</b>. Interest = <b>&#8377;1,386</b>.<br>
+      At &#8377;62: 18,600 &minus; 16,500 = 2,100 &minus; 1,386 = 714 &rarr; <b>14.42%</b><br>
+      At &#8377;78: 23,400 &minus; 16,500 = 6,900 &minus; 1,386 = 5,514 &rarr; <b>111.39%</b><br>
+      <b>E(R) = 62.91%</b> &middot; <b>SD = 48.48%</b><br>
+      <b>Unleveraged:</b> 2,100&divide;16,500 = 12.73%; 6,900&divide;16,500 = 41.82% &rarr; E(R) = <b>27.27%</b>, SD = <b>14.55%</b><br>
+      <b>Verdict:</b> leverage <b>was beneficial</b> &mdash; return rose from 27.27% to 62.91% because the unleveraged return comfortably exceeded the 13% borrowing cost. But risk rose from 14.55% to 48.48%, more than tripling. Roughly 2.3&times; the return for 3.3&times; the risk &mdash; acceptable only for an aggressive investor.</p>
+      <p><b>5b.</b> FDs: guaranteed returns, flexible tenure, payout options, loans against FD, DICGC protection; limitations of lower returns and premature-withdrawal penalty. Money market: T-Bills (91/182/364 days), CP, CD, call money (1 day), notice money (2&ndash;14 days), repo/reverse repo. Module 2 tab.</p>
+      <p><b>6a.</b> Signal: investor-friendly budget + expected rally = <b>bull market</b>. Rule: high beta, confirmed by high R&sup2; and positive alpha.<br>
+      <b>SELECT ALPHA Ltd</b> &mdash; highest beta (1.42) captures maximum upside; <b>highest R&sup2; (0.51)</b> makes that beta the most dependable in the set; positive alpha (0.09); strong 27.40% return.<br>
+      <b>SELECT GAMMA Ltd</b> &mdash; beta 1.18 comfortably aggressive, second-best R&sup2; (0.39), positive alpha, and the <b>highest return (31.85%)</b>.<br>
+      <b>Reject BETA Ltd</b> &mdash; despite the highest alpha (0.11) and a tempting 30.10%, beta of 0.48 is <b>highly defensive</b> and cannot participate in a budget-driven rally; R&sup2; of 0.22 is weak.<br>
+      <b>Reject DELTA Ltd</b> &mdash; <b>negative alpha (&minus;0.04)</b> destroys value independent of the market; R&sup2; of 0.15 makes its beta unreliable; 9.20% is the weakest return.<br>
+      <b>Reject OMEGA Ltd</b> &mdash; <b>negative beta (&minus;0.62)</b> means it moves against the market and would <b>fall while everything else rises</b>. A fine crisis hedge, entirely wrong for this view.</p>
+      <p><b>6b.</b> Investment = 400 &times; 45 = &#8377;18,000.<br>
+      At &#8377;52: 20,800 &rarr; gain 2,800 &rarr; <b>15.56%</b> &middot; At &#8377;66: 26,400 &rarr; gain 8,400 &rarr; <b>46.67%</b><br>
+      <b>E(R) = 31.11%</b> &middot; <b>SD = (46.67 &minus; 15.56) &divide; 2 = 15.56%</b></p>
+      <p><b>6c.</b> Both picks are high-beta and will fall hardest if the budget disappoints &mdash; a beta of 1.42 cuts both ways. The recommendation holds <i>only</i> while the bullish view does, and should be reviewed immediately after the budget. He may also wish to retain a small hedge, since his entire selection is now positively correlated with the market.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>MOCK PAPER 5 <span class="pill red">Hardest</span></h2>
+    <p style="font-size:13px;color:var(--muted);">Max Marks: 50 &middot; Duration: 2 Hrs &middot; Units I &amp; II</p>
+
+    <h3>SECTION A &mdash; Answer ALL questions (3 &times; 5 = 15 marks)</h3>
+    <div class="worked">
+      <p><b>1. a)</b> A stock costing &#8377;480 pays no dividends. Compute the expected return and standard deviation from the data below, and comment on the efficiency of the investment. <i>(5, CO2, L4)</i></p>
+      <table><tr><th>Price (&#8377;)</th><td>420</td><td>450</td><td>480</td><td>510</td><td>540</td></tr>
+      <tr><th>Probability</th><td>0.10</td><td>0.25</td><td>0.30</td><td>0.20</td><td>0.15</td></tr></table>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain <b>security, portfolio, speculation, gambling and arbitrage</b>, bringing out the distinction between them. <i>(5, CO1, L1)</i></p>
+      <hr>
+      <p><b>2. a)</b> An investor buys 400 shares at &#8377;45 with an equal chance of selling at &#8377;52 or &#8377;66 at year end. Compute the expected return and risk. <i>(5, CO2, L3)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain how <b>emerging trends and economic conditions</b> influence the risk and return profiles of various investment avenues. <i>(5, CO1, L2)</i></p>
+      <hr>
+      <p><b>3. a)</b> The risk-free rate is 7% and the expected market return is 15%. Compute the required return for securities with betas of 0.6, 1.0 and 1.5, and explain what the results show about the risk&ndash;return relationship. <i>(5, CO2, L3)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Distinguish between a <b>financial asset and a real asset</b>, giving suitable examples. <i>(5, CO1, L1)</i></p>
+    </div>
+
+    <h3>SECTION B &mdash; Answer ALL questions (2 &times; 10 = 20 marks)</h3>
+    <div class="worked">
+      <p><b>4. a)</b> Explain <b>mutual funds</b> in detail &mdash; the structure of the industry in India, types of schemes, NAV, SIP and rupee-cost averaging, advantages and limitations. <i>(10, CO1, L2)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain <b>ETFs</b> &mdash; their meaning, types, features and advantages &mdash; and bring out clearly how they differ from mutual funds. <i>(10, CO1, L2)</i></p>
+      <hr>
+      <p><b>5. a)</b> Explain the various <b>measures of risk</b> used in security analysis &mdash; variance, standard deviation, coefficient of variation, beta, covariance and correlation &mdash; explaining when each is appropriate. <i>(10, CO2, L2)</i></p>
+      <p style="text-align:center;"><b>(OR)</b></p>
+      <p><b>b)</b> Explain <b>insurance schemes</b> as a component of financial planning &mdash; meaning, the principle of risk pooling, types, advantages and limitations. <i>(10, CO1, L2)</i></p>
+    </div>
+
+    <h3>SECTION C &mdash; Compulsory (15 marks)</h3>
+    <div class="worked">
+      <p><b>6.</b> Monthly return data in per cent for Tata Steel Ltd. and the NSE Nifty over a twelve-month period are given below.</p>
+      <table><tr><th>Month</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+      <tr><th>Tata Steel</th><td>11.2</td><td>&minus;6.5</td><td>15.8</td><td>3.4</td><td>&minus;9.1</td><td>18.7</td><td>6.9</td><td>&minus;2.2</td><td>13.5</td><td>4.6</td><td>&minus;4.8</td><td>8.3</td></tr>
+      <tr><th>Nifty</th><td>7.6</td><td>&minus;4.8</td><td>10.9</td><td>2.5</td><td>&minus;6.7</td><td>12.8</td><td>4.7</td><td>&minus;1.5</td><td>9.2</td><td>3.1</td><td>&minus;3.4</td><td>5.7</td></tr></table>
+      <p>The analyst also reports that Tata Steel&rsquo;s standard deviation of return is <b>8.90</b> and its correlation with the market is <b>0.940</b>.</p>
+      <p><b>a)</b> Calculate the <b>beta and alpha</b> of Tata Steel. <b>(7 marks)</b><br>
+      <b>b)</b> Compute <b>R&sup2;</b> and determine the systematic and unsystematic proportions of its total risk. <b>(4 marks)</b><br>
+      <b>c)</b> The economy is emerging from a recession and a broad recovery is expected. Advise whether Tata Steel should be included in the portfolio, and forecast its return if the Nifty rises 16%. <b>(4 marks)</b> <i>(CO2, L6)</i></p>
+    </div>
+
+    <details><summary>&#128203; Reveal Answer Key &mdash; Mock 5</summary>
+      <p><b>1a.</b> Returns = (P &minus; 480) &divide; 480 &times; 100 &rarr; &minus;12.5%, &minus;6.25%, 0%, +6.25%, +12.5%. pR = &minus;1.25, &minus;1.5625, 0, 1.25, 1.875 &rarr; <b>E(R) = 0.3125%</b>. p(R&minus;R&#772;)&sup2; = 16.416 + 10.767 + 0.029 + 7.051 + 22.280 = <b>Variance 56.54</b> &rarr; <b>SD = 7.52%</b>. Cross-check E(price) = &#8377;481.50 &#10004;<br>
+      Comment: CV = 7.52 &divide; 0.3125 = <b>24.06</b> &mdash; an extraordinarily poor trade-off; 7.52% risk for 0.31% expected return. <b>Reject.</b></p>
+      <p><b>1b.</b> Security (tradable instrument representing ownership/debt) &middot; Portfolio (collection of assets held to balance risk and return) &middot; Speculation (short-term, trend-based, high risk) &middot; Gambling (pure chance, no asset creation, negative expected value) &middot; Arbitrage (simultaneous buy-sell across markets, near risk-free). Use the four-column comparison table in Module 1 tab.</p>
+      <p><b>2a.</b> Investment = 400 &times; 45 = &#8377;18,000. At &#8377;52: gain 2,800 &rarr; <b>15.56%</b>; at &#8377;66: gain 8,400 &rarr; <b>46.67%</b>. <b>E(R) = 31.11%</b>, <b>SD = (46.67 &minus; 15.56) &divide; 2 = 15.56%</b>.</p>
+      <p><b>2b.</b> Economic conditions (inflation, interest rates, growth/recession, taxation, exchange rates, policy) and emerging trends (digital platforms, REITs/InvITs, SGBs and Gold ETFs, ETFs, crypto, globalisation, ESG). Conclude that these forces do not affect all avenues equally &mdash; the rate rise that hurts bondholders helps depositors &mdash; which is why the six attributes must be reassessed periodically. See Past Papers tab, PYQ-2.</p>
+      <p><b>3a.</b> Market risk premium = 15 &minus; 7 = 8%.<br>
+      &beta; = 0.6 &rarr; E(R) = 7 + 0.6(8) = <b>11.8%</b> &middot; &beta; = 1.0 &rarr; 7 + 8 = <b>15.0%</b> &middot; &beta; = 1.5 &rarr; 7 + 12 = <b>19.0%</b><br>
+      The results show the risk&ndash;return relationship is <b>linear in beta</b>: each additional unit of systematic risk adds exactly the market risk premium (8%) to the required return. A beta of 1 returns precisely the market return. Investors are compensated <i>only</i> for systematic risk, not for total risk.</p>
+      <p><b>3b.</b> Financial asset = a claim on future income or on a real asset (shares, bonds, MF units); real asset = a tangible productive asset (land, buildings, gold, machinery). Differ on nature, GDP contribution, liquidity, divisibility, return form, storage, regulation, inflation behaviour. Full table in Past Papers tab, PYQ-1.</p>
+      <p><b>4a.</b> Sponsor, Trustees, AMC, Custodian &middot; Equity/Debt/Hybrid/Index/Liquid/Sectoral/ELSS &middot; NAV = (Assets &minus; Liabilities) &divide; Units &middot; SIP and rupee-cost averaging &middot; advantages and limitations. Full detail in Module 2 tab.</p>
+      <p><b>4b.</b> ETF = pooled fund whose units are <b>listed and traded on an exchange throughout the day</b>. Types: Equity, Gold, Bond, Sectoral, International. Features: diversification, intraday liquidity, low expense ratio (passive), transparency. <b>Key differences from MFs:</b> ETFs trade on an exchange and need a demat account and are priced continuously; mutual funds are bought from the AMC and priced once daily at NAV. ETFs generally cost less because they are passively managed.</p>
+      <p><b>5a.</b> <b>Variance</b> &mdash; average squared deviation, in squared units so hard to interpret. <b>SD</b> &mdash; square root of variance, in the same units as return; the standard measure of <i>total</i> risk; use when comparing investments with the <i>same</i> expected return. <b>CV</b> &mdash; risk per unit of return; use when expected returns <i>differ</i>. <b>Beta</b> &mdash; measures <i>systematic</i> risk only; use for portfolio and market-outlook decisions. <b>Covariance</b> &mdash; direction of co-movement between two securities, but unit-dependent. <b>Correlation</b> &mdash; standardised covariance between &minus;1 and +1; use to assess diversification benefit.</p>
+      <p><b>5b.</b> Contractual agreement; principle of <b>risk pooling</b>; life insurance (term, whole life, endowment, money back, ULIP, child, pension) and general insurance (health, motor, property, travel, marine, fire, crop); advantages and limitations. Key line: insurance is a <b>risk-management tool, not a high-return investment</b>. Module 2 tab.</p>
+      <p><b>6a.</b> &Sigma;Y = 59.80, &Sigma;X = 40.10, n = 12 &rarr; Y&#772; = <b>4.9833</b>, X&#772; = <b>3.3417</b>.<br>
+      &Sigma;xy = <b>635.36</b> &middot; &Sigma;x&sup2; = <b>443.23</b> &middot; Cov = <b>52.95</b> &middot; Var(m) = <b>36.94</b><br>
+      <b>&beta; = 52.95 &divide; 36.94 = 1.43</b><br>
+      &alpha; = 4.9833 &minus; 1.4335(3.3417) = 4.9833 &minus; 4.790 = <b>0.19</b> &rarr; Rs = 0.19 + 1.43 Rm</p>
+      <p><b>6b.</b> R&sup2; = r&sup2; = 0.940&sup2; = <b>0.8836</b> &rarr; <b>88.36% of total risk is systematic</b>; <b>11.64% is unsystematic/diversifiable</b>.<br>
+      Cross-check using &beta; = r&middot;&sigma;s &divide; &sigma;m: &sigma;m = 0.940 &times; 8.90 &divide; 1.4335 = <b>5.84</b> &mdash; consistent with a market SD around 6.</p>
+      <p><b>6c.</b> <b>Yes &mdash; include Tata Steel.</b> Three reasons, all of which should be stated: (i) &beta; = 1.43 is <b>aggressive</b>, so it will capture roughly 43% more upside than the market in the expected recovery; (ii) R&sup2; of <b>0.8836</b> is exceptionally high, meaning its beta is a <b>highly reliable</b> predictor &mdash; the stock genuinely tracks the market rather than moving on company-specific noise; (iii) alpha is positive (0.19), adding a small return independent of the market.<br>
+      <b>Forecast at Rm = 16:</b> Rs = 0.19 + 1.4335(16) = 0.19 + 22.94 = <b>23.13%</b><br>
+      <b>Caution to add:</b> the same 1.43 beta that delivers 23% in a 16% rally would deliver roughly &minus;23% in a 16% fall, and with 88% of its risk being systematic, <b>diversification cannot protect against that</b>. The recommendation depends entirely on the recovery view being correct.</p>
+    </details>
+  </div>
+
+  <div class="card" style="background:#fffaf0;border:1px solid #f0d9a3;">
+    <h2>Marking scheme &mdash; grade yourself honestly</h2>
+    <table>
+      <tr><th>Element</th><th>Marks</th></tr>
+      <tr><td>Formula stated before substituting</td><td>1 per numerical</td></tr>
+      <tr><td>Table built with all required columns</td><td>1&ndash;2</td></tr>
+      <tr><td>Correct arithmetic throughout</td><td>2&ndash;4</td></tr>
+      <tr><td>Final answer stated with units (% or &#8377;)</td><td>1</td></tr>
+      <tr><td>Interpretation / recommendation sentence</td><td><b>1&ndash;2 &mdash; most commonly forgotten</b></td></tr>
+      <tr><td>Theory: definition given first</td><td>1</td></tr>
+      <tr><td>Theory: required number of points covered</td><td>3</td></tr>
+      <tr><td>Theory: example or illustration included</td><td>1</td></tr>
+    </table>
+    <p><span class="pill gold">Target</span> Above <b>35/50</b> means you are in good shape. Below <b>25/50</b>, go back to the Formulas and Full Problem Sheet tabs before attempting the next paper.</p>
+    <p><b>If you only have time for one:</b> do <b>Mock 5</b> &mdash; its Section C combines beta, alpha, R&sup2;, forecasting and a reasoned recommendation in a single question, which is the most demanding combination you could face. If you only have time for one <i>easy</i> confidence-builder, do <b>Mock 1</b>.</p>
+    <p><b>Beta answers across the five papers, for quick self-checking:</b> Mock 1 &beta; = <b>1.40</b> &middot; Mock 2 &beta; = <b>0.68</b> &middot; Mock 3 &beta; = <b>0.60</b> &middot; Mock 5 &beta; = <b>1.43</b>. If your beta is wildly different, check that you used the <i>market</i> deviation for x&sup2;.</p>
   </div>
 </section>
 
