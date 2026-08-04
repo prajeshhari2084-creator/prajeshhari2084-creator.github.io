@@ -85,6 +85,7 @@ const tabs = [
   {id:'formulas', label:'🧮 Formulas'},
   {id:'practice', label:'✍️ Solved Problems'},
   {id:'cases', label:'🧩 Case Studies'},
+  {id:'sheet', label:'📝 Full Problem Sheet'},
   {id:'definitions', label:'📖 Definitions'},
 ];
 
@@ -869,6 +870,419 @@ document.querySelectorAll('nav button').forEach(btn=>{
       <div class="step"><b>Caution to add in your answer:</b> both selections carry the highest volatility in the group. That's acceptable only because the market outlook is bullish — if the expected rally doesn't happen, these two would also fall the hardest. Naming this trade-off explicitly is what separates a full-marks answer from a partial one.</div>
     </div>
     <p style="font-size:13.5px;"><span class="pill gold">How to reuse this template</span> Any case that gives you a market signal (bullish/bearish/recovering) plus a table of Beta/R²/correlation/return for several stocks is testing the exact same logic: bull → high Beta + high R² + positive alpha; bear/uncertain → low or negative Beta as a hedge. Apply Drill 5 above and you can answer any variant of this case.</p>
+  </div>
+</section>
+
+<!-- ================= FULL PROBLEM SHEET ================= -->
+<section class="tab" id="sheet">
+  <div class="card" style="background:#eef2ff;border:1px solid #c7d2fe;">
+    <h2>📝 Your complete class problem sheet — all 24 sums solved</h2>
+    <p>Every problem from <span class="mono">SAPM RISK AND RETURN Problems.docx</span>, worked step by step with the formula stated, the full table, the answer, and the interpretation line that earns the extra marks. <b>Every figure here was recomputed and verified</b> — don't just read them, cover the solution and try each one on paper first.</p>
+    <p><span class="pill red">Two corrections</span> Where my numbers differ from any circulated "solutions" doc, mine are the verified ones. Specifically: <b>Q7 alpha is 5.44, not 4.44</b> (that doc added 5.005 + 0.43 and wrote 4.44), and <b>Q7's forecast is therefore −0.68%, not −1.71%</b>. See Q7 for the full working.</p>
+  </div>
+
+  <div class="card">
+    <h2>Section 1 — Main problems (Q1–Q11)</h2>
+
+    <div class="worked">
+      <b>Q1 — Expected return on a share</b>
+      <p><i>A share is currently selling at ₹50. A dividend of ₹2 is expected during the year and the share could be sold at ₹54 at year end. Calculate the expected return.</i></p>
+      <div class="step"><b>Formula:</b> <span class="mono">R = [D + (P₁ − P₀)] ÷ P₀ × 100</span></div>
+      <div class="step">R = [2 + (54 − 50)] ÷ 50 × 100 = [2 + 4] ÷ 50 × 100 = 6 ÷ 50 × 100</div>
+      <div class="step"><b>✅ Answer: R = 12%</b></div>
+      <div class="step"><b>Interpretation (write this):</b> the 12% splits into a <b>dividend yield of 4%</b> (2÷50) and a <b>capital gain of 8%</b> (4÷50). Breaking the return into its two components shows you understand that return comes from income <i>and</i> appreciation.</div>
+    </div>
+
+    <div class="worked">
+      <b>Q2 — Expected return &amp; SD from a probability distribution</b>
+      <p><i>Returns: −25, −10, 0, 15, 20, 30, 35 with probabilities 0.05, 0.10, 0.10, 0.15, 0.25, 0.20, 0.15.</i></p>
+      <div class="step"><b>Formulas:</b> <span class="mono">R̄ = Σ pR</span> · <span class="mono">σ² = Σ p(R − R̄)²</span> · <span class="mono">σ = √σ²</span></div>
+      <table>
+        <tr><th>R (%)</th><th>p</th><th>pR</th><th>R − R̄</th><th>(R−R̄)²</th><th>p(R−R̄)²</th></tr>
+        <tr><td>−25</td><td>0.05</td><td>−1.25</td><td>−41.25</td><td>1701.56</td><td>85.08</td></tr>
+        <tr><td>−10</td><td>0.10</td><td>−1.00</td><td>−26.25</td><td>689.06</td><td>68.91</td></tr>
+        <tr><td>0</td><td>0.10</td><td>0.00</td><td>−16.25</td><td>264.06</td><td>26.41</td></tr>
+        <tr><td>15</td><td>0.15</td><td>2.25</td><td>−1.25</td><td>1.56</td><td>0.23</td></tr>
+        <tr><td>20</td><td>0.25</td><td>5.00</td><td>3.75</td><td>14.06</td><td>3.52</td></tr>
+        <tr><td>30</td><td>0.20</td><td>6.00</td><td>13.75</td><td>189.06</td><td>37.81</td></tr>
+        <tr><td>35</td><td>0.15</td><td>5.25</td><td>18.75</td><td>351.56</td><td>52.73</td></tr>
+        <tr><td></td><td><b>1.00</b></td><td><b>16.25</b></td><td></td><td></td><td><b>274.69</b></td></tr>
+      </table>
+      <div class="step"><b>✅ E(R) = 16.25% · Variance = 274.69 · SD = √274.69 = 16.57%</b></div>
+      <div class="step"><b>Interpretation:</b> returns are expected to deviate about ±16.57% around a mean of 16.25% — a fairly volatile stock. CV = 16.57 ÷ 16.25 = <b>1.02</b>, i.e. roughly one unit of risk per unit of return.</div>
+    </div>
+
+    <div class="worked">
+      <b>Q3 — Prices with probabilities (cost ₹120, no dividend) ⭐</b>
+      <p><i>Prices 115, 120, 125, 130, 135, 140 with probabilities 0.1, 0.1, 0.2, 0.3, 0.2, 0.1. Find (a) expected return (b) standard deviation.</i></p>
+      <div class="step"><b>Step 1 — convert prices to returns:</b> <span class="mono">R = (P − 120) ÷ 120 × 100</span>. Never apply probabilities to rupee prices.</div>
+      <table>
+        <tr><th>P</th><th>R (%)</th><th>p</th><th>pR</th><th>R − R̄</th><th>p(R−R̄)²</th></tr>
+        <tr><td>115</td><td>−4.17</td><td>0.10</td><td>−0.417</td><td>−11.25</td><td>12.656</td></tr>
+        <tr><td>120</td><td>0.00</td><td>0.10</td><td>0.000</td><td>−7.08</td><td>5.017</td></tr>
+        <tr><td>125</td><td>4.17</td><td>0.20</td><td>0.833</td><td>−2.92</td><td>1.701</td></tr>
+        <tr><td>130</td><td>8.33</td><td>0.30</td><td>2.500</td><td>1.25</td><td>0.469</td></tr>
+        <tr><td>135</td><td>12.50</td><td>0.20</td><td>2.500</td><td>5.42</td><td>5.868</td></tr>
+        <tr><td>140</td><td>16.67</td><td>0.10</td><td>1.667</td><td>9.58</td><td>9.184</td></tr>
+        <tr><td></td><td></td><td><b>1.00</b></td><td><b>7.083</b></td><td></td><td><b>34.90</b></td></tr>
+      </table>
+      <div class="step"><b>✅ (a) E(R) = 7.08%   (b) Variance = 34.90, SD = 5.91%</b></div>
+      <div class="step"><b>10-second cross-check:</b> expected price = Σ p·P = ₹128.50 → (128.50 − 120) ÷ 120 × 100 = 7.08% ✔ Write this line; it proves your working independently.</div>
+      <div class="step"><b>Interpretation:</b> CV = 5.91 ÷ 7.08 = <b>0.835</b> — the investor bears about 0.84 units of risk per unit of return.</div>
+    </div>
+
+    <div class="worked">
+      <b>Q4 — Leveraged / borrowed-funds purchase ⭐⭐ (highest-weight type)</b>
+      <p><i>Share at ₹43, no dividend, fifty-fifty chance of ₹55 or ₹60 at year end. 250 shares acquired with 80% borrowed funds at 12%. Find expected return and risk.</i></p>
+      <div class="step"><b>Step 1 — Total cost:</b> 250 × 43 = <b>₹10,750</b></div>
+      <div class="step"><b>Step 2 — Split the funding:</b> Borrowed = 80% × 10,750 = <b>₹8,600</b> · Own funds = 20% × 10,750 = <b>₹2,150</b></div>
+      <div class="step"><b>Step 3 — Interest:</b> 8,600 × 12% = <b>₹1,032</b> — a fixed rupee amount, identical in both outcomes</div>
+      <table>
+        <tr><th></th><th>Price ₹55</th><th>Price ₹60</th></tr>
+        <tr><td>End value (250 × P)</td><td>13,750</td><td>15,000</td></tr>
+        <tr><td>Less: total cost</td><td>(10,750)</td><td>(10,750)</td></tr>
+        <tr><td>Gross gain</td><td>3,000</td><td>4,250</td></tr>
+        <tr><td>Less: interest</td><td>(1,032)</td><td>(1,032)</td></tr>
+        <tr><td><b>Net gain</b></td><td><b>1,968</b></td><td><b>3,218</b></td></tr>
+        <tr><td><b>Return on OWN funds (₹2,150)</b></td><td><b>91.53%</b></td><td><b>149.67%</b></td></tr>
+      </table>
+      <div class="step"><b>Step 5:</b> E(R) = 0.5(91.53) + 0.5(149.67) · <b>Step 6:</b> two equally likely outcomes → σ = (149.67 − 91.53) ÷ 2</div>
+      <div class="step"><b>✅ E(R) = 120.60% · Risk (SD) = 29.07%</b></div>
+      <div class="step">⚠️ <b>The trap:</b> divide net gain by <b>own funds (₹2,150)</b>, never by total cost. This single step is where most marks are lost.</div>
+      <div class="step"><b>Interpretation:</b> leverage magnified both return and risk. It worked in the investor's favour <i>because</i> the asset's return far exceeded the 12% borrowing cost. Compare with PE-6, where it didn't.</div>
+    </div>
+
+    <div class="worked">
+      <b>Q5 — Beta of ITC (covariance method)</b>
+      <p><i>12 months of ITC and BSE National Index returns. Calculate beta.</i></p>
+      <div class="step"><b>Formula:</b> <span class="mono">β = Cov(s,m) ÷ Var(m)</span> where Cov = Σxy ÷ n and Var(m) = Σx² ÷ n</div>
+      <div class="step"><b>Means:</b> R̄(ITC) = 111.69 ÷ 12 = <b>9.31%</b> · R̄(BSE) = 49.82 ÷ 12 = <b>4.15%</b></div>
+      <table>
+        <tr><th>Month</th><th>ITC (Y)</th><th>BSE (X)</th><th>y = Y−9.31</th><th>x = X−4.15</th><th>xy</th><th>x²</th></tr>
+        <tr><td>1</td><td>9.43</td><td>7.41</td><td>0.12</td><td>3.26</td><td>0.40</td><td>10.62</td></tr>
+        <tr><td>2</td><td>0.00</td><td>−5.33</td><td>−9.31</td><td>−9.48</td><td>88.25</td><td>89.90</td></tr>
+        <tr><td>3</td><td>−4.31</td><td>−7.35</td><td>−13.62</td><td>−11.50</td><td>156.62</td><td>132.29</td></tr>
+        <tr><td>4</td><td>−18.92</td><td>−14.64</td><td>−28.23</td><td>−18.79</td><td>530.40</td><td>353.13</td></tr>
+        <tr><td>5</td><td>−6.67</td><td>1.58</td><td>−15.98</td><td>−2.57</td><td>41.08</td><td>6.61</td></tr>
+        <tr><td>6</td><td>26.57</td><td>15.19</td><td>17.26</td><td>11.04</td><td>190.55</td><td>121.84</td></tr>
+        <tr><td>7</td><td>20.00</td><td>5.11</td><td>10.69</td><td>0.96</td><td>10.25</td><td>0.92</td></tr>
+        <tr><td>8</td><td>2.93</td><td>0.76</td><td>−6.38</td><td>−3.39</td><td>21.63</td><td>11.50</td></tr>
+        <tr><td>9</td><td>5.25</td><td>−0.97</td><td>−4.06</td><td>−5.12</td><td>20.78</td><td>26.23</td></tr>
+        <tr><td>10</td><td>21.45</td><td>10.44</td><td>12.14</td><td>6.29</td><td>76.36</td><td>39.54</td></tr>
+        <tr><td>11</td><td>23.13</td><td>17.47</td><td>13.82</td><td>13.32</td><td>184.11</td><td>177.38</td></tr>
+        <tr><td>12</td><td>32.83</td><td>20.15</td><td>23.52</td><td>16.00</td><td>376.33</td><td>255.95</td></tr>
+        <tr><td><b>Σ</b></td><td><b>111.69</b></td><td><b>49.82</b></td><td></td><td></td><td><b>1696.78</b></td><td><b>1225.91</b></td></tr>
+      </table>
+      <div class="step">Cov = 1696.78 ÷ 12 = <b>141.40</b> · Var(m) = 1225.91 ÷ 12 = <b>102.16</b> · β = 141.40 ÷ 102.16</div>
+      <div class="step"><b>✅ Beta of ITC = 1.38</b> (α = Ȳ − βX̄ = 9.31 − 1.38(4.15) = <b>3.56</b>, if asked)</div>
+      <div class="step"><b>Time-saver:</b> the ÷n cancels in β, so you can go straight to <span class="mono">β = Σxy ÷ Σx² = 1696.78 ÷ 1225.91 = 1.38</span>. Say so in the answer — it reads as confidence, not laziness.</div>
+      <div class="step"><b>Interpretation:</b> ITC is 38% more volatile than the index — an <b>aggressive</b> scrip. A 10% market rise implies ~13.8% in ITC; a 10% fall implies ~13.8% down.</div>
+    </div>
+
+    <div class="worked">
+      <b>Q6 — Same beta by the regression model</b>
+      <p><i>Using the Q5 data, calculate beta with the regression (least-squares) model.</i></p>
+      <div class="step"><b>Formula:</b> <span class="mono">β = [nΣXY − ΣXΣY] ÷ [nΣX² − (ΣX)²]</span> where X = market, Y = stock</div>
+      <div class="step"><b>Inputs:</b> n = 12 · ΣX = 49.82 · ΣY = 111.69 · ΣXY = 2160.48 · ΣX² = 1432.75</div>
+      <div class="step">β = [12(2160.48) − (49.82)(111.69)] ÷ [12(1432.75) − (49.82)²]</div>
+      <div class="step">β = [25,925.76 − 5,564.38] ÷ [17,193.00 − 2,482.03] = 20,361.38 ÷ 14,710.96</div>
+      <div class="step"><b>✅ Beta = 1.38 — identical to the covariance method</b></div>
+      <div class="step"><b>Write this line for guaranteed marks:</b> "Both the covariance method and the regression (least-squares) method must yield the same beta, since beta is nothing but the slope of the regression of security returns on market returns."</div>
+    </div>
+
+    <div class="worked">
+      <b>Q7 — Alpha and Beta of ONGC + forecast ⚠️ (contains a data trap)</b>
+      <p><i>12 months of ONGC and NSE returns. (a) Calculate alpha and beta. (b) If the NSE is expected to rise 15% next month, what return would you expect from ONGC?</i></p>
+      <div class="step"><b>Means:</b> R̄(ONGC) = 60.06 ÷ 12 = <b>5.005%</b> · R̄(NSE) = 12.72 ÷ 12 = <b>1.06%</b></div>
+      <div class="step"><b>Sums:</b> Σxy = <b>−24.21</b> · Σx² = <b>59.41</b> (x = NSE deviation)</div>
+      <div class="step">Cov = −24.21 ÷ 12 = −2.02 · Var(m) = 59.41 ÷ 12 = 4.95</div>
+      <div class="step"><b>β = −2.02 ÷ 4.95 = −0.41</b></div>
+      <div class="step"><b>α = R̄s − β·R̄m = 5.005 − (−0.4076 × 1.06) = 5.005 + 0.432 = 5.44</b></div>
+      <div class="step"><b>✅ (a) α = 5.44 · β = −0.41</b></div>
+      <div class="step"><b>(b) Forecast:</b> Rs = α + β·Rm = 5.44 + (−0.4076)(15) = 5.44 − 6.11 → <b>✅ Rs = −0.68%</b></div>
+      <div class="step">⚠️ <b>Data warning — mention this in the exam and you stand out.</b> The 12th-month ONGC figure of <b>32.83</b> is identical to the 12th-month ITC figure in Q5 and is almost certainly a printing error. It is a single extreme outlier that <i>flips the sign of beta</i>. Every other month sits between −3.81 and +9.13, so ONGC plainly tracks the market positively. Show the working with the printed data, then add this note — examiners reward spotting outliers.</div>
+      <div class="step"><b>If month 12 were 3.83 instead:</b> R̄(ONGC) ≈ 2.59, and beta comes out around <b>+1.07</b> with α ≈ +1.46, giving an expected return of 1.46 + 1.07(15) ≈ <b>17.5%</b> — a far more sensible result for an aggressive energy stock.</div>
+    </div>
+
+    <div class="worked">
+      <b>Q8 — Expected return, risk, covariance &amp; correlation of A and B</b>
+      <p><i>Probabilities 0.5, 0.4, 0.1 with Security A returns 4, 2, 0 and Security B returns 0, 3, 3.</i></p>
+      <div class="step"><b>Formulas:</b> <span class="mono">Cov(A,B) = Σ p(A − Ā)(B − B̄)</span> · <span class="mono">r = Cov ÷ (σA × σB)</span></div>
+      <table>
+        <tr><th>p</th><th>A</th><th>B</th><th>pA</th><th>pB</th><th>A−Ā</th><th>B−B̄</th><th>p(A−Ā)²</th><th>p(B−B̄)²</th><th>p(A−Ā)(B−B̄)</th></tr>
+        <tr><td>0.5</td><td>4</td><td>0</td><td>2.0</td><td>0.0</td><td>1.2</td><td>−1.5</td><td>0.720</td><td>1.125</td><td>−0.90</td></tr>
+        <tr><td>0.4</td><td>2</td><td>3</td><td>0.8</td><td>1.2</td><td>−0.8</td><td>1.5</td><td>0.256</td><td>0.900</td><td>−0.48</td></tr>
+        <tr><td>0.1</td><td>0</td><td>3</td><td>0.0</td><td>0.3</td><td>−2.8</td><td>1.5</td><td>0.784</td><td>0.225</td><td>−0.42</td></tr>
+        <tr><td></td><td></td><td></td><td><b>2.8</b></td><td><b>1.5</b></td><td></td><td></td><td><b>1.76</b></td><td><b>2.25</b></td><td><b>−1.80</b></td></tr>
+      </table>
+      <div class="step">E(A) = <b>2.8%</b> · σA = √1.76 = <b>1.33%</b> · E(B) = <b>1.5%</b> · σB = √2.25 = <b>1.50%</b> · Cov(A,B) = <b>−1.80</b></div>
+      <div class="step">r = −1.80 ÷ (1.33 × 1.50) = −1.80 ÷ 1.99</div>
+      <div class="step"><b>✅ r = −0.90</b></div>
+      <div class="step"><b>Interpretation (two-part answer wins marks):</b> on a <i>standalone</i> basis A dominates B — higher return (2.8% vs 1.5%) at lower risk (1.33% vs 1.50%). But in a <i>portfolio</i> context the correlation of −0.90 is strongly negative, so combining A and B gives an excellent diversification benefit, since losses in one are largely offset by gains in the other.</div>
+    </div>
+
+    <div class="worked">
+      <b>Q9 — Are all four stocks attractive? ⭐⭐ (dominance rule)</b>
+      <p><i>Four stocks A, B, C, D with returns and probabilities. (a) Are all attractive? (b) Of those that are, how should the investor choose?</i></p>
+      <div class="step"><b>Step 1 — Expected returns (E(R) = Σ pR):</b></div>
+      <div class="step">E(A) = −30(.20) + 0(.40) + 30(.30) + 70(.10) = −6 + 0 + 9 + 7 = <b>10%</b></div>
+      <div class="step">E(B) = −20(.15) + 0(.35) + 20(.45) + 40(.05) = −3 + 0 + 9 + 2 = <b>8%</b></div>
+      <div class="step">E(C) = −20(.20) + 10(.40) + 40(.30) + 80(.10) = −4 + 4 + 12 + 8 = <b>20%</b></div>
+      <div class="step">E(D) = −10(.10) + 0(.25) + 10(.40) + 20(.25) = −1 + 0 + 4 + 5 = <b>8%</b></div>
+      <div class="step"><b>Step 2 — Variances and SDs:</b></div>
+      <div class="step">σ²A = 320 + 40 + 120 + 360 = 840 → σA = <b>28.98%</b> · σ²B = 117.6 + 22.4 + 64.8 + 51.2 = 256 → σB = <b>16.00%</b></div>
+      <div class="step">σ²C = 320 + 40 + 120 + 360 = 840 → σC = <b>28.98%</b> · σ²D = 32.4 + 16 + 1.6 + 36 = 86 → σD = <b>9.27%</b></div>
+      <table>
+        <tr><th>Stock</th><th>E(R)</th><th>σ</th><th>CV</th><th>Verdict</th></tr>
+        <tr><td>A</td><td>10%</td><td>28.98%</td><td>2.898</td><td>❌ Dominated by C</td></tr>
+        <tr><td>B</td><td>8%</td><td>16.00%</td><td>2.000</td><td>❌ Dominated by D</td></tr>
+        <tr><td>C</td><td>20%</td><td>28.98%</td><td>1.449</td><td>✅ Attractive</td></tr>
+        <tr><td>D</td><td>8%</td><td>9.27%</td><td>1.159</td><td>✅ Attractive</td></tr>
+      </table>
+      <div class="step"><b>✅ (a) No — not all four are attractive.</b> <b>A is rejected</b> because it carries exactly the same risk as C (28.98%) but delivers only 10% against C's 20% — no rational investor holds A when C exists. <b>B is rejected</b> because it delivers the same 8% return as D but with 16% risk versus D's 9.27% — D dominates B. C and D survive the dominance test.</div>
+      <div class="step"><b>✅ (b)</b> Use the <b>coefficient of variation</b>: D = 1.159 vs C = 1.449, so D produces each unit of return at lower risk and is the more <i>efficient</i> investment. However C offers 20% against D's 8%. <b>Conclusion:</b> a risk-averse investor buys <b>D</b> (lowest CV, lowest absolute risk); an aggressive/return-seeking investor buys <b>C</b> (highest expected return, and its higher risk is at least proportionately compensated). The final choice depends on the investor's risk appetite and investment horizon.</div>
+      <div class="step"><b>The word that earns marks:</b> call the rejected stocks <b>"unattractive"</b> and explain the dominance logic explicitly. That's the exact language examiners look for here.</div>
+    </div>
+
+    <div class="worked">
+      <b>Q10 — Beta of Sun Company scrip</b>
+      <p><i>Nine paired observations of market return (Rm) and scrip return (Rs). (a) Beta? (b) If market return is 2, what is the scrip return?</i></p>
+      <div class="step"><b>Means:</b> R̄m = 5.40 ÷ 9 = <b>0.60</b> · R̄s = 4.50 ÷ 9 = <b>0.50</b></div>
+      <table>
+        <tr><th>Rm</th><th>Rs</th><th>x = Rm−0.6</th><th>y = Rs−0.5</th><th>xy</th><th>x²</th></tr>
+        <tr><td>0.50</td><td>0.30</td><td>−0.10</td><td>−0.20</td><td>0.02</td><td>0.01</td></tr>
+        <tr><td>0.60</td><td>0.60</td><td>0.00</td><td>0.10</td><td>0.00</td><td>0.00</td></tr>
+        <tr><td>0.50</td><td>0.40</td><td>−0.10</td><td>−0.10</td><td>0.01</td><td>0.01</td></tr>
+        <tr><td>0.60</td><td>0.50</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
+        <tr><td>0.80</td><td>0.60</td><td>0.20</td><td>0.10</td><td>0.02</td><td>0.04</td></tr>
+        <tr><td>0.50</td><td>0.30</td><td>−0.10</td><td>−0.20</td><td>0.02</td><td>0.01</td></tr>
+        <tr><td>0.80</td><td>0.70</td><td>0.20</td><td>0.20</td><td>0.04</td><td>0.04</td></tr>
+        <tr><td>0.40</td><td>0.50</td><td>−0.20</td><td>0.00</td><td>0.00</td><td>0.04</td></tr>
+        <tr><td>0.70</td><td>0.60</td><td>0.10</td><td>0.10</td><td>0.01</td><td>0.01</td></tr>
+        <tr><td><b>5.40</b></td><td><b>4.50</b></td><td></td><td></td><td><b>0.12</b></td><td><b>0.16</b></td></tr>
+      </table>
+      <div class="step"><b>✅ (a) β = 0.12 ÷ 0.16 = 0.75</b></div>
+      <div class="step"><b>(b)</b> α = R̄s − β·R̄m = 0.50 − 0.75(0.60) = 0.50 − 0.45 = <b>0.05</b></div>
+      <div class="step">Characteristic line: <span class="mono">Rs = 0.05 + 0.75 Rm</span>. At Rm = 2: Rs = 0.05 + 0.75(2) = 0.05 + 1.50</div>
+      <div class="step"><b>✅ (b) Scrip return = 1.55</b></div>
+      <div class="step"><b>Interpretation:</b> β = 0.75 &lt; 1 makes Sun Company a <b>defensive</b> scrip — it moves only 75% as much as the market. Suitable for conservative investors and for holding through a bear market.</div>
+    </div>
+
+    <div class="worked">
+      <b>Q11 — Portfolio manager's selection for Mr. Raj ⭐⭐ (closest match to Section C)</b>
+      <p><i>An investor-friendly budget is anticipated. Choose two securities from HH, NT, CA, SChem, TCO and justify.</i></p>
+      <div class="step"><b>Step 1 — Read the market signal:</b> an investor-friendly budget → a <b>bullish / rising market</b> is expected.</div>
+      <div class="step"><b>Step 2 — Apply the rule:</b> in a rising market select <b>HIGH BETA</b> scrips, confirmed by <b>HIGH R²</b> so the beta is statistically reliable.</div>
+      <table>
+        <tr><th>Scrip</th><th>Beta</th><th>R²</th><th>Volatility</th><th>Monthly Return</th><th>Assessment</th></tr>
+        <tr><td>HH</td><td>1.04</td><td>0.18</td><td>2.946</td><td>8.63</td><td>❌ β barely above 1; R² only 0.18 → beta unreliable; weakest return</td></tr>
+        <tr><td><b>NT</b></td><td><b>1.23</b></td><td>0.36</td><td>4.455</td><td><b>32.69</b></td><td>✅ <b>SELECT</b> — aggressive beta + highest return</td></tr>
+        <tr><td>CA</td><td>0.77</td><td>0.27</td><td>3.368</td><td>24.23</td><td>❌ β &lt; 1, defensive — will underperform in a rally</td></tr>
+        <tr><td>SChem</td><td>0.44</td><td>0.25</td><td>3.412</td><td>31.75</td><td>❌ β 0.44 highly defensive — cannot capture the upswing</td></tr>
+        <tr><td><b>TCO</b></td><td><b>1.37</b></td><td><b>0.47</b></td><td>4.702</td><td>29.52</td><td>✅ <b>SELECT</b> — highest beta + highest R²</td></tr>
+      </table>
+      <div class="step"><b>✅ SELECT: TCO and NT</b></div>
+      <div class="step"><b>TCO</b> — highest beta (1.37) means it rises ~13.7% for every 10% market rise. Crucially it has the <b>highest R² (0.47)</b>, so 47% of its total risk is systematic and its beta is the most dependable predictor in the set. Return of 29.52% is strong.</div>
+      <div class="step"><b>NT</b> — beta 1.23 is comfortably aggressive, R² 0.36 is second-highest, and it offers the <b>highest monthly return (32.69%)</b> in the group.</div>
+      <div class="step"><b>Rejections (worth half the marks — never skip these):</b> SChem (β 0.44) and CA (β 0.77) are defensive; despite SChem's attractive 31.75% return its low beta means it will not participate in a budget-driven rally. HH is rejected because R² of 0.18 makes its beta statistically unreliable and its 8.63% return is by far the weakest.</div>
+      <div class="step"><b>Caution to add:</b> both selections carry the highest volatility (4.702 and 4.455). This is acceptable <i>only because</i> the outlook is bullish — if the budget disappoints, these two will fall hardest.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Section 2 — Practice Exercise (PE-1 to PE-13)</h2>
+
+    <div class="worked">
+      <b>PE-1 — Expected return &amp; SD</b>
+      <p><i>Returns −25, −10, 0, 12, 18, 22, 30 with probabilities 0.05, 0.15, 0.15, 0.20, 0.20, 0.15, 0.10.</i></p>
+      <div class="step">pR: −1.25, −1.50, 0, 2.40, 3.60, 3.30, 3.00 → <b>E(R) = 9.55%</b></div>
+      <div class="step">p(R−R̄)²: 59.69 + 57.33 + 13.68 + 1.20 + 14.28 + 23.25 + 41.82 = <b>211.25</b></div>
+      <div class="step"><b>✅ E(R) = 9.55% · Variance = 211.25 · SD = 14.53%</b> (CV = 1.52)</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-2 — Stock costing ₹250</b>
+      <p><i>Prices 200, 230, 250, 280, 310 with probabilities 0.10, 0.25, 0.35, 0.20, 0.10.</i></p>
+      <div class="step">Returns = (P − 250) ÷ 250 × 100 → <b>−20%, −8%, 0%, +12%, +24%</b></div>
+      <div class="step">pR: −2.0, −2.0, 0, 2.4, 2.4 → <b>E(R) = 0.80%</b></div>
+      <div class="step">p(R−R̄)²: 43.26 + 19.36 + 0.22 + 25.09 + 53.82 = <b>141.76</b></div>
+      <div class="step"><b>✅ (a) E(R) = 0.80%   (b) SD = 11.91%</b> · cross-check E(price) = ₹252 → (252−250)/250 = 0.8% ✔</div>
+      <div class="step"><b>Interpretation:</b> CV = 11.91 ÷ 0.80 = <b>14.88</b> — a tiny expected return against nearly 12% risk makes this an extremely inefficient investment. Reject it.</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-3 — Stock costing ₹100</b>
+      <p><i>Prices 90, 95, 100, 110, 115 with probabilities 0.1, 0.2, 0.4, 0.2, 0.1.</i></p>
+      <div class="step">Returns: −10%, −5%, 0%, +10%, +15% · pR: −1, −1, 0, 2, 1.5 → <b>E(R) = 1.50%</b></div>
+      <div class="step">p(R−R̄)²: 13.23 + 8.45 + 0.90 + 14.45 + 18.23 = <b>55.25</b></div>
+      <div class="step"><b>✅ E(R) = 1.50% · Variance = 55.25 · SD = 7.43%</b> · cross-check E(price) = ₹101.50 ✔</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-4 — Stock costing ₹50</b>
+      <p><i>End-of-year prices 60, 65, 70, 75, 80 with probabilities 0.1, 0.2, 0.4, 0.2, 0.1.</i></p>
+      <div class="step">Returns: 20%, 30%, 40%, 50%, 60% · pR: 2, 6, 16, 10, 6 → <b>E(R) = 40%</b></div>
+      <div class="step">p(R−R̄)²: 40 + 20 + 0 + 20 + 40 = <b>120</b></div>
+      <div class="step"><b>✅ (a) E(R) = 40%   (b) SD = 10.95%</b> · cross-check E(price) = ₹70 → (70−50)/50 = 40% ✔</div>
+      <div class="step"><b>Interpretation:</b> CV = 10.95 ÷ 40 = <b>0.27</b> — highly efficient. Contrast with PE-2 (CV 14.88) to show you understand what CV actually measures.</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-5 — Comparative analysis of Stocks A, B, C ⭐ (theory + R²)</b>
+      <p><i>Given Beta, SD of return, and correlation with market for three stocks. What is the significance of these results?</i></p>
+      <div class="step"><b>Key formula:</b> <span class="mono">R² = r²</span> = the proportion of total risk that is <b>systematic</b>. 1 − R² = the unsystematic (diversifiable) portion.</div>
+      <table>
+        <tr><th></th><th>Stock A</th><th>Stock B</th><th>Stock C</th></tr>
+        <tr><td>Beta</td><td>0.80</td><td>−0.21</td><td>1.20</td></tr>
+        <tr><td>SD (total risk)</td><td>4.39</td><td>1.93</td><td>5.39</td></tr>
+        <tr><td>Correlation with market</td><td>0.535</td><td>−0.326</td><td>0.795</td></tr>
+        <tr><td><b>R² = r² (systematic %)</b></td><td><b>28.6%</b></td><td><b>10.6%</b></td><td><b>63.2%</b></td></tr>
+        <tr><td><b>Unsystematic %</b></td><td><b>71.4%</b></td><td><b>89.4%</b></td><td><b>36.8%</b></td></tr>
+      </table>
+      <div class="step"><b>Stock C</b> — β 1.20 → aggressive, amplifies market moves by 20%. Highest total risk (5.39). <b>63.2% of its risk is systematic</b> (non-diversifiable), and correlation of 0.795 makes its beta the most reliable of the three. Best pick in a <b>bull market</b>.</div>
+      <div class="step"><b>Stock A</b> — β 0.80 → defensive, moves less than the market. Only 28.6% of its risk is systematic; <b>71.4% is diversifiable</b>, so holding it inside a portfolio removes most of its risk.</div>
+      <div class="step"><b>Stock B</b> — <b>negative beta (−0.21)</b> and negative correlation (−0.326): it moves <i>against</i> the market, making it an excellent <b>hedge</b>. Lowest total risk (1.93), and nearly 90% of that risk is company-specific and hence diversifiable.</div>
+      <div class="step"><b>Extra mark-scorer:</b> since β = r·σs/σm, you can back out the market's SD: σm = r·σs ÷ β ≈ 2.94 (A), 3.00 (B), 3.57 (C) → market SD is roughly <b>3</b>. Note that both A (4.39) and C (5.39) are more volatile than the market in <i>absolute</i> terms, yet A's beta is below 1 — proving that <b>high total risk does not mean high systematic risk</b>.</div>
+      <div class="step"><b>Portfolio recommendation:</b> combine <b>C for growth</b> with <b>B as a hedge</b> — the negative correlation between them delivers the maximum diversification benefit.</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-6 — Margin trading ⭐⭐ (the mirror image of Q4)</b>
+      <p><i>Stock at ₹60, fifty-fifty chance of ₹55 or ₹75. (a) 100 shares, no borrowing. (b) 200 shares, 60% of cost borrowed at 10%.</i></p>
+      <div class="step"><b>(a) 100 shares, no borrowing.</b> Investment = 100 × 60 = <b>₹6,000</b></div>
+      <div class="step">At ₹55: 5,500 − 6,000 = −500 → −500 ÷ 6,000 = <b>−8.33%</b></div>
+      <div class="step">At ₹75: 7,500 − 6,000 = +1,500 → +1,500 ÷ 6,000 = <b>+25.00%</b></div>
+      <div class="step"><b>✅ E(R) = 0.5(−8.33) + 0.5(25) = 8.33% · Risk (SD) = (25 + 8.33) ÷ 2 = 16.67%</b></div>
+      <div class="step"><b>(b) 200 shares, 60% borrowed at 10%.</b> Cost = 200 × 60 = ₹12,000 · Borrowed = ₹7,200 · Own funds = <b>₹4,800</b> · Interest = 7,200 × 10% = <b>₹720</b></div>
+      <div class="step">At ₹55: 11,000 − 12,000 = −1,000 → −1,000 − 720 = −1,720 → −1,720 ÷ 4,800 = <b>−35.83%</b></div>
+      <div class="step">At ₹75: 15,000 − 12,000 = +3,000 → 3,000 − 720 = +2,280 → 2,280 ÷ 4,800 = <b>+47.50%</b></div>
+      <div class="step"><b>✅ E(R) = 5.83% · Risk (SD) = (47.50 + 35.83) ÷ 2 = 41.67%</b></div>
+      <div class="step">🎯 <b>The teaching point the examiner wants:</b> leverage raised risk from 16.67% to <b>41.67%</b> but <i>lowered</i> expected return from 8.33% to <b>5.83%</b>. Why? Because the asset's own expected return (8.33%) is <b>below the 10% cost of borrowing</b>. <b>Leverage only helps when the asset return exceeds the borrowing rate</b> — compare with Q4, where it did. Making this comparison explicitly is what turns a correct answer into a full-marks answer.</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-7 — Beta of IPCL</b>
+      <p><i>12 months of IPCL and NSE index returns. Calculate beta.</i></p>
+      <div class="step">R̄(IPCL) = 9.42 ÷ 12 = <b>0.785%</b> · R̄(NSE) = 4.06 ÷ 12 = <b>0.338%</b></div>
+      <div class="step">Σxy = <b>777.93</b> · Σx² = <b>728.74</b> → Cov = 64.83 · Var(m) = 60.73</div>
+      <div class="step"><b>✅ β = 64.83 ÷ 60.73 = 1.07</b> (α = 0.785 − 1.0675(0.338) = <b>0.42</b>)</div>
+      <div class="step"><b>Interpretation:</b> IPCL is marginally aggressive — about 7% more volatile than the NSE index. Note that the month-10 crash (IPCL −23.42%, NSE −21.35%) dominates the calculation and is what pins beta close to 1.</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-8 — Utility, Sharpe ratio and optimal allocation ⭐ (conceptually the hardest)</b>
+      <p><i>Stock: E(R) = 16%, σ = 27%. Rf = 7%. Risk aversion index A = 3.</i></p>
+      <div class="step"><b>Formulas:</b> <span class="mono">E(Rp) = Rf + w[E(R) − Rf]</span> · <span class="mono">σp = w·σ</span> · <span class="mono">U = E(Rp) − ½·A·σp²</span> · <span class="mono">Sharpe = [E(Rp) − Rf] ÷ σp</span></div>
+      <div class="step"><b>(i) Utility values</b> (with A = 3, so U = E(Rp) − 1.5σp²):</div>
+      <table>
+        <tr><th>w in stock</th><th>E(Rp)</th><th>σp</th><th>U = E(Rp) − 1.5σp²</th></tr>
+        <tr><td>40%</td><td>10.60%</td><td>10.80%</td><td>0.106 − 1.5(0.01166) = <b>0.0885 → 8.85%</b></td></tr>
+        <tr><td>60%</td><td>12.40%</td><td>16.20%</td><td>0.124 − 1.5(0.02624) = <b>0.0846 → 8.46%</b></td></tr>
+        <tr><td>80%</td><td>14.20%</td><td>21.60%</td><td>0.142 − 1.5(0.04666) = <b>0.0720 → 7.20%</b></td></tr>
+      </table>
+      <div class="step"><b>(ii) Sharpe ratios:</b> 40% → 3.60 ÷ 10.80 = <b>0.3333</b> · 60% → 5.40 ÷ 16.20 = <b>0.3333</b> · 80% → 7.20 ÷ 21.60 = <b>0.3333</b></div>
+      <div class="step"><b>✅ The Sharpe ratio is IDENTICAL (0.3333) for all three portfolios — and it must be.</b></div>
+      <div class="step"><b>Reason (this is the whole point of the question):</b> mixing a single risky asset with the risk-free asset produces portfolios that all lie on one straight line — the <b>Capital Allocation Line</b>. The Sharpe ratio <i>is</i> the slope of that line, and a straight line has the same slope everywhere. Changing w moves you <i>along</i> the line, not off it, so the reward-to-variability ratio cannot change with allocation.</div>
+      <div class="step"><b>(iii) Optimal proportion:</b> <span class="mono">w* = [E(R) − Rf] ÷ (A·σ²)</span> = 0.09 ÷ (3 × 0.0729) = 0.09 ÷ 0.2187</div>
+      <div class="step"><b>✅ w* = 41.15% in the stock, 58.85% in the risk-free asset.</b> Utility at w* = 0.0885 (8.85%) — the highest attainable, which is why the 40% portfolio above is already close to optimal.</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-9 — Company A vs Company B: systematic risk</b>
+      <p><i>12 monthly prices for Company A, Company B and the NSE index. (a) Which has higher systematic risk? (b) Based on return, which would you select?</i></p>
+      <div class="step"><b>Step 1 — convert 12 prices into 11 returns</b> for each series: R = (Pₜ₊₁ − Pₜ) ÷ Pₜ × 100. This step is the whole difficulty of the question — the data is given as <i>prices</i>, not returns.</div>
+      <div class="step"><b>Mean returns:</b> A = <b>0.30%</b> · B = <b>0.43%</b> · NSE = <b>0.45%</b> · Var(NSE) = <b>13.98</b></div>
+      <table>
+        <tr><th></th><th>Cov with market</th><th>Beta</th><th>Mean return</th></tr>
+        <tr><td>Company A</td><td>−8.94</td><td><b>−0.64</b></td><td>0.30%</td></tr>
+        <tr><td>Company B</td><td>+28.59</td><td><b>+2.04</b></td><td>0.43%</td></tr>
+      </table>
+      <div class="step"><b>✅ (a) Company B has far higher systematic risk — β ≈ 2.04</b>, meaning it amplifies market movements roughly two-fold. Company A shows a <b>negative beta (≈ −0.64)</b>, moving contrary to the index — driven largely by the sharp NSE fall from 878.53 to 807.23, during which A's price actually <i>rose</i> from 26.70 to 27.70.</div>
+      <div class="step"><b>✅ (b) On the basis of return, select Company B</b> (0.43% vs 0.30% per period).</div>
+      <div class="step"><b>But qualify it — this is where the marks are:</b> B achieves that marginally higher return while carrying roughly double the market's systematic risk, and it suffered a −25.14% single-period crash. A, with its negative beta, would be the superior <b>portfolio</b> holding because it hedges market declines. So: <b>B for a return-maximising investor; A as a diversifier in a portfolio context.</b></div>
+    </div>
+
+    <div class="worked">
+      <b>PE-10 — Selecting two securities at the bottom of a recession ⭐⭐</b>
+      <p><i>Prices are at their bottom and the investor believes they cannot fall further. Choose two of Stocks A, B, C, D. A deep discount bond yields 14.5%.</i></p>
+      <div class="step"><b>Step 1 — Read the signal:</b> prices at the bottom, cannot fall further → <b>a recovery / bull phase is expected</b>. Therefore favour <b>high beta + positive alpha + high correlation</b> (reliable beta).</div>
+      <table>
+        <tr><th></th><th>Stock A</th><th>Stock B</th><th>Stock C</th><th>Stock D</th></tr>
+        <tr><td>Alpha</td><td>0.10</td><td>−0.07</td><td>0.08</td><td>0.05</td></tr>
+        <tr><td>Beta</td><td><b>1.191</b></td><td>0.80</td><td>0.90</td><td><b>−0.88</b></td></tr>
+        <tr><td>Correlation</td><td><b>1.00</b></td><td>0.70</td><td><b>1.00</b></td><td>−0.72</td></tr>
+        <tr><td>Variance</td><td>0.43</td><td>0.43</td><td><b>0.19</b></td><td>0.36</td></tr>
+      </table>
+      <div class="step"><b>✅ SELECT: Stock A and Stock C. REJECT: Stock B and Stock D.</b></div>
+      <div class="step"><b>Stock A — ACCEPT.</b> Highest beta (1.191) captures the maximum upside from the recovery. <b>Highest alpha (0.10)</b> means it earns a positive return even independent of the market. Correlation of 1.00 means the beta is perfectly reliable — it will definitely track the rebound.</div>
+      <div class="step"><b>Stock C — ACCEPT.</b> Beta 0.90 with positive alpha 0.08 and correlation 1.00, but with <b>the lowest variance (0.19)</b> — less than half of A's. Near-market participation at substantially lower total risk, balancing the aggressive A.</div>
+      <div class="step"><b>Stock B — REJECT.</b> <b>Negative alpha (−0.07)</b> means it destroys value independent of the market. Beta only 0.80, correlation only 0.70 (unreliable), yet variance is as high as A's (0.43). Worst risk-return package in the set.</div>
+      <div class="step"><b>Stock D — REJECT.</b> <b>Negative beta (−0.88)</b> and negative correlation (−0.72): it moves <i>against</i> the market, so in the expected recovery <b>it will fall while everything else rises</b>. Excellent as a crisis hedge, entirely wrong for this market view.</div>
+      <div class="step"><b>Role of the 14.5% deep discount bond:</b> this is the <b>risk-free benchmark / opportunity cost</b>. Any selected security must be expected to beat 14.5% on a risk-adjusted basis, otherwise the investor should simply buy the bond and take zero risk. A and C, with positive alphas and strong market participation into a recovery, are expected to clear that hurdle; B and D are not. <i>Mentioning the bond as a hurdle rate is what separates a top answer here.</i></div>
+    </div>
+
+    <div class="worked">
+      <b>PE-11 — Excel Corp diversifying into software (pure theory)</b>
+      <p><i>A detergent distributor increases the size of the business by 50% by diversifying into software technology. In what way would the diversification alter the business risk?</i></p>
+      <div class="step"><b>Define first:</b> <b>Business risk</b> = uncertainty arising from a firm's operations — demand, competition, technology, costs, labour.</div>
+      <table>
+        <tr><th></th><th>Detergent distribution (existing)</th><th>Software technology (new)</th></tr>
+        <tr><td>Demand</td><td>Stable, non-cyclical FMCG staple</td><td>Cyclical, discretionary, client-budget driven</td></tr>
+        <tr><td>Margins</td><td>Thin but predictable</td><td>High but volatile</td></tr>
+        <tr><td>Key risk</td><td>Competition, distribution margins</td><td><b>Technological obsolescence</b>, talent attrition</td></tr>
+        <tr><td>Capital intensity</td><td>Working-capital heavy</td><td>R&amp;D and human-capital heavy</td></tr>
+        <tr><td>Operating leverage</td><td>Low</td><td>High</td></tr>
+      </table>
+      <div class="step"><b>Effects that INCREASE business risk:</b> (1) <b>Unrelated diversification</b> — management has no core competence in software; the learning curve is steep and failure rates high. (2) <b>Technological obsolescence risk</b> is introduced, a category absent from detergent distribution. (3) <b>Higher operating leverage</b> — large fixed costs in salaries and R&amp;D make profits swing violently with revenue. (4) <b>Management attention is diluted</b>, potentially harming the profitable core business. (5) A <b>50% expansion</b> is a very large bet relative to the firm's size.</div>
+      <div class="step"><b>Effects that DECREASE business risk:</b> (1) Detergent and software revenues have <b>low correlation</b>, so overall revenue is smoothed across cycles — the portfolio effect operating at firm level. (2) Reduces dependence on a single low-growth, low-margin industry. (3) Opens a <b>higher-growth</b> revenue avenue.</div>
+      <div class="step"><b>✅ Conclusion:</b> in the short to medium term, total business risk <b>RISES</b> — entry risks, obsolescence risk and operating leverage clearly outweigh the correlation benefit, particularly because this is <i>unrelated</i> diversification. In the long run, once the software arm stabilises, the low correlation between the two businesses would genuinely reduce the firm's overall business risk. If financed by debt, note that <b>financial risk</b> would rise as well.</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-12 — Ant Company stock</b>
+      <p><i>Currently ₹50, no dividend, equal probability of ₹55 or ₹70 next year, 300 shares bought.</i></p>
+      <div class="step">Investment = 300 × 50 = <b>₹15,000</b></div>
+      <div class="step">At ₹55: 300 × 55 = 16,500 → gain 1,500 → 1,500 ÷ 15,000 = <b>+10%</b></div>
+      <div class="step">At ₹70: 300 × 70 = 21,000 → gain 6,000 → 6,000 ÷ 15,000 = <b>+40%</b></div>
+      <div class="step"><b>✅ E(R) = 0.5(10) + 0.5(40) = 25% · Risk (SD) = (40 − 10) ÷ 2 = 15%</b></div>
+      <div class="step"><b>In rupee terms:</b> expected value of the holding = ₹18,750, expected gain = <b>₹3,750</b>. Adding the rupee figure alongside the percentage shows completeness.</div>
+    </div>
+
+    <div class="worked">
+      <b>PE-13 — Choose between Company X and Company Y</b>
+      <p><i>X currently ₹50, will sell at ₹71 or ₹67. Y currently ₹100, will sell at ₹127 or ₹123. Neither pays dividends. Which should the investor buy?</i></p>
+      <table>
+        <tr><th></th><th>Company X</th><th>Company Y</th></tr>
+        <tr><td>Current price</td><td>₹50</td><td>₹100</td></tr>
+        <tr><td>Outcomes</td><td>₹71 or ₹67</td><td>₹127 or ₹123</td></tr>
+        <tr><td>Returns</td><td>42% or 34%</td><td>27% or 23%</td></tr>
+        <tr><td><b>Expected return</b></td><td><b>38%</b></td><td><b>25%</b></td></tr>
+        <tr><td><b>SD = (H−L)/2</b></td><td><b>4%</b></td><td><b>2%</b></td></tr>
+        <tr><td><b>CV = σ/R̄</b></td><td><b>0.105</b></td><td><b>0.080</b></td></tr>
+      </table>
+      <div class="step"><b>✅ Recommendation: buy Company X.</b></div>
+      <div class="step"><b>Justification:</b> X offers <b>13 percentage points more return</b> (38% vs 25%) for only <b>2 percentage points more risk</b> (4% vs 2%). The incremental return per unit of incremental risk is 13 ÷ 2 = <b>6.5</b> — an outstanding trade-off. Critically, <b>X's worst-case outcome (34%) still beats Y's best-case outcome (27%)</b> — X <i>dominates</i> Y on outcomes.</div>
+      <div class="step"><b>Balanced counter-point to include:</b> on the <b>CV</b> measure Y is marginally more efficient (0.080 vs 0.105), so a purely risk-minimising investor could justify Y. However, since <b>neither outcome of X produces a loss</b> and X's floor exceeds Y's ceiling, the CV signal is misleading here. <b>X should be selected.</b> Showing that you checked CV and then explained why it's misleading is exactly the kind of reasoning that earns full marks.</div>
+    </div>
+  </div>
+
+  <div class="card" style="background:#fffaf0;border:1px solid #f0d9a3;">
+    <h2>Pattern summary — what these 24 sums actually test</h2>
+    <table>
+      <tr><th>Problem type</th><th>Which questions</th><th>The one thing to get right</th></tr>
+      <tr><td>Simple holding-period return</td><td>Q1</td><td>Split the answer into dividend yield + capital gain</td></tr>
+      <tr><td>E(R) &amp; SD from probabilities</td><td>Q2, Q3, PE-1 to PE-4</td><td>Convert prices → returns first; total the pR column before finding deviations</td></tr>
+      <tr><td>Leveraged / margin purchase</td><td>Q4, PE-6</td><td>Divide net gain by <b>own funds</b>; leverage helps only if asset return &gt; borrowing cost</td></tr>
+      <tr><td>Beta calculation</td><td>Q5, Q6, Q10, PE-7, PE-9</td><td>x is always the <i>market</i> deviation; β = Σxy ÷ Σx²</td></tr>
+      <tr><td>Alpha &amp; forecasting</td><td>Q7, Q10</td><td>α = Ȳ − βX̄, then Rs = α + βRm</td></tr>
+      <tr><td>Covariance &amp; correlation</td><td>Q8</td><td>Answer standalone <i>and</i> portfolio context separately</td></tr>
+      <tr><td>Stock selection / dominance</td><td>Q9, PE-13</td><td>Dominance rule first, then CV, then close on risk appetite</td></tr>
+      <tr><td>Market-outlook selection</td><td>Q11, PE-10</td><td>Bull → high β + high R² + positive α; state why you rejected the others</td></tr>
+      <tr><td>R² / systematic split</td><td>PE-5</td><td>R² = r²; high total risk ≠ high systematic risk</td></tr>
+      <tr><td>Utility &amp; Sharpe</td><td>PE-8</td><td>Sharpe is constant along the Capital Allocation Line</td></tr>
+      <tr><td>Pure theory</td><td>PE-11</td><td>Give both directions, then commit to a conclusion</td></tr>
+    </table>
+    <p><span class="pill gold">Final tip</span> Nine of these 24 end in a <b>judgement</b>, not a number. For those, the calculation is only half the marks — the other half is the sentence where you recommend something and say why you rejected the alternatives. Never stop at the arithmetic.</p>
   </div>
 </section>
 
