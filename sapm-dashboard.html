@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SAPM Exam Dashboard — Prajesh</title>
+<style>
+  :root{
+    --navy:#0f1f3d; --navy2:#16264a; --gold:#d4a537; --green:#1f9d63;
+    --red:#d9534f; --blue:#2f6fed; --bg:#f4f6fb; --card:#ffffff;
+    --text:#1c2536; --muted:#6b7280; --border:#e3e7f0;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 28px;}
+  header h1{margin:0 0 4px 0;font-size:22px;}
+  header p{margin:0;color:#c7d0e6;font-size:14px;}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 14px;font-size:13px;}
+  .badge b{color:var(--gold);}
+  nav{display:flex;gap:4px;background:#fff;border-bottom:2px solid var(--border);padding:0 24px;overflow-x:auto;position:sticky;top:0;z-index:10;}
+  nav button{background:none;border:none;padding:14px 16px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+  nav button:hover{color:var(--navy);}
+  nav button.active{color:var(--navy);border-bottom-color:var(--gold);}
+  main{max-width:980px;margin:0 auto;padding:24px 20px 60px;}
+  .tab{display:none;}
+  .tab.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,30,60,.04);}
+  .card h2{margin:0 0 10px;font-size:19px;color:var(--navy);}
+  .card h3{margin:18px 0 8px;font-size:16px;color:var(--navy2);}
+  .card p{line-height:1.65;font-size:14.5px;margin:8px 0;}
+  .card ul{line-height:1.7;font-size:14.5px;padding-left:20px;}
+  .pill{display:inline-block;background:#eef2ff;color:var(--blue);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:700;margin-right:6px;}
+  .pill.green{background:#e8f8ef;color:var(--green);}
+  .pill.gold{background:#fbf1dd;color:#a1741a;}
+  .pill.red{background:#fdeceb;color:var(--red);}
+  .example{background:#f7f9fd;border-left:4px solid var(--blue);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.8px;}
+  .example b{color:var(--navy);}
+  .formula-box{background:var(--navy);color:#fff;border-radius:10px;padding:14px 18px;font-size:16px;font-weight:600;margin:10px 0;text-align:center;letter-spacing:.3px;}
+  .formula-box small{display:block;color:#c7d0e6;font-weight:400;font-size:12px;margin-top:4px;}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;}
+  th{background:#f0f3fa;color:var(--navy);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:700px){.grid2{grid-template-columns:1fr;}}
+  .risk-box{border-radius:10px;padding:12px 14px;font-size:13.8px;}
+  .risk-sys{background:#fdeceb;border:1px solid #f5c2c0;}
+  .risk-unsys{background:#e8f8ef;border:1px solid #b9e6cb;}
+  details{background:#f7f9fd;border:1px solid var(--border);border-radius:10px;margin:8px 0;padding:10px 14px;}
+  details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14.5px;}
+  details p, details ul{margin-top:8px;}
+  .checklist label{display:flex;align-items:flex-start;gap:8px;font-size:14px;padding:5px 0;cursor:pointer;}
+  .checklist input{margin-top:3px;}
+  .worked{background:#fffaf0;border:1px solid #f0d9a3;border-radius:10px;padding:14px 16px;margin:10px 0;font-size:13.8px;}
+  .worked .step{margin:4px 0;}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef1f8;padding:1px 5px;border-radius:4px;}
+  .footer-note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:20px;}
+  .glossary dt{font-weight:700;color:var(--navy);font-size:14.5px;margin-top:12px;}
+  .glossary dd{margin:2px 0 0 0;font-size:13.8px;color:var(--text);line-height:1.55;}
+  .search-box{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;margin-bottom:10px;box-sizing:border-box;}
+  .glossary dt.hide, .glossary dd.hide{display:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SAPM Exam Dashboard</h1>
+  <p>5 BBA FMA A · Security Analysis &amp; Portfolio Management · Oshma R Pinto · Christ University</p>
+  <div class="badges">
+    <span class="badge">📅 Exam: <b>Tomorrow</b></span>
+    <span class="badge">📖 Theory: <b>70%</b></span>
+    <span class="badge">🧮 Practical: <b>30%</b></span>
+    <span class="badge">📘 Module 1 + Module 2</span>
+  </div>
+</header>
+
+<nav id="tabnav"></nav>
+<main id="tabcontent"></main>
+
+<script>
+const tabs = [
+  {id:'plan', label:'📋 Study Plan'},
+  {id:'m1', label:'📗 Module 1'},
+  {id:'m2', label:'📙 Module 2'},
+  {id:'formulas', label:'🧮 Formulas'},
+  {id:'practice', label:'✍️ Solved Problems'},
+  {id:'cases', label:'🧩 Case Studies'},
+  {id:'definitions', label:'📖 Definitions'},
+];
+
+document.getElementById('tabnav').innerHTML = tabs.map((t,i)=>
+  `<button data-tab="${t.id}" class="${i===0?'active':''}">${t.label}</button>`).join('');
+
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+
+<div id="tabcontent2"></div>
+
+<!-- ============ TAB CONTENT (static, placed after script builds nav) ============ -->
+<main style="display:none" id="hidden-holder"></main>
+
+<div style="max-width:980px;margin:0 auto;padding:0 20px 60px;">
+
+<section class="tab active" id="plan">
+  <div class="card">
+    <h2>How to use this tonight</h2>
+    <p>You're starting from scratch, so go in this order — don't jump around. Each step builds on the last.</p>
+    <ol style="line-height:1.9;font-size:14.5px;">
+      <li>Read <b>Module 1</b> tab once, slowly. It's the "thinking" half of the syllabus — risk, return, and how to measure them.</li>
+      <li>Read <b>Module 2</b> tab once. It's mostly memory work — what each investment option is and its features.</li>
+      <li>Go through <b>Formulas</b> tab and say each formula out loud once. Don't just stare at it.</li>
+      <li>Work through <b>Solved Problems</b> tab by hand on paper, covering the answer first and trying yourself.</li>
+      <li>Re-skim Module 1 and 2 headings only (bold text) as a final memory check before sleeping.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Exam weightage — where to spend your time</h2>
+    <div class="grid2">
+      <div class="risk-box risk-unsys">
+        <b>Theory — 70%</b><br>
+        Definitions, explanations, "distinguish between X and Y", examples. This is Module 1 concepts (risk types, security/speculation/gambling/arbitrage) + Module 2 (features of each investment avenue). <b>Spend most of your time here.</b>
+      </div>
+      <div class="risk-box risk-sys">
+        <b>Practical — 30%</b><br>
+        Numericals: expected return, standard deviation, coefficient of variation, Beta, Alpha, CAPM, Covariance, Correlation. Fewer questions, but each carries good marks — learn the formulas cold and practice 3–4 problems.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Confirmed exam pattern (from the official Christ University course plan)</h2>
+    <p>This is straight from the <span class="mono">BFMA301FC-5</span> course plan doc — not a guess. Your Mid Semester Exam (CIA II) follows this exact structure:</p>
+    <table>
+      <tr><th>Section</th><th>Pattern</th><th>Marks</th></tr>
+      <tr><td><b>Section A</b></td><td>Answer <b>3 out of 5</b> questions, 5 marks each — short answer / definitions / "explain briefly" style</td><td>15</td></tr>
+      <tr><td><b>Section B</b></td><td>Answer <b>2 out of 3</b> questions, 10 marks each — longer theory and/or numerical questions</td><td>20</td></tr>
+      <tr><td><b>Section C</b></td><td><b>Compulsory</b> — one Case Study question</td><td>15</td></tr>
+    </table>
+    <p>Total: 50 marks, 2 hours. Section A + B (35 marks, 70%) is your general theory/practical mix; Section C (15 marks, 30%) is the compulsory case study — this matches almost exactly what you described as "70% theory, 30% practical."</p>
+    <p><span class="pill gold">Strategy</span> In Section A, you get to <i>choose</i> 3 of 5 — so you don't need to know literally everything equally well, just be strong enough on most topics to pick your best 3. In Section B, since it's only 2 of 3 at 10 marks each, practice full step-by-step answers (not just short points) for the numerical/theory topics you're most confident on. Section C is compulsory, so the <b>Case Studies tab</b> in this dashboard is not optional prep — go through it fully.</p>
+    <p><span class="pill green">Confirmed</span> The official course plan template lists CIA II as covering Units 1–3, but you've confirmed with your teacher that this exam is <b>Unit 1 &amp; 2 only</b> — matching what was actually taught and posted to Classroom. Module 1 &amp; 2 are your full scope, no Unit 3 needed.</p>
+  </div>
+
+  <div class="card">
+    <h2>Likely questions, by mark value</h2>
+    <p style="font-size:13px;color:var(--muted);">These are <b>predicted</b> questions built directly from your syllabus wording and the actual "Practical Illustration" style Oshma ma'am uses in her notes — not leaked or confirmed questions. Use them to test yourself, not to memorise verbatim.</p>
+
+    <h3>Section A style — 5 marks each (short answer / "explain briefly" / "distinguish between")</h3>
+    <ul style="font-size:13.8px;">
+      <li>Distinguish between investment and speculation.</li>
+      <li>What is arbitrage? Explain with an example.</li>
+      <li>Distinguish between systematic risk and unsystematic risk.</li>
+      <li>Explain interest rate risk and inflation risk.</li>
+      <li>What is a portfolio? Why is diversification important?</li>
+      <li>Distinguish between gambling and speculation.</li>
+      <li>What is Beta? How is it used in estimating a security's returns?</li>
+      <li>Define Coefficient of Variation. Why is it more useful than Standard Deviation when comparing two investments?</li>
+      <li>What are gilt-edged securities? State their features.</li>
+      <li>List and briefly explain any five Post Office Savings Schemes.</li>
+      <li>Distinguish between equity shares and preference shares.</li>
+      <li>What is a REIT (Real Estate Investment Trust)?</li>
+      <li>Explain Sovereign Gold Bonds (SGB) as an investment avenue.</li>
+      <li>What is a ULIP? How does it differ from a normal investment?</li>
+      <li>Define correlation coefficient and state the range of values it can take.</li>
+      <li>What is Net Asset Value (NAV)? Calculate the NAV given total assets, liabilities and units outstanding.</li>
+      <li>Explain the structure of a mutual fund in India (Sponsor, Trustees, AMC, Custodian).</li>
+      <li>What is a Systematic Investment Plan (SIP)? Explain rupee-cost averaging.</li>
+      <li>Distinguish between ETFs and Mutual Funds.</li>
+      <li>Explain any four money market instruments.</li>
+      <li>What is Repo and Reverse Repo? How does the RBI use them?</li>
+      <li>Explain Treasury Bills and state their maturity periods.</li>
+      <li>What are convertible securities? State their advantages and limitations.</li>
+      <li>Explain the types of ETFs.</li>
+      <li>State the factors influencing gold prices.</li>
+      <li>Distinguish between life insurance and general insurance.</li>
+      <li>What is risk pooling in insurance?</li>
+      <li>Explain the features and limitations of fixed deposits.</li>
+    </ul>
+
+    <h3>Section B style — 10 marks each (longer theory and/or numerical)</h3>
+    <ul style="font-size:13.8px;">
+      <li>Explain the different types of risk in investment, giving suitable examples of each (systematic and unsystematic, with their sub-types).</li>
+      <li>Discuss the investment attributes an investor should evaluate before choosing an avenue (Risk, Return, Security, Marketability, Liquidity, Convenience), with examples.</li>
+      <li>What are the various investment avenues available to an investor in India? Explain briefly with their features.</li>
+      <li>Given a probability distribution of returns, calculate the expected return and standard deviation of a stock. <i>(numerical — practice Solved Problems #2)</i></li>
+      <li>Explain the CAPM model and calculate the expected return of a security given the risk-free rate, market return, and Beta. <i>(numerical — practice Solved Problems #5)</i></li>
+      <li>Given monthly return data of a stock and the market index, calculate the Beta of the stock and interpret it. <i>(numerical — see your class Risk &amp; Return Problems sheet, Q5–7)</i></li>
+      <li>Explain the features of debentures, bonds, and convertible/hybrid securities, bringing out the differences between them.</li>
+      <li>Discuss the significance of savings and investment for an individual and for the economy.</li>
+      <li>Explain gilt-edged securities, money market instruments, and Post Office schemes as safe investment avenues.</li>
+      <li>Explain mutual funds — their structure in India, types, advantages and limitations.</li>
+      <li>Discuss ETFs as an investment avenue: meaning, types, features and advantages, and how they differ from mutual funds.</li>
+      <li>Explain real estate as an investment avenue — types, advantages, limitations, and the factors influencing real estate prices.</li>
+      <li>Discuss insurance schemes as part of financial planning — meaning, principle of risk pooling, types, advantages and limitations.</li>
+      <li>Explain gold as an investment avenue, including modern forms (Gold ETFs, SGBs, Digital Gold), its limitations, and the factors that influence gold prices.</li>
+      <li>Explain money market instruments in detail — T-Bills, Commercial Paper, Certificates of Deposit, Call/Notice Money, and Repo/Reverse Repo.</li>
+    </ul>
+
+    <h3>Section C — compulsory Case Study, 15 marks</h3>
+    <p style="font-size:13.8px;">Based on how your teacher writes cases into the notes (Mr. Arun, Mrs. Meera, Mrs. Shalini, Mrs. Priya — all in the <b>Case Studies</b> tab), expect something like:</p>
+    <div class="worked">
+      <p><b>Predicted pattern:</b> "Mr./Mrs. [Name], aged __, has ₹__ lakh available for investment. Their goals are: [2–4 goals with different time horizons — e.g. emergency fund, a purchase in X years, children's education in Y years, retirement in Z years]. Some may add: 'their risk appetite is low/moderate/high' or give return/probability data for a calculation."</p>
+      <p><b>What you'll be asked:</b> (a) Suggest and justify suitable investment avenues for each goal, using the goal-matching table and investment attributes. (b) Sometimes a calculation is bundled in — e.g. "calculate the standard deviation/expected return of one of the options" or "compute the Beta of a suggested stock."</p>
+      <p><b>How to answer for full marks:</b> Use the 5-step framework at the top of this tab — extract facts, match each goal to an avenue with an attributes-based justification (not just naming the product), do any calculation cleanly with formula shown, and end with one clear recommendation sentence tying it all together.</p>
+      <p><span class="pill gold">If it's "the sum"</span> If Section C turns out to be mainly a calculation rather than a goal-allocation case, the two most likely shapes (cross-checked against a second notes source) are: (1) a <b>leveraged/margin purchase</b> problem — buy X shares, Y% borrowed at Z% interest, find return on own funds — see <b>Solved Problems #8</b>; or (2) a <b>portfolio-manager stock selection</b> case — a market-outlook scenario plus a table of Beta/R²/return for several stocks, "which should be selected and why" — see the highlighted case at the bottom of the <b>Case Studies</b> tab. Both combine a genuine calculation with reasoning, matching a 15-mark compulsory question far better than a plain one-line numerical.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Syllabus checklist</h2>
+    <p style="color:var(--muted);font-size:13px;">Tick these off as you finish each topic.</p>
+    <h3>Module 1 — Introduction to Investment</h3>
+    <div class="checklist">
+      <label><input type="checkbox">Meaning of investment (financial vs economic)</label>
+      <label><input type="checkbox">Significance of savings and investment</label>
+      <label><input type="checkbox">Security, Portfolio, Speculation, Gambling, Arbitrage</label>
+      <label><input type="checkbox">Systematic risk vs Unsystematic risk</label>
+      <label><input type="checkbox">Interest rate risk, inflation risk</label>
+      <label><input type="checkbox">Business risk and financial risk</label>
+      <label><input type="checkbox">Risk-return relationship</label>
+      <label><input type="checkbox">Standard deviation, coefficient of variation, Beta</label>
+      <label><input type="checkbox">Using Beta to estimate returns (CAPM)</label>
+      <label><input type="checkbox">Covariance and Correlation Coefficient</label>
+    </div>
+    <h3>Module 2 — Investment Avenues &amp; Attributes</h3>
+    <div class="checklist">
+      <label><input type="checkbox">Investment options in India and foreign markets</label>
+      <label><input type="checkbox">Shares, debentures, bonds, convertible &amp; hybrid securities</label>
+      <label><input type="checkbox">Fixed deposits, Money Market Instruments</label>
+      <label><input type="checkbox">Gilt-edged securities, Post Office schemes</label>
+      <label><input type="checkbox">Provident funds (PPF), Gold/ETFs, Mutual Funds</label>
+      <label><input type="checkbox">Real estate and insurance schemes</label>
+      <label><input type="checkbox">Investment attributes: risk, return, security, marketability, liquidity, convenience</label>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODULE 1 ================= -->
+<section class="tab" id="m1">
+  <div class="card">
+    <h2>1. What is Investment?</h2>
+    <p><span class="pill">Plain version</span> Investment means putting your money into something today, hoping it grows or earns more money later — instead of spending it right away. You give up spending now, for more money in the future.</p>
+    <p><b>Benjamin Graham's definition:</b> an investment operation is one where, after careful analysis, you're promised safety of your money and a fair return. If it doesn't meet those two conditions, it's called <b>speculation</b>, not investment.</p>
+    <div class="example"><b>Example:</b> Rahul and Mohan both earn ₹60,000/month and save ₹15,000. Rahul just keeps it in a savings account (3% interest). Mohan puts it in a mutual fund SIP (12% average return). After 20 years, Mohan has far more money — because he <i>invested</i>, Rahul only <i>saved</i>.</div>
+    <h3>Financial investment vs Economic investment — 10 points</h3>
+    <table>
+      <tr><th>Basis</th><th>Financial Investment</th><th>Economic Investment</th></tr>
+      <tr><td><b>Meaning</b></td><td>Buying an existing financial asset — a claim on real assets or future income</td><td>Creating a brand-new productive/physical asset</td></tr>
+      <tr><td><b>Nature</b></td><td>Transfer of ownership of an existing asset from one party to another</td><td>Addition to the total stock of capital in the economy</td></tr>
+      <tr><td><b>Effect on GDP</b></td><td>Mostly a wealth transfer — doesn't directly add to GDP</td><td>Directly adds to GDP / national income</td></tr>
+      <tr><td><b>Effect on wealth</b></td><td>Increases the individual investor's personal wealth</td><td>Increases the nation's overall productive capacity</td></tr>
+      <tr><td><b>Examples</b></td><td>Shares, debentures, mutual fund units, government bonds</td><td>Building a factory, constructing roads, buying machinery</td></tr>
+      <tr><td><b>Who undertakes it</b></td><td>Individual investors and financial institutions</td><td>Businesses and government, for production purposes</td></tr>
+      <tr><td><b>Liquidity</b></td><td>Generally more liquid — can be bought/sold quickly in the market</td><td>Illiquid — fixed assets take time to convert to cash</td></tr>
+      <tr><td><b>Basis of return</b></td><td>Return depends on market price movement, dividend, or interest</td><td>Return depends on the productivity/output the asset generates</td></tr>
+      <tr><td><b>Employment effect</b></td><td>Creates employment only indirectly (financial services sector)</td><td>Directly creates employment (construction, operations, etc.)</td></tr>
+      <tr><td><b>Time horizon</b></td><td>Can be short or long-term, easy to enter/exit</td><td>Usually long-term and capital-intensive, hard to reverse</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Why Savings and Investment matter</h2>
+    <p>Savings = income left after your expenses. It's safe but grows slowly and loses value to inflation. Investment = putting those savings to work so they actually grow faster than prices rise.</p>
+    <table>
+      <tr><th>Basis</th><th>Savings</th><th>Investment</th></tr>
+      <tr><td><b>Meaning</b></td><td>Income not spent on current consumption</td><td>Savings channelled into an asset to earn a return</td></tr>
+      <tr><td><b>Objective</b></td><td>Safety and having funds available for future spending</td><td>Wealth creation and growth</td></tr>
+      <tr><td><b>Risk level</b></td><td>Little to no risk</td><td>Carries risk — market, credit, or inflation risk</td></tr>
+      <tr><td><b>Return</b></td><td>Low, usually fixed and modest</td><td>Potentially higher, but variable and not guaranteed</td></tr>
+      <tr><td><b>Liquidity</b></td><td>Highly liquid — withdraw anytime</td><td>Varies by instrument; some avenues have lock-ins</td></tr>
+      <tr><td><b>Inflation protection</b></td><td>Often fails to beat inflation — real value can erode</td><td>Better potential to outpace inflation (especially equity)</td></tr>
+      <tr><td><b>Typical instruments</b></td><td>Savings bank account, cash, fixed deposit</td><td>Shares, mutual funds, bonds, real estate, gold</td></tr>
+      <tr><td><b>Time horizon</b></td><td>Usually short-term / precautionary</td><td>Usually medium to long-term, for wealth building</td></tr>
+      <tr><td><b>Growth potential</b></td><td>Grows slowly through fixed interest</td><td>Can compound and grow substantially over time</td></tr>
+      <tr><td><b>Role in the economy</b></td><td>Provides the pool of funds available to lend/invest</td><td>Channels that pool into productive use, driving GDP growth</td></tr>
+    </table>
+    <p><span class="pill gold">Remember</span> Savings are the foundation; investment is the engine that builds long-term wealth on top of that foundation. A country with higher savings rates generally sees more investment, more jobs, and more growth.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Security, Portfolio, Speculation, Gambling, Arbitrage</h2>
+    <p>These five words get mixed up constantly in exams — learn them as a set, by comparing them.</p>
+    <details open><summary>Security</summary>
+      <p>A <b>security</b> is any tradable financial instrument that represents ownership (like a share), debt (like a bond), or a contractual right. It can be bought/sold in an organized market. Features: marketable, liquid, transferable, and it generates returns (dividend/interest/capital gain).</p>
+    </details>
+    <details><summary>Portfolio</summary>
+      <p>A <b>portfolio</b> is a collection of different investments (shares, bonds, gold, mutual funds, etc.) held together by one investor, instead of putting all money in one place. The goal is to balance risk and return through diversification — if one investment does badly, others can cover for it.</p>
+      <div class="example"><b>Example:</b> ₹20,00,000 split as 40% equity, 20% mutual funds, 15% bonds, 10% gold, 10% FD, 5% cash — that's a diversified portfolio.</div>
+    </details>
+    <details><summary>Speculation</summary>
+      <p><b>Speculation</b> is buying/selling securities hoping to profit from short-term price movements — not based on the investment's real long-term value, but on rumours, trends, or price momentum. High risk, quick in-and-out.</p>
+      <div class="example"><b>Example:</b> Buying a share purely because "everyone says the price will jump next week" — that's speculation, not investment.</div>
+    </details>
+    <details><summary>Gambling</summary>
+      <p><b>Gambling</b> is risking money on an event where the outcome depends purely on chance/luck, not analysis. It doesn't create any productive asset. Example: lottery tickets, betting. Gambling generally has a negative expected value — you're more likely to lose over time.</p>
+    </details>
+    <details><summary>Arbitrage</summary>
+      <p><b>Arbitrage</b> is buying a security in one market where it's cheaper and simultaneously selling it in another market where it's priced higher — earning a risk-free profit from the price gap.</p>
+      <div class="example"><b>Example:</b> ABC Ltd. share is ₹980 on NSE and ₹990 on BSE. Buy on NSE, sell on BSE instantly → ₹10/share risk-free profit (before costs). That's arbitrage.</div>
+    </details>
+    <div class="worked">
+      <b>One-line way to remember the difference:</b><br>
+      Investment = long-term, careful analysis, moderate risk.<br>
+      Speculation = short-term, price-trend based, high risk.<br>
+      Gambling = pure luck, extremely high risk, no productive value.<br>
+      Arbitrage = simultaneous buy-sell in two markets, near risk-free.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Risk — Systematic vs Unsystematic</h2>
+    <p>Risk = the chance that your actual return will differ from what you expected. Total risk has two parts:</p>
+    <div class="grid2">
+      <div class="risk-box risk-sys">
+        <b>Systematic Risk</b> <span class="pill red">Market-wide</span><br>
+        Comes from factors that affect the <i>entire</i> market — inflation, interest rates, recessions, wars, government policy. <b>Cannot be removed by diversification</b> because it hits everything at once. Also called market risk / non-diversifiable risk. Measured using <b>Beta (β)</b>.
+        <ul>
+          <li><b>Interest rate risk</b> — when interest rates rise, prices of existing bonds/debentures fall (new bonds offer better rates).</li>
+          <li><b>Inflation risk</b> (purchasing power risk) — rising prices eat into your real return. An 8% return with 6% inflation only gives you a 2% real return.</li>
+          <li><b>Market risk</b> — broad market decline due to economic conditions or investor sentiment (e.g. COVID-19 crash hit even fundamentally strong companies).</li>
+        </ul>
+      </div>
+      <div class="risk-box risk-unsys">
+        <b>Unsystematic Risk</b> <span class="pill green">Company-specific</span><br>
+        Comes from factors specific to <i>one</i> company or industry. <b>Can be reduced through diversification</b> — spread your money across sectors. Also called specific risk / diversifiable risk.
+        <ul>
+          <li><b>Business risk</b> — uncertainty from normal business operations: falling sales, competition, poor management, labour issues.</li>
+          <li><b>Financial risk</b> — risk from how a company is financed. High-debt (highly leveraged) companies face more risk of default when profits fall.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Systematic vs Unsystematic Risk — 10 points (likely "distinguish between" question)</h3>
+    <table>
+      <tr><th>Basis</th><th>Systematic Risk</th><th>Unsystematic Risk</th></tr>
+      <tr><td><b>Meaning</b></td><td>Risk arising from market-wide/macro factors</td><td>Risk specific to a single company or industry</td></tr>
+      <tr><td><b>Scope</b></td><td>Affects the entire market almost simultaneously</td><td>Affects only a limited number of companies/sectors</td></tr>
+      <tr><td><b>Also known as</b></td><td>Market risk, non-diversifiable risk</td><td>Specific risk, residual risk, diversifiable risk</td></tr>
+      <tr><td><b>Diversification effect</b></td><td>Cannot be reduced through diversification</td><td>Can be substantially reduced through diversification</td></tr>
+      <tr><td><b>Source</b></td><td>External factors — inflation, interest rates, recession, government policy, war</td><td>Internal factors — management decisions, labour issues, competition</td></tr>
+      <tr><td><b>Measurement</b></td><td>Measured using Beta (β)</td><td>Not measured by Beta — reflected in company-specific volatility</td></tr>
+      <tr><td><b>Controllability</b></td><td>Beyond the control of any individual company</td><td>Can often be managed by the company itself</td></tr>
+      <tr><td><b>Examples</b></td><td>Interest rate risk, inflation risk, market risk</td><td>Business risk, financial risk</td></tr>
+      <tr><td><b>Impact on portfolio</b></td><td>Impacts even a well-diversified portfolio</td><td>Minimal impact once the portfolio is diversified</td></tr>
+      <tr><td><b>Investor response</b></td><td>Must be accepted / hedged, not avoided by stock-picking</td><td>Reduced by holding securities across different sectors</td></tr>
+    </table>
+    <p><span class="pill">Exam tip</span> "Distinguish between systematic and unsystematic risk" is a very likely question — the diversification point (can vs cannot be reduced) is the key differentiator to mention.</p>
+  </div>
+
+  <div class="card">
+    <h2>5. Risk–Return Relationship</h2>
+    <p>The basic rule of investing: <b>higher risk generally demands higher expected return</b>, and safer investments give lower returns. Investors won't take on extra risk unless they're compensated with extra potential return.</p>
+    <div class="example"><b>Example:</b> Government securities: ~7% return, very low risk. Small-cap shares: ~20% expected return, very high risk. A retiree may prefer the government security; a young risk-taker may prefer small-caps. There's no single "correct" choice — it depends on the investor's risk appetite.</div>
+  </div>
+
+  <div class="card">
+    <h2>6. Measuring Risk — plain-language versions</h2>
+    <p>You'll calculate these in the practical section too — see the <b>Formulas</b> and <b>Solved Problems</b> tabs for the maths. Here's what each one <i>means</i>:</p>
+    <ul>
+      <li><b>Standard Deviation (SD):</b> how much the returns swing up and down around the average. Bigger SD = more unpredictable = riskier.</li>
+      <li><b>Coefficient of Variation (CV):</b> risk <i>per unit of return</i> — useful when comparing two investments with different average returns. Lower CV = better risk-adjusted choice.</li>
+      <li><b>Beta (β):</b> how sensitive a stock is to overall market movements. β = 1 means it moves exactly with the market. β &gt; 1 means more volatile than market (aggressive). β &lt; 1 means less volatile (defensive/conservative). Negative β means it moves opposite to the market (rare — e.g. gold sometimes).</li>
+      <li><b>Covariance:</b> whether two investments' returns move in the same direction (positive), opposite directions (negative), or unrelated (zero/near-zero).</li>
+      <li><b>Correlation Coefficient (r):</b> a standardised version of covariance, always between −1 and +1, so it's easier to compare. r = −1 means perfect opposite movement (best for diversification); r = +1 means they move identically (no diversification benefit).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= MODULE 2 ================= -->
+<section class="tab" id="m2">
+  <div class="card">
+    <h2>Investment Avenues — the big picture</h2>
+    <p>An "investment avenue" is simply any option you can put your money into. India has traditional options (bank deposits, post office schemes) plus modern ones (mutual funds, ETFs, digital gold). Each avenue differs in <b>risk, return, safety, liquidity, and marketability</b> — that combination is what you compare when choosing between them.</p>
+    <h3>India vs Foreign investment options</h3>
+    <p>Besides Indian markets, investors can go global through <b>ADRs</b> (American Depository Receipts) and <b>GDRs</b> (Global Depository Receipts), international mutual funds, global ETFs, and foreign REITs. Foreign investing means more diversification but adds currency risk and regulatory differences.</p>
+  </div>
+
+  <div class="card">
+    <h2>Classification of Financial Instruments</h2>
+    <div class="grid2">
+      <div class="risk-box risk-unsys"><b>Equity instruments</b><br>Ownership in a company (equity shares, preference shares). Get dividends + capital appreciation.</div>
+      <div class="risk-box risk-sys"><b>Debt instruments</b><br>Borrowed capital that must be repaid (debentures, bonds, T-bills, CDs). Fixed/predetermined return, lower risk than equity.</div>
+    </div>
+    <div class="grid2" style="margin-top:10px;">
+      <div class="risk-box" style="background:#eef2ff;border:1px solid #c7d2fe;"><b>Hybrid instruments</b><br>Mix of debt + equity features (convertible debentures, convertible preference shares) — fixed income first, equity option later.</div>
+      <div class="risk-box" style="background:#fbf1dd;border:1px solid #ecd9a3;"><b>Derivative instruments</b><br>Value derived from an underlying asset (futures, options, swaps). Used for hedging, speculation, risk management.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Instrument-by-instrument notes</h2>
+    <details open><summary>Equity Shares</summary>
+      <p>Long-term ownership capital of a company, issued to the public, non-redeemable (company doesn't buy them back). Holders get voting rights, share of profits (dividends), and a claim on assets. Dividend depends on how much surplus profit the company has.</p>
+    </details>
+    <details><summary>Preference Shares</summary>
+      <p>Get dividends <i>before</i> equity shareholders (preferential), but usually no voting rights. Fixed dividend rate regardless of how much profit the company makes. A form of hybrid/mixed financing.</p>
+    </details>
+    <details><summary>Debentures</summary>
+      <p>Debt instruments used by companies/governments to raise loans at a fixed rate of interest. Usually unsecured (no collateral) — investors rely on the issuer's creditworthiness. Long tenure, often 10+ years. Interest is paid before dividends and is tax-deductible for the company. Some debentures are <b>convertible</b> into equity shares later.</p>
+    </details>
+    <details><summary>Bonds</summary>
+      <p>Debt securities issued by government, PSUs, and financial institutions. Fixed interest rate, traded in the securities market, fixed maturity date. Generally safer than debentures because many are government-backed.</p>
+    </details>
+    <details><summary>Gilt-edged Securities</summary>
+      <p>Government securities — called "gilt-edged" because they carry the government's sovereign guarantee, making them among the safest investments available. Fixed periodic interest (coupon), principal repaid on maturity. Preferred by banks, insurance companies, pension funds, and conservative investors. Available in short-term to very long-term (30–40 year) maturities.</p>
+      <div class="example"><b>Example:</b> Mr. Anand invests ₹5,00,000 in a 10-year Government Security at 7% coupon. He gets ₹35,000/year interest, and the full ₹5,00,000 back after 10 years.</div>
+    </details>
+    <details><summary>Post Office Savings Schemes</summary>
+      <p>Government-backed savings schemes, popular in rural/semi-urban areas for their safety, accessibility, and tax benefits. Key schemes to remember (an easy list question):</p>
+      <ul>
+        <li>Post Office Savings Account</li>
+        <li>Recurring Deposit (RD)</li>
+        <li>Time Deposit (TD)</li>
+        <li>Monthly Income Scheme (MIS)</li>
+        <li>National Savings Certificate (NSC)</li>
+        <li>Kisan Vikas Patra (KVP)</li>
+        <li>Senior Citizens Savings Scheme (SCSS)</li>
+        <li>Sukanya Samriddhi Yojana (SSY)</li>
+      </ul>
+      <p>Trade-off: high safety and guaranteed returns, but generally lower growth than market-linked investments.</p>
+    </details>
+    <details><summary>Provident Funds (PPF)</summary>
+      <p>Public Provident Fund — long-term, government-backed retirement savings option offering tax benefits, safety, and decent fixed returns. Popular for retirement planning alongside NPS (National Pension System).</p>
+    </details>
+    <details><summary>Fixed Deposits (FDs) — full detail</summary>
+      <p>A fixed deposit is money placed with a bank for a fixed period at an agreed interest rate. Because the funds stay locked until maturity, FDs pay more than a savings account. At maturity you get principal + accumulated interest. Widely regarded as one of the <b>safest</b> avenues since returns are assured regardless of market movements.</p>
+      <p><b>Features:</b> guaranteed returns · flexible tenures (a few months to several years) · multiple interest payout options (monthly, quarterly, annual, or cumulative) · loans can be taken <i>against</i> an FD, improving flexibility · deposits with scheduled banks are protected within limits set by the <b>DICGC (Deposit Insurance and Credit Guarantee Corporation)</b>.</p>
+      <p><b>Best suited for:</b> retired individuals, risk-averse investors, and anyone needing stable income.</p>
+      <p><b>Limitations:</b> returns are lower than long-term equity and may not beat inflation over long periods; premature withdrawal usually attracts a penalty that cuts the effective return. Great for capital protection, poor for long-term wealth creation.</p>
+    </details>
+    <details><summary>Money Market Instruments — all six types</summary>
+      <p>Short-term instruments with maturities from <b>one day to one year</b>, used by governments, banks and companies to manage short-term liquidity and working capital. Because of short maturity and low default risk they're highly liquid and comparatively safe.</p>
+      <ul>
+        <li><b>Treasury Bills (T-Bills)</b> — short-term debt issued by the Government of India. Issued <i>at a discount</i> to face value and redeemed <i>at par</i>; the difference is your return. Maturities of <b>91, 182 and 364 days</b>. Virtually risk-free (government-backed).</li>
+        <li><b>Commercial Paper (CP)</b> — an <i>unsecured</i> short-term promissory note issued by financially strong companies for working capital. Not backed by collateral, so only high-credit-rating companies may issue it. Offers higher returns than T-Bills because you take slightly more credit risk.</li>
+        <li><b>Certificate of Deposit (CD)</b> — a <i>negotiable</i> instrument issued by banks for a set maturity. Pays more than an ordinary savings account and can be traded before maturity depending on market conditions. Popular with institutional investors.</li>
+        <li><b>Call Money</b> — very short-term funds borrowed/lent <i>between banks</i> for <b>one day</b> to meet temporary liquidity needs.</li>
+        <li><b>Notice Money</b> — same idea as call money but for <b>two to fourteen days</b>. Both are used mainly by banks, not retail investors, and keep the banking system stable.</li>
+        <li><b>Repo &amp; Reverse Repo</b> — RBI monetary policy tools. Under a <b>Repo</b>, banks borrow short-term funds from the RBI by selling government securities with an agreement to repurchase them later. Under a <b>Reverse Repo</b>, banks park surplus funds with the RBI and earn interest. These let the RBI manage money supply, influence interest rates, and maintain financial stability.</li>
+      </ul>
+      <p><b>Advantages:</b> high liquidity (short maturities), low default risk especially for government-issued ones, efficient cash management, capital preservation, and stable short-term returns.</p>
+    </details>
+    <details><summary>Gold / Gold ETFs / Sovereign Gold Bonds</summary>
+      <p><b>Gold ETFs:</b> mutual fund schemes that invest in physical gold (99.5%+ purity), traded on exchanges like shares — no need to store physical gold. <b>Sovereign Gold Bonds (SGBs):</b> government securities denominated in grams of gold, issued by the RBI — an alternative to holding physical gold, useful for diversification and hedging against inflation.</p>
+      <p>Gold generally moves independently of the equity market, so it reduces overall portfolio risk. Limitation: it doesn't generate regular income (no dividend/interest) — the return comes only from price appreciation.</p>
+    </details>
+    <details><summary>Convertible &amp; Hybrid Securities — full detail</summary>
+      <p><b>Convertible securities</b> start life as debt (or preference shares) paying a fixed return, and can later be converted into equity shares at a predetermined ratio. This dual benefit reduces downside risk while preserving long-term upside.</p>
+      <p><b>Why companies issue them:</b> they carry <i>lower interest rates</i> than ordinary debentures, let the company raise long-term funds without immediately increasing the share count, and delay dilution of existing shareholders' ownership.</p>
+      <p><b>Limitations:</b> if the share price doesn't rise enough, conversion is unattractive and you're stuck with only the fixed return. After conversion the fixed interest/dividend <i>stops</i> and returns depend entirely on company profitability. For existing shareholders, conversion dilutes EPS and voting power. Post-conversion you're exposed to full market risk.</p>
+      <div class="example"><b>Worked illustration (from your notes):</b> ABC Ltd. issues convertible debentures of ₹1,000 face value at 7% annual interest, convertible after 5 years. Mr. Arjun buys 100 debentures = <b>₹1,00,000</b>. For 5 years he receives ₹7,000/year interest. At the end of year 5, each debenture converts into <b>20 equity shares</b>. If the share price has risen, he gains capital appreciation <i>on top of</i> the interest already earned — showing how convertibles combine debt stability with equity growth.</div>
+      <p><b>Hybrid securities</b> combine equity and debt characteristics in a single instrument — stable income like debt, plus capital appreciation like equity, without taking full equity risk. <b>Types:</b> convertible debentures, convertible preference shares, hybrid mutual funds, <b>capital protection-oriented funds</b> (mostly debt with a small equity allocation, aiming to preserve capital), and certain structured products combining debt + derivatives.</p>
+      <p><b>Advantages:</b> lower volatility than pure equity but higher return potential than pure fixed income; diversification inside one instrument; simpler to manage. Especially suited to people approaching retirement or with moderate risk tolerance.</p>
+      <p><b>Limitations:</b> won't match pure equity in a strong bull market, won't match G-secs/FDs for capital protection in a downturn, and some structures are complex — you must understand conversion terms and asset allocation before investing.</p>
+    </details>
+    <details><summary>Mutual Funds — structure, types, NAV, SIP</summary>
+      <p>Mutual funds pool money from many investors into a professionally managed, diversified portfolio. They give small investors access to capital markets, spread risk across many securities, and remove the need to analyse individual companies yourself.</p>
+      <p><b>Structure in India (a very likely 5-mark question):</b> the industry is regulated by <b>SEBI</b>. A mutual fund is set up as a <b>trust</b> with four key parties:</p>
+      <ul>
+        <li><b>Sponsor</b> — establishes the mutual fund and appoints the Board of Trustees</li>
+        <li><b>Trustees</b> — safeguard investors' interests and supervise the fund's operations</li>
+        <li><b>Asset Management Company (AMC)</b> — manages the investment portfolio through professional fund managers</li>
+        <li><b>Custodian</b> — holds the securities on behalf of investors (registrars &amp; transfer agents maintain investor records)</li>
+      </ul>
+      <p><b>Types of Mutual Funds:</b></p>
+      <ul>
+        <li><b>Equity MF</b> — mainly equity shares; long-term capital appreciation; higher market risk, historically superior long-term returns</li>
+        <li><b>Debt MF</b> — bonds, debentures, T-bills, fixed income; stable returns, lower risk, for conservative investors</li>
+        <li><b>Hybrid MF</b> — equity + debt in one portfolio; balances growth and income while reducing volatility</li>
+        <li><b>Index Funds</b> — passively replicate an index (Nifty 50, Sensex); lower management expenses</li>
+        <li><b>Liquid Funds</b> — short-term money market instruments; high liquidity, ideal for emergency funds and parking surplus cash</li>
+        <li><b>Sectoral &amp; Thematic Funds</b> — specific industries (banking, IT, healthcare, infrastructure, renewable energy); high return potential but high concentration risk</li>
+        <li><b>Tax-saving MF (ELSS)</b> — tax benefits under income tax provisions plus long-term capital appreciation</li>
+      </ul>
+      <div class="formula-box">NAV = (Total Assets − Total Liabilities) ÷ Number of Units Outstanding<small>Net Asset Value — market value of one unit, calculated at the end of each trading day</small></div>
+      <div class="example"><b>Worked NAV example (from your notes):</b> A fund has total assets of ₹120 crore, liabilities of ₹5 crore, and 5 crore units outstanding. NAV = (120 − 5) ÷ 5 = <b>₹23 per unit</b>. Investors buy or redeem units at the prevailing NAV.</div>
+      <p><b>Systematic Investment Plan (SIP):</b> investing a fixed amount at regular intervals (monthly/quarterly) instead of a lump sum. Two benefits to name in the exam: <b>rupee-cost averaging</b> (more units bought when prices are low, fewer when high — reduces the impact of volatility) and <b>compounding</b> (returns stay invested and earn further returns).</p>
+      <div class="example"><b>SIP illustration:</b> Mr. Sandeep invests ₹5,000 every month in an equity mutual fund at an average annual return of 12%. Over twenty years, rupee-cost averaging plus compounding build a substantial corpus — without him needing to predict short-term market movements.</div>
+      <p><b>Advantages:</b> professional management, diversification, high liquidity (redeem at prevailing NAV), accessible with small amounts, transparency, SEBI oversight, wide variety of schemes.<br><b>Limitations:</b> management fees and expenses reduce net returns; returns are <i>not guaranteed</i> (market-linked); investors have limited control over portfolio decisions; sectoral/thematic funds carry concentration risk.</p>
+    </details>
+    <details><summary>ETFs (Exchange Traded Funds) — types &amp; features</summary>
+      <p>An ETF pools investor money into a portfolio of securities (shares, bonds, commodities, or indices), but unlike a traditional mutual fund its units are <b>listed and traded on stock exchanges throughout the trading day</b>, just like ordinary shares. The market price moves continuously with supply and demand.</p>
+      <p><b>Types:</b> <b>Equity ETFs</b> (track an index like Nifty 50/Sensex — broad market exposure) · <b>Gold ETFs</b> (invest in physical gold without storage/purity worries) · <b>Bond ETFs</b> (government securities, corporate bonds — stable returns for conservative investors) · <b>Sectoral ETFs</b> (one industry — banking, IT, pharma, energy) · <b>International ETFs</b> (foreign companies/global indices — geographical diversification).</p>
+      <p><b>Features &amp; advantages:</b> diversification across a basket rather than one company · traded all day so high liquidity and marketability · <b>lower expense ratios</b> because most are passively managed · transparency (portfolio composition regularly disclosed) · better pricing flexibility than conventional mutual funds · enables systematic asset allocation with relatively small amounts.</p>
+      <p><span class="pill gold">ETF vs Mutual Fund — likely comparison question</span> ETFs trade on an exchange throughout the day and need a <b>demat and trading account</b>; mutual funds are bought directly from the AMC without exchange trading and are priced once daily at NAV. ETFs generally have lower expense ratios (passive); actively managed mutual funds cost more.</p>
+      <div class="example"><b>Illustration:</b> Mr. Vikram has ₹5 lakh but doesn't want to pick individual shares. He buys units of a <b>Nifty 50 ETF</b> — one investment giving exposure to fifty leading companies across multiple sectors, achieving broad diversification while reducing company-specific risk and management effort.</div>
+    </details>
+    <details><summary>Gold — advantages, limitations &amp; price drivers</summary>
+      <p>Gold prices frequently move <i>independently</i> of equity markets, which is exactly why it reduces overall portfolio risk. Modern forms — <b>Gold ETFs, Sovereign Gold Bonds, and Digital Gold</b> — remove concerns about storage, insurance, theft and purity, and offer far greater liquidity and transparency than physical gold.</p>
+      <p><b>Limitations:</b> physical gold generates <b>no regular income</b> (no dividend or interest) — returns depend purely on price appreciation, which can stay flat for long stretches. Jewellery involves making charges and resale deductions that cut effective returns. Physical gold needs secure storage and insurance. Over-allocating to gold reduces long-term portfolio growth since it historically underperforms well-diversified equity. Planners therefore recommend gold as <i>one component</i> of a diversified portfolio, never the sole avenue.</p>
+      <p><b>Factors influencing gold prices:</b> inflation (the biggest driver — investors buy gold to preserve purchasing power) · global economic uncertainty · geopolitical conflicts · interest rate movements · exchange rate fluctuations · central bank policies · demand and supply. During financial instability money shifts from equities into gold, pushing prices up; in stable conditions with rising interest rates, demand for gold falls.</p>
+      <div class="example"><b>Illustration:</b> Mrs. Kavitha has ₹10 lakh. Rather than putting it all in physical jewellery, she buys ₹3 lakh of Gold ETFs, ₹2 lakh of Sovereign Gold Bonds, and keeps ₹5 lakh for equity mutual funds and government securities. During stock market volatility her gold holdings rise, offsetting equity losses, while the SGBs generate <i>periodic interest in addition to</i> gold price appreciation.</div>
+      <div class="example"><b>Case study (COVID-19):</b> During the pandemic, equity markets fell sharply and many investors shifted into Gold ETFs and SGBs for perceived safety. Rising demand pushed gold prices up substantially, offsetting equity losses. Investors holding <i>both</i> equity and gold experienced considerably lower overall portfolio volatility than those invested exclusively in equities.</div>
+    </details>
+    <details><summary>Real Estate &amp; REITs — types, advantages, limitations</summary>
+      <p>Real estate investment means purchasing, owning, managing, leasing or selling land and buildings to earn <b>rental income, capital appreciation, or both</b>. Unlike financial investments it gives ownership of a tangible asset whose value depends on location, infrastructure development, economic growth, and market demand.</p>
+      <p><b>Types:</b> <b>Residential</b> (houses, apartments, villas, plots — most common for individuals) · <b>Commercial</b> (offices, malls, retail outlets, hotels — higher rental income but larger investment and professional management) · <b>Industrial</b> (factories, warehouses, logistics parks) · <b>Agricultural land</b> (farmland/plantations — cultivation income plus long-term land appreciation) · <b>REITs</b>.</p>
+      <p><b>REITs (Real Estate Investment Trusts)</b> pool investor funds to acquire and manage income-generating property, distributing rental income and capital gains as dividends — letting you participate in real estate <i>without</i> buying physical property.</p>
+      <p><b>Advantages:</b> long-term capital appreciation especially in fast-developing urban areas · regular rental cash flow · inflation protection (property values and rents generally rise over time) · diversification, because property prices don't always move with stock markets · tax advantages relating to housing loans, depreciation, and certain property investments.</p>
+      <p><b>Limitations:</b> requires substantial initial capital plus registration charges, stamp duty, maintenance costs, property taxes and insurance · comparatively <b>illiquid</b> (selling takes time and legal formalities) · values swing with market cycles, government regulation, infrastructure development and economic conditions · risks of legal disputes, title verification problems, encroachments, and project delays. Careful due diligence is essential.</p>
+      <p><b>Factors influencing prices:</b> <i>location is the single most important determinant</i> (infrastructure, schools, healthcare, transport, commercial development) · housing loan interest rates · government policies · urban development projects · population growth · employment opportunities · supply and demand · construction costs · investor expectations.</p>
+      <div class="example"><b>Illustration:</b> Mr. Rohan buys a residential apartment for ₹60 lakh in a fast-developing suburban area and rents it for ₹25,000/month = ₹3 lakh annual rental income. Over the next ten years, infrastructure development and rising demand increase the property's market value — giving him both regular income and capital appreciation.</div>
+    </details>
+    <details><summary>Insurance Schemes — types, advantages, limitations</summary>
+      <p>Insurance is a <b>contractual agreement</b> between an insurer and a policyholder under which the insurer compensates the insured against specified financial losses in return for a premium. The underlying principle is <b>risk pooling</b> — many individuals contribute premiums into a common fund, and compensation is paid to those who suffer insured losses. It combines <i>risk protection</i> with <i>financial planning</i>.</p>
+      <p><b>Two broad types:</b></p>
+      <ul>
+        <li><b>Life Insurance</b> — protects the insured's family in the event of death while also supporting long-term savings. Products: <b>Term Insurance, Whole Life Insurance, Endowment Policies, Money Back Policies, Unit Linked Insurance Plans (ULIPs), Child Education Plans, Pension Plans</b>.</li>
+        <li><b>General Insurance</b> — covers losses from events other than death: <b>Health, Motor, Property, Travel, Marine, Fire, and Crop Insurance</b>.</li>
+      </ul>
+      <p><b>Advantages:</b> financial protection against unexpected losses · life insurance safeguards dependants' future · health insurance protects against rising medical costs · certain products encourage disciplined long-term savings and wealth accumulation · tax benefits under prevailing legislation · reduces financial uncertainty, contributing to economic and social stability.</p>
+      <p><b>Limitations:</b> premiums must be paid regularly or the policy <i>lapses</i> · investment-oriented insurance gives lower returns than pure equity because part of the premium goes toward the cover itself · policies involve specific terms, exclusions, waiting periods and claim conditions that must be understood first. <b>Key exam line:</b> insurance should be viewed primarily as a <i>risk management tool</i>, not as a high-return investment.</p>
+      <div class="example"><b>Illustration:</b> Mr. Rajesh, aged 35, buys a ₹1 crore term insurance policy and a family health policy covering ₹10 lakh, and simultaneously invests through a ULIP to combine long-term investment with insurance protection. If an unforeseen event occurs, his family receives support through the cover; if no claim arises during the policy term, the ULIP continues accumulating investment value.</div>
+    </details>
+    <details><summary>Cryptocurrencies &amp; NFTs (modern/alternative assets)</summary>
+      <p><b>Cryptocurrency:</b> digital tokens with no legislated/intrinsic value — worth only what people will pay. Runs on blockchain (decentralized public ledger). Features: decentralization, fast transactions, accessibility, anonymity. You don't own anything physical/tangible.</p>
+      <p><b>NFT (Non-Fungible Token):</b> a unique digital asset on a blockchain representing ownership/authenticity of a specific item (art, music, video). Has a unique ID, owner details, and full ownership history — makes ownership transparent and hard to forge.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Investment Attributes — how to judge any avenue</h2>
+    <p>This is a named topic in your syllabus on its own, not just a side note — expect a direct question on it. Six attributes, always evaluated together, since no single investment scores well on all six at once:</p>
+    <table>
+      <tr><th>Attribute</th><th>What it means</th><th>Example</th></tr>
+      <tr><td><b>Risk</b></td><td>The possibility that actual return differs from expected return — arises from unpredictable economic conditions, market movements, inflation, and company performance. Risk is unavoidable but can be <i>managed</i> (not eliminated) through diversification.</td><td>₹10 lakh split across shares, mutual funds, govt securities, Gold ETFs and FDs reduces overall risk vs putting it all in one company's shares.</td></tr>
+      <tr><td><b>Return</b></td><td>The financial reward for investing — interest, dividends, rent, bonus shares, or capital appreciation. Higher expected risk generally demands higher expected return (risk–return trade-off).</td><td>Shares worth ₹2,00,000 earning ₹8,000 dividend + rising to ₹2,30,000 in value — the return comes from <i>both</i> dividend income and capital gain.</td></tr>
+      <tr><td><b>Security (Safety)</b></td><td>The degree of protection against loss of the invested principal. Depends on the issuer's financial strength, government backing, and market stability. Highly secure investments usually give lower returns.</td><td>Government securities, Treasury Bills, FDs, and PPF are highly secure (low default risk); equity shares and real estate carry more uncertainty.</td></tr>
+      <tr><td><b>Marketability</b></td><td>How easily an investment can be bought or sold in the market at a fair price. Not the same as liquidity — marketability is about the <i>existence of a market</i>, liquidity is about <i>speed of conversion to cash</i>.</td><td>NSE/BSE-listed shares can be sold within minutes; a residential property may take months to sell — that's the marketability gap.</td></tr>
+      <tr><td><b>Liquidity</b></td><td>The speed and ease of converting an investment into usable cash with minimal loss of value. Crucial for meeting emergencies.</td><td>Savings accounts, Treasury Bills, and liquid mutual funds convert to cash almost instantly; real estate and long-term insurance policies are far less liquid.</td></tr>
+      <tr><td><b>Convenience</b></td><td>Ease of investing and managing the investment — paperwork, accessibility, and how easily it can be tracked/managed, especially via modern digital platforms.</td><td>Buying mutual funds/ETFs/shares via a mobile app in minutes and tracking them in real time is far more convenient than traditional paperwork-heavy investing.</td></tr>
+    </table>
+    <div class="example"><b>Case example (from class notes):</b> Mrs. Priya has ₹15 lakh to invest. She picks government securities for <i>safety</i>, equity mutual funds for higher <i>return</i>, keeps some in liquid mutual funds for <i>liquidity</i> during emergencies, buys Gold ETFs for their <i>marketability</i>, and manages everything through an online platform for <i>convenience</i>. This shows the real skill being tested: balancing all six attributes together, not maximising just one.</div>
+    <p><span class="pill">Exam tip</span> A classic question is "compare equity shares and fixed deposits on the basis of investment attributes" — walk through Risk, Return, Security, Marketability, Liquidity, Convenience for each option, one by one.</p>
+  </div>
+
+</section>
+
+<!-- ================= FORMULAS ================= -->
+<section class="tab" id="formulas">
+  <div class="card">
+    <h2>Formula Sheet — say each one out loud once</h2>
+
+    <h3>Expected Return (single period)</h3>
+    <div class="formula-box">Return = [ Dividend + (Sale Price − Purchase Price) ] ÷ Purchase Price × 100</div>
+
+    <h3>Expected Return (probability distribution)</h3>
+    <div class="formula-box">E(R) = Σ [ Probability × Return ]<small>Multiply each possible return by its probability, then add them all up</small></div>
+
+    <h3>Standard Deviation</h3>
+    <div class="formula-box">σ = √ ( Σ Probability × (Return − E(R))² )<small>Or for historical data: σ = √ ( Σ(R − Mean)² ÷ N )</small></div>
+
+    <h3>Coefficient of Variation</h3>
+    <div class="formula-box">CV = ( σ ÷ Expected Return ) × 100<small>Lower CV = better risk-adjusted investment</small></div>
+
+    <h3>Beta — Method 1 (Covariance)</h3>
+    <div class="formula-box">β = Covariance (stock, market) ÷ Variance (market)</div>
+
+    <h3>Beta — Method 2 (Correlation)</h3>
+    <div class="formula-box">β = Correlation × σ(stock) × σ(market) ÷ σ(market)²</div>
+
+    <h3>Alpha</h3>
+    <div class="formula-box">α = Rᵢ − β × Rₘ<small>Excess return of the stock over what its Beta would predict</small></div>
+
+    <h3>CAPM (Capital Asset Pricing Model)</h3>
+    <div class="formula-box">E(R) = Rf + β ( Rm − Rf )<small>Rf = Risk-free rate · Rm = Market return · β = Beta of the security</small></div>
+
+    <h3>Covariance</h3>
+    <div class="formula-box">Cov(X,Y) = Σ (X − X̄)(Y − Ȳ) ÷ N</div>
+
+    <h3>Correlation Coefficient</h3>
+    <div class="formula-box">r = Cov(X,Y) ÷ ( σX × σY )<small>Always between −1 and +1</small></div>
+
+    <h3>Net Asset Value (NAV) — Module 2 formula, don't skip this</h3>
+    <div class="formula-box">NAV = ( Total Assets − Total Liabilities ) ÷ Number of Units Outstanding<small>Market value of one mutual fund unit · calculated at the end of each trading day</small></div>
+    <div class="example"><b>Example:</b> Total assets ₹120 crore, liabilities ₹5 crore, 5 crore units outstanding → NAV = (120 − 5) ÷ 5 = <b>₹23 per unit</b>. This is the only numerical formula that comes from Module 2 rather than Module 1 — an easy 5-mark question that most students forget to revise.</div>
+
+    <h3>R² (Coefficient of Determination)</h3>
+    <div class="formula-box">R² = r²<small>The proportion of a security's total risk that is systematic. 1 − R² = the unsystematic (diversifiable) portion.</small></div>
+
+    <h3>Characteristic Line</h3>
+    <div class="formula-box">Rs = α + β × Rm<small>Predicts a security's return from the market return · used in "forecast the stock return if the market rises X%" questions</small></div>
+
+    <h3>Shortcut: two equally likely outcomes</h3>
+    <div class="formula-box">σ = ( High − Low ) ÷ 2<small>Massive time-saver — use whenever a problem gives a 50-50 chance of two outcomes</small></div>
+
+    <h3>Reading Beta values</h3>
+    <table>
+      <tr><th>Beta value</th><th>Meaning</th></tr>
+      <tr><td>β &gt; 1</td><td>More volatile than market (aggressive) — e.g. β=1.5 → 10% market rise → ~15% rise in stock</td></tr>
+      <tr><td>β = 1</td><td>Moves exactly with the market</td></tr>
+      <tr><td>0 &lt; β &lt; 1</td><td>Less volatile than market (defensive) — e.g. β=0.6 → 10% market rise → ~6% rise in stock</td></tr>
+      <tr><td>β = 0</td><td>No relationship with market (e.g. Treasury Bills)</td></tr>
+      <tr><td>β &lt; 0</td><td>Moves opposite to market (rare — e.g. gold sometimes)</td></tr>
+    </table>
+
+    <h3>Reading Correlation values</h3>
+    <table>
+      <tr><th>r value</th><th>Meaning</th></tr>
+      <tr><td>r = +1</td><td>Move perfectly together — no diversification benefit</td></tr>
+      <tr><td>r = 0</td><td>No relationship</td></tr>
+      <tr><td>r = −1</td><td>Move perfectly opposite — best diversification benefit</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= SOLVED PROBLEMS ================= -->
+<section class="tab" id="practice">
+  <div class="card" style="background:#eef2ff;border:1px solid #c7d2fe;">
+    <h2>⚡ 5 Step-Drills — the exact sequence for each problem type</h2>
+    <p style="font-size:13.5px;">Pulled from a consolidated notes doc cross-checked against your class problem sheet. If a numerical shows up in Section B or as part of the Section C case, it will almost always be one of these five shapes. Learn the <i>steps</i>, not just the formula.</p>
+
+    <h3>Drill 1 — "Prices + probabilities" problem</h3>
+    <ol style="font-size:13.8px;line-height:1.75;">
+      <li>Convert every <i>price</i> into a <i>return</i>: R = (P₁ − P₀ + D)/P₀ × 100. Never work directly in rupees if probabilities are given.</li>
+      <li>Check that all probabilities add up to 1. If they don't, you've misread the table.</li>
+      <li>Make a 5-column table: R | p | pR | (R−R̄) | p(R−R̄)²</li>
+      <li>Sum column 3 → that's R̄ (expected return). Only now fill columns 4 and 5.</li>
+      <li>Sum column 5 → that's variance. Square root it → σ.</li>
+      <li>Write one line of interpretation at the end — it's free marks.</li>
+    </ol>
+
+    <h3>Drill 2 — "Borrowed funds / margin" problem</h3>
+    <ol style="font-size:13.8px;line-height:1.75;">
+      <li>Total cost = number of shares × price.</li>
+      <li>Split it: Borrowed = cost × borrow%; Own funds = cost − borrowed.</li>
+      <li>Interest = borrowed × interest rate — a fixed rupee number, same in every outcome.</li>
+      <li>For each outcome: End value − Total cost = gross gain. Then gross gain − interest = net gain.</li>
+      <li><b>⚠️ Divide net gain by OWN FUNDS, never by total cost.</b> This is where most marks are lost.</li>
+      <li>E(R) = Σp·R. For a 50-50 split, σ = (High − Low) / 2.</li>
+    </ol>
+
+    <h3>Drill 3 — "Beta from monthly data" problem</h3>
+    <ol style="font-size:13.8px;line-height:1.75;">
+      <li>Two columns: stock (Y) and market (X). Compute the mean of each, Ȳ and X̄.</li>
+      <li>Build the table: x = X−X̄ | y = Y−Ȳ | xy | x² (x is always the market's deviation).</li>
+      <li>Σxy ÷ n = Covariance. Σx² ÷ n = Variance of the market.</li>
+      <li>β = Covariance ÷ Variance(market).</li>
+      <li>If alpha is asked: α = Ȳ − β·X̄.</li>
+      <li>If a forecast is asked: Rs = α + β·Rm. Tip — the "÷n" cancels out in the β formula, so you can just use Σxy ÷ Σx² directly and mention that in your answer; it looks confident and saves time.</li>
+    </ol>
+
+    <h3>Drill 4 — "Which stock should the investor pick?" problem</h3>
+    <ol style="font-size:13.8px;line-height:1.75;">
+      <li>Compute E(R) and σ for every stock and tabulate them.</li>
+      <li>Apply the <b>Dominance Rule</b> first: reject any stock where another stock gives more return for the same/less risk, or the same return for less risk. Call these "unattractive" — that's the exact word examiners look for.</li>
+      <li>For the survivors, compute CV = σ/R̄. Lowest CV = most efficient.</li>
+      <li>Close with: "Final choice depends on the investor's risk appetite — a risk-averse investor picks the lowest CV; an aggressive investor picks the highest E(R)." This one sentence earns marks in almost every such question.</li>
+    </ol>
+
+    <h3>Drill 5 — "Market-outlook / portfolio-manager" problem</h3>
+    <ol style="font-size:13.8px;line-height:1.75;">
+      <li>Read the market signal in the question. A friendly budget / recovery from recession = a <b>bull</b> market is coming. A recession/crash signal = <b>bear</b> market.</li>
+      <li>Bull market → pick <b>high Beta (&gt;1)</b> stocks. Bear market → pick <b>low or negative Beta (&lt;1)</b> stocks.</li>
+      <li>Use R² (or correlation) as the tie-breaker — a high R² means the Beta is statistically reliable and the stock will actually track the market as predicted.</li>
+      <li>Use Alpha as a filter — positive alpha means the stock earns something even without help from the market; negative alpha means reject it.</li>
+      <li>Name your two picks and explicitly state <i>why you rejected</i> the others — the rejection reasoning carries about half the marks in this question type. This exact "case + data table + select/reject" shape is the closest match to your compulsory Section C case study, so it's worth practicing this drill more than any other.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Worked Examples — the 30% practical portion</h2>
+    <p>These are solved step-by-step. Cover the solution and try each one yourself first, then check.</p>
+
+    <div class="worked">
+      <b>1. Expected Return — single share</b>
+      <p>A share is bought at ₹50. It pays a ₹2 dividend during the year and is sold at ₹54 at year-end. Find the expected return.</p>
+      <div class="step"><span class="mono">Return = [Dividend + (Sale − Purchase)] ÷ Purchase × 100</span></div>
+      <div class="step"><span class="mono">= [2 + (54 − 50)] ÷ 50 × 100 = [2 + 4] ÷ 50 × 100 = 6 ÷ 50 × 100</span></div>
+      <div class="step"><b>Answer: 12%</b></div>
+    </div>
+
+    <div class="worked">
+      <b>2. Standard Deviation — from a set of returns</b>
+      <p>Annual returns over 5 years: 8%, 10%, 12%, 14%, 16%. Find the mean and standard deviation.</p>
+      <div class="step">Mean = (8+10+12+14+16) ÷ 5 = 60 ÷ 5 = <b>12%</b></div>
+      <div class="step">Deviations from mean: −4, −2, 0, 2, 4</div>
+      <div class="step">Squared deviations: 16, 4, 0, 4, 16 → Sum = 40</div>
+      <div class="step">Variance = 40 ÷ 5 = 8</div>
+      <div class="step"><b>SD = √8 ≈ 2.83%</b></div>
+    </div>
+
+    <div class="worked">
+      <b>3. Coefficient of Variation — comparing two funds</b>
+      <p>Fund A: expected return 18%, SD 9%. Fund B: expected return 18%, SD 5.4% (CV 30%). Which is the better risk-adjusted choice?</p>
+      <div class="step">CV (Fund A) = (9 ÷ 18) × 100 = <b>50%</b></div>
+      <div class="step">CV (Fund B) = <b>30%</b> (given)</div>
+      <div class="step"><b>Fund B is better</b> — same return as Fund A, but lower risk per unit of return (lower CV wins).</div>
+    </div>
+
+    <div class="worked">
+      <b>4. Beta — how much will a stock move</b>
+      <p>Security A has Beta = 1.5, Security B has Beta = 0.8. The market index rises by 12%. Predict the movement in each.</p>
+      <div class="step">Security A: 12% × 1.5 = <b>18% rise expected</b></div>
+      <div class="step">Security B: 12% × 0.8 = <b>9.6% rise expected</b></div>
+      <div class="step">A is more aggressive (moves more than market); B is more defensive.</div>
+    </div>
+
+    <div class="worked">
+      <b>5. CAPM — Expected Return using Beta</b>
+      <p>Risk-free rate = 6%, Market return = 14%, Beta = 1.25. Find the expected return.</p>
+      <div class="step"><span class="mono">E(R) = Rf + β(Rm − Rf) = 6 + 1.25 × (14 − 6)</span></div>
+      <div class="step">= 6 + 1.25 × 8 = 6 + 10</div>
+      <div class="step"><b>Answer: E(R) = 16%</b></div>
+    </div>
+
+    <div class="worked">
+      <b>6. Correlation Coefficient</b>
+      <p>Two securities have Covariance = 24, Standard Deviations of 6 and 8. Find the correlation coefficient and interpret it.</p>
+      <div class="step"><span class="mono">r = Cov(X,Y) ÷ (σX × σY) = 24 ÷ (6 × 8) = 24 ÷ 48</span></div>
+      <div class="step"><b>r = 0.50</b></div>
+      <div class="step">A moderate positive relationship — the two securities move together to some extent, but still offer some diversification benefit (not perfectly correlated).</div>
+    </div>
+
+    <div class="worked">
+      <b>7. Alpha</b>
+      <p>A stock's actual return is 20%, its Beta is 1.2, and market return is 14%. Find Alpha.</p>
+      <div class="step"><span class="mono">α = Rᵢ − β × Rₘ = 20 − (1.2 × 14) = 20 − 16.8</span></div>
+      <div class="step"><b>α = 3.2%</b> (positive alpha → stock outperformed what its Beta/risk level predicted)</div>
+    </div>
+
+    <div class="worked">
+      <b>8. Leveraged (Margin) Purchase ⭐ — the highest-weight numerical type</b>
+      <p>A share trades at ₹43, pays no dividend, with a 50-50 chance of settling at ₹55 or ₹60. An investor buys 250 shares, borrowing 80% of the cost at 12% interest. Find the expected return and risk on the investor's own funds.</p>
+      <div class="step">Total cost = 250 × 43 = <b>₹10,750</b></div>
+      <div class="step">Borrowed = 80% × 10,750 = ₹8,600. Own funds = 20% × 10,750 = <b>₹2,150</b></div>
+      <div class="step">Interest = 8,600 × 12% = <b>₹1,032</b> (fixed, applies in both outcomes)</div>
+      <div class="step">At ₹55: end value 13,750 − cost 10,750 = gross gain 3,000 − interest 1,032 = net gain <b>1,968</b> → return on own funds = 1,968 ÷ 2,150 = <b>91.53%</b></div>
+      <div class="step">At ₹60: end value 15,000 − cost 10,750 = gross gain 4,250 − interest 1,032 = net gain <b>3,218</b> → return on own funds = 3,218 ÷ 2,150 = <b>149.67%</b></div>
+      <div class="step">E(R) = 0.5(91.53) + 0.5(149.67) = <b>120.60%</b>. Risk (two equally likely outcomes): σ = (149.67 − 91.53)/2 = <b>29.07%</b></div>
+      <div class="step"><b>Interpretation:</b> leverage magnified both return and risk. Because the share's own return far exceeds the 12% borrowing cost, leverage worked in the investor's favour here. Always divide the net gain by <i>own funds</i>, never total cost — this is the single most common mistake in this problem type.</div>
+    </div>
+
+    <div class="worked">
+      <b>9. Portfolio Selection — Dominance Rule + Coefficient of Variation ⭐ — case-study style</b>
+      <p>An investor is looking at four stocks with the following expected returns and standard deviations. Are all four attractive investments?</p>
+      <table>
+        <tr><th>Stock</th><th>E(R)</th><th>σ</th><th>CV</th><th>Verdict</th></tr>
+        <tr><td>A</td><td>10%</td><td>28.98%</td><td>2.898</td><td>❌ Rejected — dominated by C</td></tr>
+        <tr><td>B</td><td>8%</td><td>16.00%</td><td>2.000</td><td>❌ Rejected — dominated by D</td></tr>
+        <tr><td>C</td><td>20%</td><td>28.98%</td><td>1.449</td><td>✅ Attractive</td></tr>
+        <tr><td>D</td><td>8%</td><td>9.27%</td><td>1.159</td><td>✅ Attractive</td></tr>
+      </table>
+      <div class="step"><b>Reasoning:</b> A is rejected — it carries exactly the same risk as C (28.98%) but delivers only 10% against C's 20%; no rational investor holds A when C exists. B is rejected — it delivers the same 8% return as D but with 16% risk versus D's 9.27%; D dominates B. C and D survive this "dominance test."</div>
+      <div class="step"><b>Choosing between the survivors:</b> use CV. D (1.159) is more efficient than C (1.449) — it produces each unit of return at lower risk. A risk-averse investor picks <b>D</b> (lowest CV); a return-seeking investor picks <b>C</b> (highest absolute return, 20%). Final choice depends on the investor's risk appetite — that closing line is worth marks on its own.</div>
+    </div>
+
+    <div class="worked">
+      <b>10. Net Asset Value (NAV) — the Module 2 numerical everyone forgets</b>
+      <p>A mutual fund has total assets worth ₹120 crore, total liabilities of ₹5 crore, and 5 crore units outstanding. Calculate the NAV per unit.</p>
+      <div class="step"><span class="mono">NAV = (Total Assets − Total Liabilities) ÷ Number of Units Outstanding</span></div>
+      <div class="step">= (120 − 5) ÷ 5 = 115 ÷ 5</div>
+      <div class="step"><b>Answer: NAV = ₹23 per unit</b></div>
+      <div class="step">Investors purchase or redeem mutual fund units at the prevailing NAV. Note this is the <i>only</i> calculation that comes from Module 2 rather than Module 1 — which is exactly why it's easy marks if it appears and easy to lose if you skipped it.</div>
+    </div>
+
+    <div class="card" style="background:#f7f9fd;border:1px dashed var(--blue);margin-top:14px;">
+      <h3 style="margin-top:0;">More practice (from your class problem sheet)</h3>
+      <p style="font-size:13.5px;">Your teacher's <span class="mono">SAPM RISK AND RETURN Problems.docx</span> has 11 solved-style questions plus a practice set — covering expected return/SD from probability tables, Beta via regression using ITC/ONGC monthly return data, and portfolio selection using Beta, R², and volatility. Since the exam is heavy on these numericals, redo at least 2–3 of those tonight using the formulas above.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE STUDIES ================= -->
+<section class="tab" id="cases">
+  <div class="card">
+    <h2>Your paper is case-based — here's how to handle that</h2>
+    <p>Since your SAPM papers usually give a scenario (an investor, an amount of money, some goals, sometimes return/price data) and ask you to advise or calculate, don't answer in isolated bullet points. Use this 5-step structure every time — it's what gets full marks in a case question.</p>
+    <ol style="line-height:1.9;font-size:14.5px;">
+      <li><b>Extract the facts first.</b> Underline: amount available, time horizon(s) for each goal, stated risk appetite, and any numbers (returns, prices, dividends, probabilities).</li>
+      <li><b>Identify what's actually being asked.</b> "Suggest/advise avenues" → theory answer. "Calculate risk/return/Beta/CAPM" → practical answer. Many cases ask for <i>both</i> — do both.</li>
+      <li><b>Match each goal to a suitable avenue</b> using time horizon and risk logic (see table below).</li>
+      <li><b>If numbers are given, show the calculation</b> — formula, substitution, final answer (see Formulas / Solved Problems tabs).</li>
+      <li><b>Always end with one clear recommendation sentence.</b> Examiners want a decision, not just analysis — e.g. "Hence, Mr. X should allocate funds as above, prioritising liquidity for near-term goals and equity for long-term wealth creation."</li>
+    </ol>
+
+    <h3>Quick matching table — goal → suitable avenue</h3>
+    <table>
+      <tr><th>Goal / Time Horizon</th><th>Suitable Avenue(s)</th><th>Why</th></tr>
+      <tr><td>Emergency fund (any time)</td><td>Savings account, Liquid fund, short FD</td><td>High liquidity, capital safety, quick access</td></tr>
+      <tr><td>Short-term goal (1–3 yrs) — e.g. car, gadget</td><td>Fixed Deposit, Recurring Deposit, short-term debt fund</td><td>Low risk, predictable return, matches short horizon</td></tr>
+      <tr><td>Medium-term goal (3–7 yrs) — e.g. down payment, wedding</td><td>Debt mutual funds, NSC, balanced/hybrid mutual funds</td><td>Some growth, moderate risk, still fairly safe</td></tr>
+      <tr><td>Long-term wealth creation (7+ yrs)</td><td>Equity shares, Equity mutual funds, ETFs</td><td>Long horizon absorbs short-term volatility; higher expected return</td></tr>
+      <tr><td>Retirement planning</td><td>PPF, NPS, equity mutual funds (SIP)</td><td>Tax benefits + long compounding horizon</td></tr>
+      <tr><td>Children's education (10–20 yrs out)</td><td>Equity MF/SIP, Sukanya Samriddhi Yojana (for daughters), PPF</td><td>Long horizon, goal-specific govt schemes available</td></tr>
+      <tr><td>Regular income need (e.g. post-retirement)</td><td>Post Office MIS, SCSS, Gilt-edged securities, dividend-paying shares</td><td>Predictable periodic income, high safety</td></tr>
+      <tr><td>Inflation hedge / diversification</td><td>Gold ETF, Sovereign Gold Bonds, Real Estate/REITs</td><td>Tends to move independently of equity markets</td></tr>
+      <tr><td>Protecting the portfolio from shocks</td><td>Health/Life/Accident insurance</td><td>Prevents a medical/other emergency from forcing you to break long-term investments</td></tr>
+    </table>
+    <p><span class="pill">Exam tip</span> When you recommend an avenue, briefly justify it using the <b>Investment Attributes</b> (risk, return, safety, liquidity, marketability, convenience) — see Module 2 tab. That's usually where extra marks come from, not just naming the product.</p>
+  </div>
+
+  <div class="card">
+    <h2>Worked Case 1 — from your own class notes (multi-goal allocation)</h2>
+    <div class="worked">
+      <p><b>Case:</b> Mr. Arun has ₹20 lakh available for investment. His objectives are: buy a house after 12 years, build a retirement corpus, generate regular income after retirement, and maintain an emergency fund.</p>
+      <div class="step"><b>Step 1 — Facts:</b> ₹20,00,000 total. Four goals with different horizons: emergency (immediate), house (12 yrs), retirement corpus (long-term), regular retirement income (long-term, income-focused).</div>
+      <div class="step"><b>Step 2 — Allocate by goal:</b></div>
+      <ul style="font-size:13.8px;">
+        <li>Emergency fund → savings account / fixed deposit (liquidity first)</li>
+        <li>Retirement corpus → PPF, NPS, and equity mutual funds (long horizon → can take equity risk)</li>
+        <li>House after 12 years → equity shares, equity mutual funds, ETFs (long enough horizon for growth)</li>
+        <li>Regular income post-retirement → bonds/fixed deposits (predictable income once retired)</li>
+      </ul>
+      <div class="step"><b>Step 3 — Conclusion:</b> Since each objective has a different time horizon, Mr. Arun should not put all ₹20 lakh in one avenue — he should diversify, keeping safer/liquid instruments for near-term and emergency needs, and equity-heavy instruments for the 12-year-plus goals, since diversification balances risk with expected return across all his goals.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Worked Case 2 — from your own class notes (lump sum, multiple horizons)</h2>
+    <div class="worked">
+      <p><b>Case:</b> Mrs. Meera, aged 35, received ₹25 lakh from the sale of inherited property. She wants: retirement after 25 years, her children's higher education after 10 years, purchase of a second house after 15 years, and to maintain an emergency fund.</p>
+      <div class="step"><b>Step 1 — Facts:</b> ₹25,00,000 lump sum. Goals ranked by horizon: emergency (now) → education (10 yrs) → second house (15 yrs) → retirement (25 yrs).</div>
+      <div class="step"><b>Step 2 — Allocate:</b></div>
+      <ul style="font-size:13.8px;">
+        <li>Equity shares &amp; equity mutual funds → long-term wealth creation (retirement, 25-yr horizon)</li>
+        <li>PPF → retirement planning (tax-efficient, long-term, government-backed)</li>
+        <li>Fixed deposits → liquidity and the emergency fund</li>
+        <li>Gold → hedge against inflation, adds diversification across all goals</li>
+        <li>Real estate → long-term capital appreciation (second house goal, 15-yr horizon)</li>
+      </ul>
+      <div class="step"><b>Step 3 — Conclusion:</b> A single investment avenue cannot serve four different goals with four different time horizons — Mrs. Meera needs a diversified strategy where each goal is matched to an avenue whose risk and liquidity profile fits its own horizon.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Worked Case 3 — insurance / protecting a portfolio</h2>
+    <div class="worked">
+      <p><b>Case:</b> Mrs. Shalini, a self-employed entrepreneur, initially invested only in shares, mutual funds, and real estate — she had no insurance. After a major medical emergency in her family, she realised the importance of financial protection and purchased comprehensive health, life, and accident insurance.</p>
+      <div class="step"><b>Key point:</b> Insurance is not meant to compete with equity/MF returns — its role is to protect your <i>existing</i> investment portfolio from being liquidated during an emergency.</div>
+      <div class="step"><b>Conclusion:</b> A complete financial plan always has an insurance layer underneath the investment layer — insurance preserves wealth, investments grow it.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Practice: try this case yourself (mixed theory + practical)</h2>
+    <div class="worked">
+      <p><b>Case:</b> Mr. Kiran has ₹10,00,000 to invest. He wants to buy a car in 2 years, fund his child's education in 15 years, and keep an emergency fund equal to 3 months' expenses. A stock he is considering had annual returns over the last 4 years of 10%, 14%, 8%, and 16%. (a) Suggest suitable investment avenues for each goal. (b) Calculate the standard deviation of the stock's returns and comment on its risk.</p>
+      <details><summary>Reveal approach (try it yourself first!)</summary>
+        <p><b>(a)</b> Emergency fund → savings/liquid fund (immediate access). Car in 2 years → Fixed Deposit or short-term debt fund (short horizon, needs safety over growth). Child's education in 15 years → equity mutual funds/SIP, possibly PPF (long horizon, can absorb volatility for higher growth).</p>
+        <p><b>(b)</b> Mean = (10+14+8+16)÷4 = 48÷4 = <b>12%</b>. Deviations: −2, 2, −4, 4 → squared: 4, 4, 16, 16 → sum = 40. Variance = 40÷4 = 10. <b>SD = √10 ≈ 3.16%</b>. A relatively low SD suggests fairly stable historical returns — but still confirm this against Kiran's personal risk appetite before recommending a large allocation to it.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="card" style="background:#fffaf0;border:1px solid #f0d9a3;">
+    <h2>🎯 Closest match to a 15-mark Section C question — "portfolio manager" case</h2>
+    <p style="font-size:13.5px;">This exact shape — a market-outlook scenario + a data table of stocks/Beta/R² + "which should be selected" — is the single closest match to your compulsory case study, closer than a plain calculation. If Section C combines a "sum" with reasoning, expect something like this rather than a pure numerical.</p>
+    <div class="worked">
+      <p><b>Case:</b> Mr. Raj asks a portfolio manager to select stocks ahead of an investor-friendly budget (i.e. a bullish/rising market is expected). Five scrips are available:</p>
+      <table>
+        <tr><th>Scrip</th><th>Beta</th><th>R²</th><th>Monthly Return</th><th>Assessment</th></tr>
+        <tr><td>HH</td><td>1.04</td><td>0.18</td><td>8.63%</td><td>❌ β barely above 1; R² only 0.18 → Beta unreliable</td></tr>
+        <tr><td><b>NT</b></td><td><b>1.23</b></td><td>0.36</td><td><b>32.69%</b></td><td>✅ Select — aggressive Beta + highest return</td></tr>
+        <tr><td>CA</td><td>0.77</td><td>0.27</td><td>24.23%</td><td>❌ β &lt; 1, defensive — underperforms in a rally</td></tr>
+        <tr><td>SChem</td><td>0.44</td><td>0.25</td><td>31.75%</td><td>❌ β 0.44 highly defensive — can't capture the upswing</td></tr>
+        <tr><td><b>TCO</b></td><td><b>1.37</b></td><td><b>0.47</b></td><td>29.52%</td><td>✅ Select — highest Beta + highest R²</td></tr>
+      </table>
+      <div class="step"><b>Select: TCO and NT.</b> TCO has the highest Beta (1.37, will rise ~13.7% for every 10% market rise) and the highest R² (0.47) — 47% of its risk is systematic, so its Beta is the most dependable predictor here, and its return (29.52%) is strong. NT has a comfortably aggressive Beta (1.23), the second-highest R² (0.36), and the single highest return in the group (32.69%).</div>
+      <div class="step"><b>Reject SChem and CA</b> — both are defensive (Beta &lt; 1) and would not participate in a budget-driven rally, despite SChem's tempting 31.75% return. <b>Reject HH</b> because its R² of 0.18 makes its Beta statistically unreliable, and its 8.63% return is the weakest in the set.</div>
+      <div class="step"><b>Caution to add in your answer:</b> both selections carry the highest volatility in the group. That's acceptable only because the market outlook is bullish — if the expected rally doesn't happen, these two would also fall the hardest. Naming this trade-off explicitly is what separates a full-marks answer from a partial one.</div>
+    </div>
+    <p style="font-size:13.5px;"><span class="pill gold">How to reuse this template</span> Any case that gives you a market signal (bullish/bearish/recovering) plus a table of Beta/R²/correlation/return for several stocks is testing the exact same logic: bull → high Beta + high R² + positive alpha; bear/uncertain → low or negative Beta as a hedge. Apply Drill 5 above and you can answer any variant of this case.</p>
+  </div>
+</section>
+
+<!-- ================= DEFINITIONS ================= -->
+<section class="tab" id="definitions">
+  <div class="card">
+    <h2>Definitions &amp; Key Terms — quick reference</h2>
+    <input class="search-box" id="glossarySearch" type="text" placeholder="Type to filter terms (e.g. 'beta', 'gilt')...">
+    <h3>Module 1 — Introduction to Investment</h3>
+    <dl class="glossary" id="glossaryM1">
+      <dt>Investment</dt><dd>Commitment of present funds to financial or real assets with the expectation of future income, capital appreciation, or both.</dd>
+      <dt>Speculation</dt><dd>Buying/selling securities hoping to profit from short-term price movements, based on trends/rumours rather than fundamental value.</dd>
+      <dt>Gambling</dt><dd>Risking money on an event where the outcome depends purely on chance; creates no productive asset.</dd>
+      <dt>Security</dt><dd>A tradable financial instrument representing ownership, debt, or a contractual right (e.g. shares, bonds).</dd>
+      <dt>Portfolio</dt><dd>A collection of different investments held together to balance risk and return through diversification.</dd>
+      <dt>Arbitrage</dt><dd>Simultaneous purchase and sale of the same security in different markets to earn a risk-free profit from the price difference.</dd>
+      <dt>Systematic Risk</dt><dd>Risk from market-wide factors (inflation, interest rates, recession); cannot be reduced by diversification. Also called market risk / non-diversifiable risk.</dd>
+      <dt>Unsystematic Risk</dt><dd>Risk specific to a company or industry; can be reduced by diversification. Also called specific risk / diversifiable risk.</dd>
+      <dt>Interest Rate Risk</dt><dd>Risk that bond/debenture prices fall when market interest rates rise.</dd>
+      <dt>Inflation Risk (Purchasing Power Risk)</dt><dd>Risk that rising prices erode the real value of investment returns.</dd>
+      <dt>Business Risk</dt><dd>Uncertainty arising from a company's normal operations — sales, competition, management decisions.</dd>
+      <dt>Financial Risk</dt><dd>Risk arising from how a company is financed, particularly its use of debt/leverage.</dd>
+      <dt>Standard Deviation</dt><dd>Statistical measure of how much returns vary around the average; measures total risk.</dd>
+      <dt>Coefficient of Variation (CV)</dt><dd>Risk per unit of expected return — used to compare investments with different average returns. Lower CV = better risk-adjusted choice.</dd>
+      <dt>Beta (β)</dt><dd>Measure of a security's sensitivity/volatility relative to overall market movements.</dd>
+      <dt>CAPM</dt><dd>Model estimating a security's expected return using the risk-free rate, market return, and Beta.</dd>
+      <dt>Covariance</dt><dd>Measure of whether two securities' returns move together (positive), oppositely (negative), or independently (near zero).</dd>
+      <dt>Correlation Coefficient (r)</dt><dd>Standardised measure, always between −1 and +1, of how two securities' returns relate.</dd>
+      <dt>Alpha (α)</dt><dd>Excess return a security earns above what its Beta/risk level would predict.</dd>
+    </dl>
+    <h3>Module 2 — Investment Avenues &amp; Attributes</h3>
+    <dl class="glossary" id="glossaryM2">
+      <dt>Equity Shares</dt><dd>Ownership shares giving voting rights, dividends, and capital appreciation; non-redeemable.</dd>
+      <dt>Preference Shares</dt><dd>Shares with a preferential (fixed) dividend paid before equity shareholders; usually no voting rights.</dd>
+      <dt>Debentures</dt><dd>Debt instruments used to raise loans at a fixed interest rate; often unsecured.</dd>
+      <dt>Bonds</dt><dd>Debt securities issued by governments/PSUs/financial institutions with fixed interest and a set maturity date.</dd>
+      <dt>Convertible Securities</dt><dd>Debt or preference instruments that can later be converted into equity shares.</dd>
+      <dt>Hybrid Securities</dt><dd>Instruments combining features of both debt and equity.</dd>
+      <dt>Gilt-Edged Securities</dt><dd>Government securities carrying a sovereign guarantee — among the safest investments available.</dd>
+      <dt>Money Market Instruments</dt><dd>Short-term (under 1 year) debt instruments such as Treasury Bills, Commercial Papers, Certificates of Deposit.</dd>
+      <dt>Post Office Savings Schemes</dt><dd>Government-backed schemes — Savings Account, RD, TD, MIS, NSC, KVP, SCSS, SSY — offering safety and tax benefits.</dd>
+      <dt>Public Provident Fund (PPF)</dt><dd>Long-term, government-backed retirement savings option with tax benefits.</dd>
+      <dt>Gold ETFs</dt><dd>Mutual fund units backed by physical gold, traded on stock exchanges like shares.</dd>
+      <dt>Sovereign Gold Bonds (SGB)</dt><dd>Government securities denominated in grams of gold, issued by the RBI.</dd>
+      <dt>Mutual Funds</dt><dd>Pooled, professionally managed investment vehicles that invest in a diversified basket of securities.</dd>
+      <dt>ETFs (Exchange-Traded Funds)</dt><dd>Funds that trade on the stock exchange like shares, usually tracking an index.</dd>
+      <dt>REITs (Real Estate Investment Trusts)</dt><dd>Trusts letting investors participate in income-generating real estate without owning property directly.</dd>
+      <dt>ULIP (Unit Linked Insurance Plan)</dt><dd>Insurance product combining life cover with investment.</dd>
+      <dt>Cryptocurrency</dt><dd>Decentralised digital tokens with no legislated/intrinsic value, run on blockchain.</dd>
+      <dt>NFT (Non-Fungible Token)</dt><dd>Unique digital asset on a blockchain representing ownership/authenticity of a specific item.</dd>
+      <dt>ADR / GDR</dt><dd>Depository receipts letting investors access foreign companies through domestic-style trading.</dd>
+      <dt>Marketability</dt><dd>Ease with which an investment can be bought or sold in the market.</dd>
+      <dt>Liquidity</dt><dd>Speed at which an investment can be converted to cash without significant loss of value.</dd>
+      <dt>Fixed Deposit (FD)</dt><dd>Money placed with a bank for a fixed period at an agreed interest rate; protected within DICGC limits, offers assured returns.</dd>
+      <dt>DICGC</dt><dd>Deposit Insurance and Credit Guarantee Corporation — insures bank deposits within prescribed limits, making FDs highly secure.</dd>
+      <dt>Treasury Bills (T-Bills)</dt><dd>Short-term government debt issued at a discount and redeemed at par; maturities of 91, 182 and 364 days; virtually risk-free.</dd>
+      <dt>Commercial Paper (CP)</dt><dd>Unsecured short-term promissory note issued by high-credit-rating companies for working capital needs.</dd>
+      <dt>Certificate of Deposit (CD)</dt><dd>Negotiable money market instrument issued by banks for a specified maturity; tradable before maturity.</dd>
+      <dt>Call Money</dt><dd>Very short-term funds borrowed and lent between banks for one day to meet temporary liquidity needs.</dd>
+      <dt>Notice Money</dt><dd>Interbank borrowing with maturities generally between two and fourteen days.</dd>
+      <dt>Repo (Repurchase Agreement)</dt><dd>Banks borrow short-term funds from the RBI by selling government securities with an agreement to repurchase them later.</dd>
+      <dt>Reverse Repo</dt><dd>Banks deposit surplus funds with the RBI and earn interest for a specified period; used by the RBI to absorb liquidity.</dd>
+      <dt>Net Asset Value (NAV)</dt><dd>Market value of one mutual fund unit = (Total Assets − Total Liabilities) ÷ Units Outstanding; calculated at the end of each trading day.</dd>
+      <dt>Systematic Investment Plan (SIP)</dt><dd>Investing a fixed amount at regular intervals; benefits from rupee-cost averaging and compounding.</dd>
+      <dt>Rupee-Cost Averaging</dt><dd>Buying more units when prices are low and fewer when high through regular investing, reducing the impact of market volatility.</dd>
+      <dt>Sponsor</dt><dd>The party that establishes a mutual fund and appoints its Board of Trustees.</dd>
+      <dt>Trustees</dt><dd>Safeguard investors' interests and supervise the mutual fund's operations.</dd>
+      <dt>Asset Management Company (AMC)</dt><dd>Manages a mutual fund's investment portfolio through professional fund managers.</dd>
+      <dt>Custodian</dt><dd>Holds the securities of a mutual fund on behalf of its investors.</dd>
+      <dt>ELSS</dt><dd>Equity Linked Savings Scheme — tax-saving mutual fund offering deductions plus long-term capital appreciation.</dd>
+      <dt>Index Fund</dt><dd>A fund that passively replicates a market index such as Nifty 50 or Sensex, with lower management expenses.</dd>
+      <dt>Liquid Fund</dt><dd>Mutual fund investing in short-term money market instruments; high liquidity, suited to emergency funds.</dd>
+      <dt>Capital Protection-Oriented Fund</dt><dd>Hybrid fund investing mainly in debt with a small equity allocation, aiming to preserve invested capital.</dd>
+      <dt>Risk Pooling</dt><dd>The underlying principle of insurance — many people contribute premiums to a common fund, and those suffering insured losses are compensated.</dd>
+      <dt>Term Insurance</dt><dd>Pure life cover for a specified term with no investment/savings component; the cheapest form of life insurance.</dd>
+      <dt>Digital Gold</dt><dd>Modern form of gold investment allowing online purchase without storage, insurance, or purity concerns.</dd>
+      <dt>SEBI</dt><dd>Securities and Exchange Board of India — regulates the securities market and the mutual fund industry to protect investors.</dd>
+      <dt>IRDAI</dt><dd>Insurance Regulatory and Development Authority of India — regulates the insurance sector.</dd>
+    </dl>
+  </div>
+</section>
+
+</div>
+
+<script>
+// Glossary live filter
+document.getElementById('glossarySearch').addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase();
+  document.querySelectorAll('.glossary').forEach(dl=>{
+    const dts = dl.querySelectorAll('dt');
+    dts.forEach(dt=>{
+      const dd = dt.nextElementSibling;
+      const match = !q || dt.textContent.toLowerCase().includes(q) || dd.textContent.toLowerCase().includes(q);
+      dt.classList.toggle('hide', !match);
+      dd.classList.toggle('hide', !match);
+    });
+  });
+});
+</script>
+
+<p class="footer-note">Built for tomorrow's SAPM exam · Good luck 🍀</p>
+
+</body>
+</html>
