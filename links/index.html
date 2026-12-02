@@ -66,6 +66,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
 .st span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
 .btn{display:inline-flex;align-items:center;gap:12px;background:var(--g);color:#092012;font-weight:750;padding:13px 20px;border-radius:11px;min-height:48px}
 .btn:hover{background:#76efa5}
+.post{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px}
+.post strong{display:block;font-size:16px;line-height:1.35;margin-bottom:6px}
+.post p{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.nums span{background:#0f1712;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.nums b{color:var(--g)}
+.post a{color:var(--g);font-size:14px;font-weight:650}
 </style>
 </head>
 <body>
@@ -100,6 +107,29 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
   <h2>Research and CIA work</h2>
   <p class="sub">Research papers, CIA projects and study tools from my BBA at CHRIST University.</p>
   <div class="list" id="work-list"></div>
+</section>
+
+<section id="posts">
+  <h2>From my LinkedIn</h2>
+  <p class="sub">Posts I have pinned on my profile.</p>
+  <div class="list">
+    <div class="post">
+      <strong>One month in. Here's what I actually built.</strong>
+      <p>My first month as an e-commerce intern at Sheela Foam (Sleepwell &amp; Kurl-on).</p>
+      <div class="nums"><span><b>530+</b> reviews collected from 7 platforms</span><span><b>92%</b> time saved on weekly ad reports</span><span><b>95+</b> competitor products mapped</span></div>
+      <a href="https://www.linkedin.com/in/prajeshhari/recent-activity/all/" target="_blank" rel="noopener">Read on LinkedIn ↗</a>
+    </div>
+    <div class="post">
+      <strong>Union Budget 2026: where the money is going</strong>
+      <p>Infrastructure ₹12.2 lakh crore, defence ₹6.81 lakh crore, AI and semiconductors ₹40,000 crore. The plan is clear, delivery is the real test.</p>
+      <a href="https://www.linkedin.com/in/prajeshhari/recent-activity/all/" target="_blank" rel="noopener">Read on LinkedIn ↗</a>
+    </div>
+    <div class="post">
+      <strong>Ambani vs Adani: two paths to India 2047</strong>
+      <p>One builds AI data centres and compute, the other builds energy and physical scale. Different paths, same goal.</p>
+      <a href="https://www.linkedin.com/in/prajeshhari/recent-activity/all/" target="_blank" rel="noopener">Read on LinkedIn ↗</a>
+    </div>
+  </div>
 </section>
 
 <section id="exp">
@@ -140,7 +170,6 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
   const work=[
     {ic:"FR",t:"Intergenerational Comparison of Financial Regret",d:"Interview study of regret across 15 Indian savers in two generations",k:"Behavioural Finance CIA 1 · Research",u:"../financial-regret.html"},
     {ic:"SME",t:"E-commerce for Family-Owned SMEs in India",d:"How small family firms grow through online selling",k:"Research paper",u:"../sme-paper.html"},
-    {ic:"CBA",t:"Beyond the Price Tag: Premium Impulse among Gen Z",d:"Why young Indians buy premium products on impulse",k:"Consumer Behaviour & Analytics · Research paper (PDF)",u:"../papers/gen-z-premium-impulse.pdf"},
     {ic:"MA",t:"Bharti Airtel vs Vodafone Idea",d:"Financial analysis of two telecom companies",k:"Management Accounting CIA I (PDF)",u:"../papers/airtel-vs-vodafone-idea.pdf"},
     {ic:"NK",t:"Nykaa – The Profitability Puzzle",d:"Case study on how Nykaa makes money",k:"E-commerce case study",u:"../nykaa-profitability.html"},
     {ic:"SAPM",t:"SAPM Exam Dashboard",d:"Security Analysis & Portfolio Management notes and mock papers",k:"Study tool",u:"../sapm-dashboard.html"}
