@@ -105,7 +105,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
 
 <section id="work">
   <h2>Research and CIA work</h2>
-  <p class="sub">Research papers, CIA projects and study tools from my BBA at CHRIST University.</p>
+  <p class="sub">Research papers and CIA projects from my BBA at CHRIST University.</p>
   <div class="list" id="work-list"></div>
 </section>
 
@@ -190,11 +190,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
 <script>
 {
   const work=[
-    {ic:"FR",t:"Intergenerational Comparison of Financial Regret",d:"Interview study of regret across 15 Indian savers in two generations",k:"Behavioural Finance CIA 1 · Research",u:"../financial-regret.html"},
+    {ic:"QC",t:"From Instant Delivery to Sustainable Delivery",d:"Quick commerce: product quality failures, food waste and consumer wellbeing in Bengaluru",k:"Research paper · Review of literature (PDF)",u:"../papers/quick-commerce-sustainable-delivery.pdf"},
+    {ic:"10M",t:"The 10-Minute Habit",d:"Why young urban Indians keep ordering from quick commerce apps",k:"Consumer Behaviour & Analytics CIA 1 · Research proposal (PDF)",u:"../papers/10-minute-habit-quick-commerce.pdf"},
+    {ic:"CBA",t:"The Trust Cost of Conversion",d:"Segmenting and predicting influencer-driven buying among Gen Z and Millennials",k:"Consumer Behaviour & Analytics CIA II · Group paper (PDF)",u:"../papers/cba-influencer-buying-cia2.pdf"},
     {ic:"SME",t:"E-commerce for Family-Owned SMEs in India",d:"How small family firms grow through online selling",k:"Research paper",u:"../sme-paper.html"},
+    {ic:"FR",t:"Intergenerational Comparison of Financial Regret",d:"Interview study of regret across 15 Indian savers in two generations",k:"Behavioural Finance CIA 1 · Research",u:"../financial-regret.html"},
     {ic:"MA",t:"Bharti Airtel vs Vodafone Idea",d:"Financial analysis of two telecom companies",k:"Management Accounting CIA I (PDF)",u:"../papers/airtel-vs-vodafone-idea.pdf"},
-    {ic:"NK",t:"Nykaa – The Profitability Puzzle",d:"Case study on how Nykaa makes money",k:"E-commerce case study",u:"../nykaa-profitability.html"},
-    {ic:"SAPM",t:"SAPM Exam Dashboard",d:"Security Analysis & Portfolio Management notes and mock papers",k:"Study tool",u:"../sapm-dashboard.html"}
+    {ic:"NK",t:"Nykaa – The Profitability Puzzle",d:"Case study on how Nykaa makes money",k:"E-commerce case study",u:"../nykaa-profitability.html"}
   ];
   document.getElementById('work-list').innerHTML=work.map(w=>`<a class="link" href="${w.u}" ${w.u.startsWith("http")?'target="_blank" rel="noopener"':""}><div class="ic">${w.ic}</div><div><strong>${w.t}</strong><span>${w.d}</span><em class="pill">${w.k}</em></div><div class="arr">↗</div></a>`).join('');
   const nav=[...document.querySelectorAll('.jump a')];
