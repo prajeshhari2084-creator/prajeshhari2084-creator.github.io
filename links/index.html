@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
 </header>
 
 <section id="work">
-  <h2>CIA work and research</h2>
+  <h2>Research and CIA work</h2>
   <p class="sub">College projects from my BBA at CHRIST University.</p>
   <div class="list" id="work-list"></div>
 </section>
@@ -120,11 +120,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
 {
   const work=[
     {ic:"FR",t:"Intergenerational Comparison of Financial Regret",d:"Interview study of regret across 15 Indian savers in two generations",k:"Behavioural Finance CIA 1 · Research",u:"../financial-regret.html"},
+    {ic:"SME",t:"E-commerce for Family-Owned SMEs in India",d:"How small family firms grow through online selling",k:"Research paper",u:"../sme-paper.html"},
     {ic:"NK",t:"Nykaa – The Profitability Puzzle",d:"Case study on how Nykaa makes money",k:"E-commerce case study",u:"../nykaa-profitability.html"},
-    {ic:"VaR",t:"Historical VaR – Page, Trent, Manyavar",d:"Risk of 3 clothing stocks and a portfolio",k:"FRM CIA I · Sheet",u:"https://claude.ai/artifact/5CKfTJFDPeG3sRianet2Ax"},
-    {ic:"MA",t:"Bharti Airtel vs Vodafone Idea",d:"Financial analysis of two telecom companies",k:"Management Accounting CIA I · Doc",u:"https://claude.ai/artifact/JYQGr2C1ppxzXpzfyqvfMZ"},
-    {ic:"SME",t:"E-commerce for Family-Owned SMEs in India",d:"How small family firms grow through online selling",k:"Research paper · Doc",u:"https://claude.ai/artifact/GPRpE4nkhCzm6JboYMnxYG"},
-    {ic:"GZ",t:"Beyond the Price Tag",d:"Premium impulse buying among Gen Z shoppers",k:"Consumer behaviour paper · Doc",u:"https://claude.ai/artifact/KnFEbo5D1rpYYHNAyKx8Bh"}
   ];
   document.getElementById('work-list').innerHTML=work.map(w=>`<a class="link" href="${w.u}" ${w.u.startsWith("http")?'target="_blank" rel="noopener"':""}><div class="ic">${w.ic}</div><div><strong>${w.t}</strong><span>${w.d}</span><em class="pill">${w.k}</em></div><div class="arr">↗</div></a>`).join('');
   const nav=[...document.querySelectorAll('.jump a')];
