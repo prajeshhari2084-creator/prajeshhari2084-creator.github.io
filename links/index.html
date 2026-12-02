@@ -57,6 +57,14 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
 .copy{font-size:13px;color:var(--mut)}
 @media(max-width:480px){.link{grid-template-columns:40px 1fr auto;padding:14px}.ic{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hl{background:linear-gradient(145deg,#1d3324,#111a15);border:1px solid #3a5540;border-radius:20px;padding:22px}
+.hl h2{margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.st{background:#0f1712;border:1px solid var(--line);border-radius:14px;padding:14px}
+.st b{display:block;font-size:26px;line-height:1.1;color:var(--g);letter-spacing:-.5px}
+.st span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--g);color:#092012;font-weight:750;padding:13px 20px;border-radius:11px;min-height:48px}
+.btn:hover{background:#76efa5}
 </style>
 </head>
 <body>
@@ -76,6 +84,19 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
     <a href="#contact">Contact</a>
   </nav>
 </header>
+
+<section>
+  <div class="hl">
+    <h2>Quick look</h2>
+    <div class="stats">
+      <div class="st"><b>8.0</b><span>CGPA, BBA FMA at CHRIST</span></div>
+      <div class="st"><b>12 weeks</b><span>E-commerce internship at Sleepwell &amp; Kurl-on</span></div>
+      <div class="st"><b>1st</b><span>Place at EL Summit</span></div>
+      <div class="st"><b>5+</b><span>College clubs and team roles</span></div>
+    </div>
+    <a class="btn" href="https://www.linkedin.com/in/prajeshhari/" target="_blank" rel="noopener">Connect on LinkedIn <span>↗</span></a>
+  </div>
+</section>
 
 <section id="work">
   <h2>Research and CIA work</h2>
