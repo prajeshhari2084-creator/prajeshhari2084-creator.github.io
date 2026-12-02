@@ -20,6 +20,7 @@ a:focus-visible{outline:3px solid var(--g);outline-offset:4px;border-radius:12px
 header{padding:48px 0 28px;text-align:center}
 .av{width:132px;height:132px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(145deg,#263b2c,#111a15);border:2px solid #3a5540;display:grid;place-items:center;position:relative;overflow:hidden}
 .av svg{position:absolute;inset:0;width:100%;height:100%}
+.av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .av b{position:relative;font-size:44px;font-weight:800;letter-spacing:-2px;color:var(--g)}
 h1{font-size:clamp(30px,6vw,40px);line-height:1.1;letter-spacing:-1px;margin:0 0 8px}
 .tag{font-size:18px;color:var(--ink);margin:0 0 6px}
@@ -71,10 +72,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center}
 <div class="wrap">
 
 <header>
-  <div class="av" aria-hidden="true">
-    <svg viewBox="0 0 132 132"><polyline points="0,108 26,98 46,104 68,82 88,88 110,62 132,52" fill="none" stroke="#42df83" stroke-opacity=".28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="0,108 26,98 46,104 68,82 88,88 110,62 132,52 132,132 0,132" fill="#42df83" fill-opacity=".07"/></svg>
-    <b>PH</b>
-  </div>
+  <div class="av"><img src="photo.jpg" alt="Prajesh Harishankar" width="132" height="132"></div>
   <h1>Prajesh Harishankar</h1>
   <p class="tag">Finance, e-commerce and marketing.</p>
   <p class="cred">BBA Financial Markets &amp; Analytics, CHRIST University, Bengaluru · E-Commerce Analyst Intern at Sheela Foam (Sleepwell &amp; Kurl-on)</p>
